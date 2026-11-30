@@ -153,48 +153,6 @@
             },
             "minItems": 1
           },
-          "heeftPersoonsrelatie": {
-            "type": "array",
-            "description": "Persoonsrelatie van de persoon. Lijst van Persoonsrelatie items.",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/Gezinsrelatie"
-                },
-                {
-                  "$ref": "#/components/schemas/Huwelijk"
-                },
-                {
-                  "$ref": "#/components/schemas/Samenwonen"
-                },
-                {
-                  "$ref": "#/components/schemas/Afstamming"
-                },
-                {
-                  "$ref": "#/components/schemas/Bewindvoering"
-                },
-                {
-                  "$ref": "#/components/schemas/Huisvestingsrelatie"
-                },
-                {
-                  "$ref": "#/components/schemas/Voogdij"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "@type",
-                "mapping": {
-                  "Gezinsrelatie": "#/components/schemas/Gezinsrelatie",
-                  "Huwelijk": "#/components/schemas/Huwelijk",
-                  "Samenwonen": "#/components/schemas/Samenwonen",
-                  "Afstamming": "#/components/schemas/Afstamming",
-                  "Bewindvoering": "#/components/schemas/Bewindvoering",
-                  "Huisvestingsrelatie": "#/components/schemas/Huisvestingsrelatie",
-                  "Voogdij": "#/components/schemas/Voogdij"
-                }
-              }
-            },
-            "minItems": 1
-          },
           "isLidVan": {
             "type": "array",
             "description": "Persoon die tot een Gezin behoort. Lijst van Gezin items.",
@@ -406,47 +364,11 @@
           },
           "einddatum": {
             "$ref": "#/components/schemas/Gezinsrelatie.einddatum"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
-          "metPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           }
         },
         "required": [
           "@type",
-          "begindatum",
-          "vanPersoon",
-          "metPersoon"
+          "begindatum"
         ]
       },
       "Document.beschrijving": {
@@ -710,47 +632,11 @@
           },
           "einddatum": {
             "$ref": "#/components/schemas/Huwelijk.einddatum"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
-          "metPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           }
         },
         "required": [
           "@type",
-          "begindatum",
-          "vanPersoon",
-          "metPersoon"
+          "begindatum"
         ]
       },
       "Registratietoestand.begindatum": {
@@ -1141,47 +1027,11 @@
           },
           "einddatum": {
             "$ref": "#/components/schemas/Samenwonen.einddatum"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
-          "metPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           }
         },
         "required": [
           "@type",
-          "begindatum",
-          "vanPersoon",
-          "metPersoon"
+          "begindatum"
         ]
       },
       "GeregistreerdPersoon.voornaam": {
@@ -1360,48 +1210,6 @@
             "description": "Inwonerschap van de persoon. Lijst van Inwonerschap items.",
             "items": {
               "$ref": "#/components/schemas/Inwonerschap"
-            },
-            "minItems": 1
-          },
-          "heeftPersoonsrelatie": {
-            "type": "array",
-            "description": "Persoonsrelatie van de persoon. Lijst van Persoonsrelatie items.",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/Gezinsrelatie"
-                },
-                {
-                  "$ref": "#/components/schemas/Huwelijk"
-                },
-                {
-                  "$ref": "#/components/schemas/Samenwonen"
-                },
-                {
-                  "$ref": "#/components/schemas/Afstamming"
-                },
-                {
-                  "$ref": "#/components/schemas/Bewindvoering"
-                },
-                {
-                  "$ref": "#/components/schemas/Huisvestingsrelatie"
-                },
-                {
-                  "$ref": "#/components/schemas/Voogdij"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "@type",
-                "mapping": {
-                  "Gezinsrelatie": "#/components/schemas/Gezinsrelatie",
-                  "Huwelijk": "#/components/schemas/Huwelijk",
-                  "Samenwonen": "#/components/schemas/Samenwonen",
-                  "Afstamming": "#/components/schemas/Afstamming",
-                  "Bewindvoering": "#/components/schemas/Bewindvoering",
-                  "Huisvestingsrelatie": "#/components/schemas/Huisvestingsrelatie",
-                  "Voogdij": "#/components/schemas/Voogdij"
-                }
-              }
             },
             "minItems": 1
           },
@@ -3363,47 +3171,11 @@
           },
           "einddatum": {
             "$ref": "#/components/schemas/AfstammingOpgaandeLijn.einddatum"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
-          "metPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           }
         },
         "required": [
           "@type",
-          "begindatum",
-          "vanPersoon",
-          "metPersoon"
+          "begindatum"
         ]
       },
       "Naamsverandering.beschrijving": {
@@ -3694,47 +3466,11 @@
           },
           "einddatum": {
             "$ref": "#/components/schemas/Bewindvoering.einddatum"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
-          "metPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           }
         },
         "required": [
           "@type",
-          "begindatum",
-          "vanPersoon",
-          "metPersoon"
+          "begindatum"
         ]
       },
       "Uitvaartwijze.begindatum": {
@@ -3933,47 +3669,11 @@
           },
           "einddatum": {
             "$ref": "#/components/schemas/Huisvestingsrelatie.einddatum"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
-          "metPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           }
         },
         "required": [
           "@type",
-          "begindatum",
-          "vanPersoon",
-          "metPersoon"
+          "begindatum"
         ]
       },
       "AfstammingDalendeLijn.datumVanAfstamming": {
@@ -4019,47 +3719,11 @@
           },
           "einddatum": {
             "$ref": "#/components/schemas/AfstammingDalendeLijn.einddatum"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
-          "metPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           }
         },
         "required": [
           "@type",
-          "begindatum",
-          "vanPersoon",
-          "metPersoon"
+          "begindatum"
         ]
       },
       "Voogdij.beschrijving": {
@@ -4120,47 +3784,11 @@
           },
           "einddatum": {
             "$ref": "#/components/schemas/Voogdij.einddatum"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
-          "metPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           }
         },
         "required": [
           "@type",
-          "begindatum",
-          "vanPersoon",
-          "metPersoon"
+          "begindatum"
         ]
       },
       "Identiteitsbewijs.duplicaatnummer": {
@@ -4195,6 +3823,18 @@
         "description": "Moment tot wanneer de Credential geldig is.",
         "type": "string",
         "format": "date-time"
+      },
+      "Identiteitsbewijs.begindatum": {
+        "title": "Identiteitsbewijs.begindatum",
+        "description": "Moment vanaf wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
+      },
+      "Identiteitsbewijs.einddatum": {
+        "title": "Identiteitsbewijs.einddatum",
+        "description": "Moment tot wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
       },
       "Identiteitsbewijs": {
         "title": "Identiteitsbewijs",
@@ -4234,6 +3874,12 @@
           "geldigTot": {
             "$ref": "#/components/schemas/Identiteitsbewijs.geldigTot"
           },
+          "begindatum": {
+            "$ref": "#/components/schemas/Identiteitsbewijs.begindatum"
+          },
+          "einddatum": {
+            "$ref": "#/components/schemas/Identiteitsbewijs.einddatum"
+          },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
           },
@@ -4269,6 +3915,7 @@
         },
         "required": [
           "@type",
+          "begindatum",
           "credentialSubject"
         ]
       },
@@ -4289,6 +3936,18 @@
         "description": "Moment tot wanneer de Credential geldig is.",
         "type": "string",
         "format": "date-time"
+      },
+      "Certificaat.begindatum": {
+        "title": "Certificaat.begindatum",
+        "description": "Moment vanaf wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
+      },
+      "Certificaat.einddatum": {
+        "title": "Certificaat.einddatum",
+        "description": "Moment tot wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
       },
       "Certificaat": {
         "title": "Certificaat",
@@ -4322,6 +3981,12 @@
           "geldigTot": {
             "$ref": "#/components/schemas/Certificaat.geldigTot"
           },
+          "begindatum": {
+            "$ref": "#/components/schemas/Certificaat.begindatum"
+          },
+          "einddatum": {
+            "$ref": "#/components/schemas/Certificaat.einddatum"
+          },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
           },
@@ -4357,6 +4022,7 @@
         },
         "required": [
           "@type",
+          "begindatum",
           "credentialSubject"
         ]
       },
@@ -4377,6 +4043,18 @@
         "description": "Moment tot wanneer de Credential geldig is.",
         "type": "string",
         "format": "date-time"
+      },
+      "Beroepskaart.begindatum": {
+        "title": "Beroepskaart.begindatum",
+        "description": "Moment vanaf wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
+      },
+      "Beroepskaart.einddatum": {
+        "title": "Beroepskaart.einddatum",
+        "description": "Moment tot wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
       },
       "Beroepskaart": {
         "title": "Beroepskaart",
@@ -4404,6 +4082,12 @@
           "geldigTot": {
             "$ref": "#/components/schemas/Beroepskaart.geldigTot"
           },
+          "begindatum": {
+            "$ref": "#/components/schemas/Beroepskaart.begindatum"
+          },
+          "einddatum": {
+            "$ref": "#/components/schemas/Beroepskaart.einddatum"
+          },
           "type": {
             "$ref": "#/components/schemas/Bewijsstuktype"
           },
@@ -4442,6 +4126,7 @@
         },
         "required": [
           "@type",
+          "begindatum",
           "credentialSubject"
         ]
       },
@@ -4462,6 +4147,18 @@
         "description": "Moment tot wanneer de Credential geldig is.",
         "type": "string",
         "format": "date-time"
+      },
+      "Arbeidskaart.begindatum": {
+        "title": "Arbeidskaart.begindatum",
+        "description": "Moment vanaf wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
+      },
+      "Arbeidskaart.einddatum": {
+        "title": "Arbeidskaart.einddatum",
+        "description": "Moment tot wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
       },
       "Arbeidskaart": {
         "title": "Arbeidskaart",
@@ -4489,6 +4186,12 @@
           "geldigTot": {
             "$ref": "#/components/schemas/Arbeidskaart.geldigTot"
           },
+          "begindatum": {
+            "$ref": "#/components/schemas/Arbeidskaart.begindatum"
+          },
+          "einddatum": {
+            "$ref": "#/components/schemas/Arbeidskaart.einddatum"
+          },
           "type": {
             "$ref": "#/components/schemas/Bewijsstuktype"
           },
@@ -4527,6 +4230,7 @@
         },
         "required": [
           "@type",
+          "begindatum",
           "credentialSubject"
         ]
       },
@@ -4552,6 +4256,18 @@
         "description": "Moment tot wanneer de Credential geldig is.",
         "type": "string",
         "format": "date-time"
+      },
+      "Paspoort.begindatum": {
+        "title": "Paspoort.begindatum",
+        "description": "Moment vanaf wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
+      },
+      "Paspoort.einddatum": {
+        "title": "Paspoort.einddatum",
+        "description": "Moment tot wanneer de instantie van deze klasse op het terrein van toepassing was.",
+        "type": "string",
+        "format": "date"
       },
       "Paspoort": {
         "title": "Paspoort",
@@ -4588,6 +4304,12 @@
           "geldigTot": {
             "$ref": "#/components/schemas/Paspoort.geldigTot"
           },
+          "begindatum": {
+            "$ref": "#/components/schemas/Paspoort.begindatum"
+          },
+          "einddatum": {
+            "$ref": "#/components/schemas/Paspoort.einddatum"
+          },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
           },
@@ -4623,6 +4345,7 @@
         },
         "required": [
           "@type",
+          "begindatum",
           "credentialSubject"
         ]
       },
@@ -5253,13 +4976,6 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Inwonerschap` op te halen."
       },
-      "Persoon.heeftPersoonsrelatie": {
-        "operationId": "PersoonGET",
-        "parameters": {
-          "id": "$response.body#/Persoon.heeftPersoonsrelatie/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoonsrelatie` op te halen."
-      },
       "Persoon.isLidVan": {
         "operationId": "PersoonGET",
         "parameters": {
@@ -5364,20 +5080,6 @@
           "id": "$response.body#/Gezinsrelatie.woonvorm/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Woonvormtype` op te halen."
-      },
-      "Gezinsrelatie.vanPersoon": {
-        "operationId": "GezinsrelatieGET",
-        "parameters": {
-          "id": "$response.body#/Gezinsrelatie.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
-      "Gezinsrelatie.metPersoon": {
-        "operationId": "GezinsrelatieGET",
-        "parameters": {
-          "id": "$response.body#/Gezinsrelatie.metPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
       },
       "Document.identificator": {
         "operationId": "DocumentGET",
@@ -5512,20 +5214,6 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Overschrijving` op te halen."
       },
-      "Huwelijk.vanPersoon": {
-        "operationId": "HuwelijkGET",
-        "parameters": {
-          "id": "$response.body#/Huwelijk.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
-      "Huwelijk.metPersoon": {
-        "operationId": "HuwelijkGET",
-        "parameters": {
-          "id": "$response.body#/Huwelijk.metPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
       "Registratietoestand.dossierstatus": {
         "operationId": "RegistratietoestandGET",
         "parameters": {
@@ -5659,20 +5347,6 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Samenlevingscontract` op te halen."
       },
-      "Samenwonen.vanPersoon": {
-        "operationId": "SamenwonenGET",
-        "parameters": {
-          "id": "$response.body#/Samenwonen.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
-      "Samenwonen.metPersoon": {
-        "operationId": "SamenwonenGET",
-        "parameters": {
-          "id": "$response.body#/Samenwonen.metPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
       "GeregistreerdPersoon.registratie": {
         "operationId": "GeregistreerdPersoonGET",
         "parameters": {
@@ -5749,13 +5423,6 @@
           "id": "$response.body#/GeregistreerdPersoon.heeftInwonerschap/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Inwonerschap` op te halen."
-      },
-      "GeregistreerdPersoon.heeftPersoonsrelatie": {
-        "operationId": "GeregistreerdPersoonGET",
-        "parameters": {
-          "id": "$response.body#/GeregistreerdPersoon.heeftPersoonsrelatie/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoonsrelatie` op te halen."
       },
       "GeregistreerdPersoon.isLidVan": {
         "operationId": "GeregistreerdPersoonGET",
@@ -6401,20 +6068,6 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Afstammingstype` op te halen."
       },
-      "AfstammingOpgaandeLijn.vanPersoon": {
-        "operationId": "AfstammingOpgaandeLijnGET",
-        "parameters": {
-          "id": "$response.body#/AfstammingOpgaandeLijn.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
-      "AfstammingOpgaandeLijn.metPersoon": {
-        "operationId": "AfstammingOpgaandeLijnGET",
-        "parameters": {
-          "id": "$response.body#/AfstammingOpgaandeLijn.metPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
       "Naamsverandering.type": {
         "operationId": "NaamsveranderingGET",
         "parameters": {
@@ -6506,20 +6159,6 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Rechtvaardingingtype` op te halen."
       },
-      "Bewindvoering.vanPersoon": {
-        "operationId": "BewindvoeringGET",
-        "parameters": {
-          "id": "$response.body#/Bewindvoering.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
-      "Bewindvoering.metPersoon": {
-        "operationId": "BewindvoeringGET",
-        "parameters": {
-          "id": "$response.body#/Bewindvoering.metPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
       "Uitvaartwijze.lijkbezorging": {
         "operationId": "UitvaartwijzeGET",
         "parameters": {
@@ -6604,40 +6243,12 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Roltype` op te halen."
       },
-      "Huisvestingsrelatie.vanPersoon": {
-        "operationId": "HuisvestingsrelatieGET",
-        "parameters": {
-          "id": "$response.body#/Huisvestingsrelatie.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
-      "Huisvestingsrelatie.metPersoon": {
-        "operationId": "HuisvestingsrelatieGET",
-        "parameters": {
-          "id": "$response.body#/Huisvestingsrelatie.metPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
       "AfstammingDalendeLijn.afstammingstype": {
         "operationId": "AfstammingDalendeLijnGET",
         "parameters": {
           "id": "$response.body#/AfstammingDalendeLijn.afstammingstype/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Afstammingstype` op te halen."
-      },
-      "AfstammingDalendeLijn.vanPersoon": {
-        "operationId": "AfstammingDalendeLijnGET",
-        "parameters": {
-          "id": "$response.body#/AfstammingDalendeLijn.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
-      "AfstammingDalendeLijn.metPersoon": {
-        "operationId": "AfstammingDalendeLijnGET",
-        "parameters": {
-          "id": "$response.body#/AfstammingDalendeLijn.metPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
       },
       "Voogdij.type": {
         "operationId": "VoogdijGET",
@@ -6652,20 +6263,6 @@
           "id": "$response.body#/Voogdij.rechtvaardiging/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Rechtvaardingingtype` op te halen."
-      },
-      "Voogdij.vanPersoon": {
-        "operationId": "VoogdijGET",
-        "parameters": {
-          "id": "$response.body#/Voogdij.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
-      "Voogdij.metPersoon": {
-        "operationId": "VoogdijGET",
-        "parameters": {
-          "id": "$response.body#/Voogdij.metPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
       },
       "Identiteitsbewijs.type": {
         "operationId": "IdentiteitsbewijsGET",

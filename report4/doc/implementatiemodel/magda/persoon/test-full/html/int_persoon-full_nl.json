@@ -1764,9 +1764,47 @@
       "applicationProfileDefinition": {
         "nl": "Een geheel van claims over een subject die door een uitgever worden verstrekt."
       },
+      "parents": [
+        {
+          "id": "https://data.vlaanderen.be/ns/generiek#VersieVolgensGeldigeTijd",
+          "vocabularyLabel": {
+            "nl": "Versie"
+          },
+          "applicationProfileLabel": {
+            "nl": "Versie"
+          }
+        }
+      ],
       "scope": "https://data.vlaanderen.be/id/concept/scope/External",
       "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
       "properties": [
+        {
+          "id": "http://www.w3.org/ns/prov#generatedAtTime",
+          "vocabularyLabel": {
+            "nl": "begindatum"
+          },
+          "applicationProfileLabel": {
+            "nl": "begindatum"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Moment vanaf wanneer de instantie van deze klasse op het terrein van toepassing was."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://www.w3.org/2018/credentials#VerifiableCredential",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#date",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "Date"
+            },
+            "applicationProfileLabel": {
+              "nl": "Date"
+            }
+          },
+          "minCount": "1",
+          "maxCount": "1"
+        },
         {
           "id": "https://www.w3.org/2018/credentials#credentialSubject",
           "vocabularyLabel": {
@@ -1793,6 +1831,33 @@
           },
           "minCount": "1",
           "maxCount": "*"
+        },
+        {
+          "id": "http://www.w3.org/ns/prov#invalidatedAtTime",
+          "vocabularyLabel": {
+            "nl": "einddatum"
+          },
+          "applicationProfileLabel": {
+            "nl": "einddatum"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Moment tot wanneer de instantie van deze klasse op het terrein van toepassing was."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://www.w3.org/2018/credentials#VerifiableCredential",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#date",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "Date"
+            },
+            "applicationProfileLabel": {
+              "nl": "Date"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "1"
         },
         {
           "id": "https://www.w3.org/2018/credentials#validUntil",
@@ -6097,36 +6162,6 @@
           "maxCount": "*"
         },
         {
-          "id": "https://data.vlaanderen.be/ns/persoon#heeftPersoonsrelatie",
-          "vocabularyLabel": {
-            "nl": "heeftPersoonsrelatie"
-          },
-          "applicationProfileLabel": {
-            "nl": "heeftPersoonsrelatie"
-          },
-          "vocabularyDefinition": {
-            "nl": "Persoonsrelatie van de persoon."
-          },
-          "applicationProfileDefinition": {
-            "nl": "Persoonsrelatie van de persoon."
-          },
-          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
-          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-          "domain": "http://www.w3.org/ns/person#Person",
-          "range": {
-            "id": "https://data.vlaanderen.be/ns/persoon#Persoonsrelatie",
-            "listedInDocument": true,
-            "vocabularyLabel": {
-              "nl": "Persoonsrelatie"
-            },
-            "applicationProfileLabel": {
-              "nl": "Persoonsrelatie"
-            }
-          },
-          "minCount": "0",
-          "maxCount": "*"
-        },
-        {
           "id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#heeftVerhuis",
           "vocabularyLabel": {
             "nl": "heeftVerhuis"
@@ -6699,60 +6734,6 @@
             }
           },
           "minCount": "0",
-          "maxCount": "1"
-        },
-        {
-          "id": "https://data.vlaanderen.be/ns/persoon#isRelatieMet",
-          "vocabularyLabel": {
-            "nl": "Persoon (target)"
-          },
-          "applicationProfileLabel": {
-            "nl": "metPersoon"
-          },
-          "applicationProfileDefinition": {
-            "nl": "De persoon waarmee de persoon een relatie heeft."
-          },
-          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
-          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-          "domain": "https://data.vlaanderen.be/ns/persoon#Persoonsrelatie",
-          "range": {
-            "id": "http://www.w3.org/ns/person#Person",
-            "listedInDocument": true,
-            "vocabularyLabel": {
-              "nl": "Persoon"
-            },
-            "applicationProfileLabel": {
-              "nl": "Persoon"
-            }
-          },
-          "minCount": "1",
-          "maxCount": "1"
-        },
-        {
-          "id": "https://data.vlaanderen.be/ns/persoon#Persoonsrelatie.persoon",
-          "vocabularyLabel": {
-            "nl": "Persoon (source)"
-          },
-          "applicationProfileLabel": {
-            "nl": "vanPersoon"
-          },
-          "applicationProfileDefinition": {
-            "nl": "Persoon die een persoonsrelatie heeft."
-          },
-          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
-          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-          "domain": "https://data.vlaanderen.be/ns/persoon#Persoonsrelatie",
-          "range": {
-            "id": "http://www.w3.org/ns/person#Person",
-            "listedInDocument": true,
-            "vocabularyLabel": {
-              "nl": "Persoon"
-            },
-            "applicationProfileLabel": {
-              "nl": "Persoon"
-            }
-          },
-          "minCount": "1",
           "maxCount": "1"
         }
       ]
