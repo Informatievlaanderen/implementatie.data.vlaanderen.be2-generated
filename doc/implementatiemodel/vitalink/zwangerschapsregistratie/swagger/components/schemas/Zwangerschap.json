@@ -24,21 +24,7 @@
       "$ref": "#/components/schemas/Zwangerschapstoestand"
     },
     "heeftPersoon": {
-      "oneOf": [
-        {
-          "$ref": "#/components/schemas/Persoon"
-        },
-        {
-          "$ref": "#/components/schemas/Zorgverlener"
-        }
-      ],
-      "discriminator": {
-        "propertyName": "@type",
-        "mapping": {
-          "Persoon": "#/components/schemas/Persoon",
-          "Zorgverlener": "#/components/schemas/Zorgverlener"
-        }
-      }
+      "$ref": "#/components/schemas/Persoon"
     },
     "heeftFoetus": {
       "type": "array",
@@ -51,6 +37,7 @@
   },
   "required": [
     "@type",
-    "identificator"
+    "toestand",
+    "heeftPersoon"
   ]
 }

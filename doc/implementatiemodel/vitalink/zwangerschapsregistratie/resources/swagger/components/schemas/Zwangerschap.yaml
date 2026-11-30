@@ -18,14 +18,7 @@ properties:
   toestand:
     $ref: '#/components/schemas/Zwangerschapstoestand'
   heeftPersoon:
-    oneOf:
-      - $ref: '#/components/schemas/Persoon'
-      - $ref: '#/components/schemas/Zorgverlener'
-    discriminator:
-      propertyName: '@type'
-      mapping:
-        Persoon: '#/components/schemas/Persoon'
-        Zorgverlener: '#/components/schemas/Zorgverlener'
+    $ref: '#/components/schemas/Persoon'
   heeftFoetus:
     type: array
     description: Een Zwangerschap heeft een of meerdere Foetussen. Lijst van Foetus items.
@@ -34,4 +27,5 @@ properties:
     minItems: 1
 required:
   - '@type'
-  - identificator
+  - toestand
+  - heeftPersoon
