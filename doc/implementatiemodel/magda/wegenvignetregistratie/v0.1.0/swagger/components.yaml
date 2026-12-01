@@ -1,10 +1,27 @@
-openapi: 3.0.4
+openapi: 3.1.0
 info:
-  title: Components of magda wegenvignetregistratie REST
+  title: Components of MAGDA Wegenvignetregistratie REST
   description: OSLO-conforme REST API voor informatie over wegenvignetregistratie
   version: 0.1.0
 components:
   schemas:
+    Euronorm.code:
+      title: Euronorm.code
+      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
+      type: string
+    Euronorm.voorkeursnaam:
+      title: Euronorm.voorkeursnaam
+      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Euronorm:
       title: Euronorm
       type: object
@@ -13,8 +30,33 @@ components:
         '@id':
           type: string
           format: uri
+        '@type':
+          type: string
+          description: Object type (klasse Euronorm)
+          pattern: ^Euronorm$
+        code:
+          $ref: '#/components/schemas/Euronorm.code'
+        voorkeursnaam:
+          $ref: '#/components/schemas/Euronorm.voorkeursnaam'
       required:
-        - '@id'
+        - '@type'
+    Brandstoftype.code:
+      title: Brandstoftype.code
+      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
+      type: string
+    Brandstoftype.voorkeursnaam:
+      title: Brandstoftype.voorkeursnaam
+      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Brandstoftype:
       title: Brandstoftype
       type: object
@@ -23,8 +65,33 @@ components:
         '@id':
           type: string
           format: uri
+        '@type':
+          type: string
+          description: Object type (klasse Brandstoftype)
+          pattern: ^Brandstoftype$
+        code:
+          $ref: '#/components/schemas/Brandstoftype.code'
+        voorkeursnaam:
+          $ref: '#/components/schemas/Brandstoftype.voorkeursnaam'
       required:
-        - '@id'
+        - '@type'
+    Motortype.code:
+      title: Motortype.code
+      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
+      type: string
+    Motortype.voorkeursnaam:
+      title: Motortype.voorkeursnaam
+      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Motortype:
       title: Motortype
       type: object
@@ -33,8 +100,16 @@ components:
         '@id':
           type: string
           format: uri
+        '@type':
+          type: string
+          description: Object type (klasse Motortype)
+          pattern: ^Motortype$
+        code:
+          $ref: '#/components/schemas/Motortype.code'
+        voorkeursnaam:
+          $ref: '#/components/schemas/Motortype.voorkeursnaam'
       required:
-        - '@id'
+        - '@type'
     Problemdetail.detail:
       title: Problemdetail.detail
       description: Mensleesbare beschrijving van de fout.
@@ -47,7 +122,7 @@ components:
     Problemdetail.status:
       title: Problemdetail.status
       description: 'HTTP foutcode. Zoals beschreven in <a href="https://www.rfc-editor.org/rfc/rfc7231">RFC7231</a>. Bijvoorbeeld: 404 voor "Not Found".'
-      type: number
+      type: integer
       format: int64
     Problemdetail.title:
       title: Problemdetail.title
@@ -122,7 +197,16 @@ components:
     Concept.voorkeursnaam:
       title: Concept.voorkeursnaam
       description: Naam waarmee het concept bij voorkeur wordt aangeduid.
-      type: string
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Concept:
       title: Concept
       type: object
@@ -358,7 +442,14 @@ components:
     Identificator.identificator:
       title: Identificator.identificator
       description: String gebruikt om het object uniek te identificeren. Type van de string slaat op het identificatiesysteem (inclusief de versie ervan), de string zelf op de eigenlijke identificator.
-      type: string
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@type':
+          type: string
+      required:
+        - '@value'
     Identificator:
       title: Identificator
       type: object

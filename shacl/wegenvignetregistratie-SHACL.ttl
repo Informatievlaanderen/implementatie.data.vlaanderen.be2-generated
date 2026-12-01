@@ -8,6 +8,7 @@
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#> rdfs:member <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#ProblemdetailShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#WegenvignetRegistratieEnvelopeShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#ConceptShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#RegistratieShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#NummerplaatShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#UitzonderingShape>,
@@ -15,6 +16,9 @@
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#VoertuigShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#MotorSpecificatieShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#WegenvignetregistratieShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#EuronormShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#BrandstoftypeShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#MotortypeShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#StringShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#UriShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#IntegerShape>,
@@ -22,11 +26,7 @@
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#DateTimeShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#LangStringShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#DateShape>,
-    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#IdentificatorShape>,
-    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#ConceptShape>,
-    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#EuronormShape>,
-    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#BrandstoftypeShape>,
-    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#MotortypeShape> .
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#IdentificatorShape> .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#AnnotatieShape> a shacl:NodeShape;
   rdfs:label "Annotatie"@nl;
@@ -58,7 +58,40 @@
   ];
   shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/generiek#Annotatie> .
 
-<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#ConceptShape> shacl:property [
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#BrandstoftypeShape> a shacl:NodeShape;
+  rdfs:label "Brandstoftype"@nl;
+  rdfs:comment "Het type brandstof dat geschikt is voor de motor of motoren van een voertuig."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Brandstoftype>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "code"@nl;
+    rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Brandstoftype.Code>;
+    shacl:description "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
+    shacl:maxCount 1;
+    shacl:name "code"@nl;
+    shacl:path skos:notation
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "voorkeursnaam"@nl;
+    rdfs:comment "Naam waarmee het concept bij voorkeur wordt aangeduid."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Brandstoftype.Voorkeursnaam>;
+    shacl:datatype rdf:langString;
+    shacl:description "Naam waarmee het concept bij voorkeur wordt aangeduid."@nl;
+    shacl:maxCount 1;
+    shacl:name "voorkeursnaam"@nl;
+    shacl:path skos:prefLabel
+  ];
+  shacl:targetClass skos:Concept .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#ConceptShape> a shacl:NodeShape;
+  rdfs:label "Concept"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Bedoeld om kennis te organiseren, Bijvoorbeeld: in een codelijst of taxonomie (een zgn ConceptScheme). Zie <a href=\"https://www.w3.org/TR/skos-reference/\">SKOS</a> voor meer informatie."@nl;
+  rdfs:comment "Idee of begrip."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Concept>;
+  shacl:closed false;
+  shacl:property [
     a shacl:PropertyShape;
     rdfs:label "code"@nl;
     rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
@@ -77,7 +110,8 @@
     shacl:maxCount 1;
     shacl:name "voorkeursnaam"@nl;
     shacl:path skos:prefLabel
-  ] .
+  ];
+  shacl:targetClass skos:Concept .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#DateShape> a shacl:NodeShape;
   rdfs:label "Date";
@@ -90,6 +124,33 @@
   rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#DateTime>;
   shacl:closed false;
   shacl:targetClass xsd:dateTime .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#EuronormShape> a shacl:NodeShape;
+  rdfs:label "Euronorm"@nl;
+  rdfs:comment "De emissienorm waaraan een Voertuig voldoet volgens de referentietabel die de FOD Mobiliteit en Vervoer (DIV) in België gebruikt om de emissienormcode (Euronorm) van voertuigen in de Kruispuntbank Voertuigen te registreren en te koppelen."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Euronorm>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "code"@nl;
+    rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Euronorm.Code>;
+    shacl:description "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
+    shacl:maxCount 1;
+    shacl:name "code"@nl;
+    shacl:path skos:notation
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "voorkeursnaam"@nl;
+    rdfs:comment "Naam waarmee het concept bij voorkeur wordt aangeduid."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Euronorm.Voorkeursnaam>;
+    shacl:datatype rdf:langString;
+    shacl:description "Naam waarmee het concept bij voorkeur wordt aangeduid."@nl;
+    shacl:maxCount 1;
+    shacl:name "voorkeursnaam"@nl;
+    shacl:path skos:prefLabel
+  ];
+  shacl:targetClass skos:Concept .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#GestructureerdeIdentificatorShape> a shacl:NodeShape;
   rdfs:label "GestructureerdeIdentificator"@nl;
@@ -189,6 +250,33 @@
     shacl:path schemas:engineType
   ];
   shacl:targetClass schemas:EngineSpecification .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#MotortypeShape> a shacl:NodeShape;
+  rdfs:label "Motortype"@nl;
+  rdfs:comment "Het type motor of motoren dat een voertuig aandrijft."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Motortype>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "code"@nl;
+    rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Motortype.Code>;
+    shacl:description "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
+    shacl:maxCount 1;
+    shacl:name "code"@nl;
+    shacl:path skos:notation
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "voorkeursnaam"@nl;
+    rdfs:comment "Naam waarmee het concept bij voorkeur wordt aangeduid."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#Motortype.Voorkeursnaam>;
+    shacl:datatype rdf:langString;
+    shacl:description "Naam waarmee het concept bij voorkeur wordt aangeduid."@nl;
+    shacl:maxCount 1;
+    shacl:name "voorkeursnaam"@nl;
+    shacl:path skos:prefLabel
+  ];
+  shacl:targetClass skos:Concept .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0#NummerplaatShape> a shacl:NodeShape;
   rdfs:label "Nummerplaat"@nl;
