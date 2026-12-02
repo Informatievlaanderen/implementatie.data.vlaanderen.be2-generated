@@ -2,36 +2,26 @@ openapi: 3.1.0
 info:
   title: Components of MAGDA Wegenvignetregistratie REST
   description: OSLO-conforme REST API voor informatie over wegenvignetregistratie
-  version: 0.1.0
+  version: 0.2.0
 components:
   schemas:
-    Problemdetail:
-      title: Problemdetail
+    Euronorm.code:
+      title: Euronorm.code
+      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
+      type: string
+    Euronorm.voorkeursnaam:
+      title: Euronorm.voorkeursnaam
+      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
       type: object
-      description: Meer gedetailleerde beschrijving van de fout in een HTTP response.
       properties:
-        '@id':
+        '@value':
           type: string
-          format: uri
-        '@type':
+        '@language':
           type: string
-          description: Object type (klasse Problemdetail)
-          pattern: ^Problemdetail$
-        detail:
-          $ref: '#/components/schemas/Problemdetail.detail'
-        instance:
-          $ref: '#/components/schemas/Problemdetail.instance'
-        status:
-          $ref: '#/components/schemas/Problemdetail.status'
-        title:
-          $ref: '#/components/schemas/Problemdetail.title'
-        type:
-          $ref: '#/components/schemas/Problemdetail.type'
+          pattern: ^nl$
       required:
-        - '@type'
-        - detail
-        - title
-        - type
+        - '@value'
+        - '@language'
     Euronorm:
       title: Euronorm
       type: object
@@ -50,6 +40,23 @@ components:
           $ref: '#/components/schemas/Euronorm.voorkeursnaam'
       required:
         - '@type'
+    Brandstoftype.code:
+      title: Brandstoftype.code
+      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
+      type: string
+    Brandstoftype.voorkeursnaam:
+      title: Brandstoftype.voorkeursnaam
+      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Brandstoftype:
       title: Brandstoftype
       type: object
@@ -68,6 +75,23 @@ components:
           $ref: '#/components/schemas/Brandstoftype.voorkeursnaam'
       required:
         - '@type'
+    Motortype.code:
+      title: Motortype.code
+      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
+      type: string
+    Motortype.voorkeursnaam:
+      title: Motortype.voorkeursnaam
+      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Motortype:
       title: Motortype
       type: object
@@ -98,7 +122,7 @@ components:
     Problemdetail.status:
       title: Problemdetail.status
       description: 'HTTP foutcode. Zoals beschreven in <a href="https://www.rfc-editor.org/rfc/rfc7231">RFC7231</a>. Bijvoorbeeld: 404 voor "Not Found".'
-      type: number
+      type: integer
       format: int64
     Problemdetail.title:
       title: Problemdetail.title
@@ -109,6 +133,33 @@ components:
       description: Aard van de fout.
       type: string
       format: uri
+    Problemdetail:
+      title: Problemdetail
+      type: object
+      description: Meer gedetailleerde beschrijving van de fout in een HTTP response.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          description: Object type (klasse Problemdetail)
+          pattern: ^Problemdetail$
+        detail:
+          $ref: '#/components/schemas/Problemdetail.detail'
+        instance:
+          $ref: '#/components/schemas/Problemdetail.instance'
+        status:
+          $ref: '#/components/schemas/Problemdetail.status'
+        title:
+          $ref: '#/components/schemas/Problemdetail.title'
+        type:
+          $ref: '#/components/schemas/Problemdetail.type'
+      required:
+        - '@type'
+        - detail
+        - title
+        - type
     WegenvignetRegistratieEnvelope:
       title: WegenvignetRegistratieEnvelope
       type: object
@@ -136,33 +187,9 @@ components:
         '@context':
           type: string
           description: URI of the JSON-LD versioned context file for this response.
-          pattern: ^https:\/\/implementatie.data.test-vlaanderen.be\/doc\/implementatiemodel\/magda\/wegenvignetregistratie\/v0.1.0\/context\/wegenvignetregistratie.jsonld$
+          pattern: ^https:\/\/implementatie.data.vlaanderen.be\/doc\/implementatiemodel\/magda\/wegenvignetregistratie\/v0.2.0\/context\/wegenvignetregistratie.jsonld$
       required:
         - '@type'
-    Motortype.code:
-      title: Motortype.code
-      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
-      type: string
-    Motortype.voorkeursnaam:
-      title: Motortype.voorkeursnaam
-      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
-      type: string
-    Euronorm.code:
-      title: Euronorm.code
-      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
-      type: string
-    Euronorm.voorkeursnaam:
-      title: Euronorm.voorkeursnaam
-      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
-      type: string
-    Brandstoftype.code:
-      title: Brandstoftype.code
-      description: Code waarmee het concept binnen de codelijst wordt aangeduid.
-      type: string
-    Brandstoftype.voorkeursnaam:
-      title: Brandstoftype.voorkeursnaam
-      description: Naam waarmee het concept bij voorkeur wordt aangeduid.
-      type: string
     Concept.code:
       title: Concept.code
       description: Code waarmee het concept binnen de codelijst wordt aangeduid.
@@ -170,7 +197,16 @@ components:
     Concept.voorkeursnaam:
       title: Concept.voorkeursnaam
       description: Naam waarmee het concept bij voorkeur wordt aangeduid.
-      type: string
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Concept:
       title: Concept
       type: object
@@ -406,7 +442,14 @@ components:
     Identificator.identificator:
       title: Identificator.identificator
       description: String gebruikt om het object uniek te identificeren. Type van de string slaat op het identificatiesysteem (inclusief de versie ervan), de string zelf op de eigenlijke identificator.
-      type: string
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@type':
+          type: string
+      required:
+        - '@value'
     Identificator:
       title: Identificator
       type: object
@@ -425,3 +468,79 @@ components:
           $ref: '#/components/schemas/GestructureerdeIdentificator'
       required:
         - '@type'
+  links:
+    WegenvignetRegistratieEnvelope.data:
+      operationId: WegenvignetRegistratieEnvelopeGET
+      parameters:
+        id: $response.body#/WegenvignetRegistratieEnvelope.data/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Wegenvignetregistratie` op te halen.
+    WegenvignetRegistratieEnvelope.warning:
+      operationId: WegenvignetRegistratieEnvelopeGET
+      parameters:
+        id: $response.body#/WegenvignetRegistratieEnvelope.warning/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Uitzondering` op te halen.
+    Registratie.nummerplaat:
+      operationId: RegistratieGET
+      parameters:
+        id: $response.body#/Registratie.nummerplaat/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Nummerplaat` op te halen.
+    Registratie.voertuig:
+      operationId: RegistratieGET
+      parameters:
+        id: $response.body#/Registratie.voertuig/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Voertuig` op te halen.
+    Nummerplaat.registratienummer:
+      operationId: NummerplaatGET
+      parameters:
+        id: $response.body#/Nummerplaat.registratienummer/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identificator` op te halen.
+    Uitzondering.oorsprong:
+      operationId: UitzonderingGET
+      parameters:
+        id: $response.body#/Uitzondering.oorsprong/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen.
+    Uitzondering.type:
+      operationId: UitzonderingGET
+      parameters:
+        id: $response.body#/Uitzondering.type/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen.
+    Uitzondering.omstandigheid:
+      operationId: UitzonderingGET
+      parameters:
+        id: $response.body#/Uitzondering.omstandigheid/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen.
+    Uitzondering.annotatie:
+      operationId: UitzonderingGET
+      parameters:
+        id: $response.body#/Uitzondering.annotatie/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Annotatie` op te halen.
+    Voertuig.emissienorm:
+      operationId: VoertuigGET
+      parameters:
+        id: $response.body#/Voertuig.emissienorm/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Euronorm` op te halen.
+    Voertuig.vin:
+      operationId: VoertuigGET
+      parameters:
+        id: $response.body#/Voertuig.vin/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identificator` op te halen.
+    Voertuig.voertuigMotor:
+      operationId: VoertuigGET
+      parameters:
+        id: $response.body#/Voertuig.voertuigMotor/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `MotorSpecificatie` op te halen.
+    MotorSpecificatie.brandstofType:
+      operationId: MotorSpecificatieGET
+      parameters:
+        id: $response.body#/MotorSpecificatie.brandstofType/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Brandstoftype` op te halen.
+    MotorSpecificatie.motorType:
+      operationId: MotorSpecificatieGET
+      parameters:
+        id: $response.body#/MotorSpecificatie.motorType/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Motortype` op te halen.
+    Wegenvignetregistratie.heeftVoertuigregistratie:
+      operationId: WegenvignetregistratieGET
+      parameters:
+        id: $response.body#/Wegenvignetregistratie.heeftVoertuigregistratie/@id
+      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Registratie` op te halen.
