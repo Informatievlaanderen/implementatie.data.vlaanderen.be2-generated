@@ -9,10 +9,10 @@
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#> rdfs:member <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#AdresseerbaarObjectShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#AdresShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#ObjectShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#GebouwShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#GebouweenheidShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#RuimtelijkeEenheidShape>,
-    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#ObjectShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#GebouwEnvelopShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#DataEnvelopShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#EnvelopShape>,
@@ -32,6 +32,8 @@
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#PuntShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#2DGebouwgeometrieShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#PolygoonShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#GeometrieMethodeWaardeShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#GeometrieSpecificatieWaardeShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#PerceelstatusShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#FunctieWaardeShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#GebouwstatusWaardeShape>,
@@ -311,7 +313,6 @@
   shacl:property [
     a shacl:PropertyShape;
     rdfs:label "geometrie"@nl;
-    <http://purl.org/vocab/vann/usageNote> ""@nl;
     rdfs:comment "De cartografische coöordinaten van het punt."@nl;
     rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#GeografischePositie.Geometrie>;
     shacl:class <http://www.opengis.net/ont/sf#Point>;
@@ -486,7 +487,11 @@
     shacl:name "identificator"@nl;
     shacl:path <http://www.w3.org/ns/adms#identifier>
   ];
-  shacl:targetClass prov:Entity .
+  shacl:targetClass <https://data.vlaanderen.be/ns/gebouw#Gebouweenheid>,
+    <https://data.vlaanderen.be/ns/perceel#RuimtelijkeEenheid>,
+    <https://data.vlaanderen.be/ns/adres#Adres>,
+    prov:Entity,
+    <https://data.vlaanderen.be/ns/gebouw#Gebouw> .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#PolygoonShape> a shacl:NodeShape;
   rdfs:label "Polygoon"@nl;

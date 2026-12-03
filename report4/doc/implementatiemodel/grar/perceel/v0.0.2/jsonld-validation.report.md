@@ -2,19 +2,19 @@
 
 #||# -------------------------------------  
 
-2026-12-03T07:58:12.234Z info: [JsonLdValidationService]: Loaded 62 URI prefixes into whitelist
+2026-12-03T08:41:17.287Z info: [JsonLdValidationService]: Loaded 62 URI prefixes into whitelist
 
-2026-12-03T07:58:12.239Z info: [JsonLdValidationService]: Loaded 1 labels into label whitelist
+2026-12-03T08:41:17.292Z info: [JsonLdValidationService]: Loaded 1 labels into label whitelist
 
-2026-12-03T07:58:12.324Z warn: [JsonLdValidationService]: Found non-whitelisted assigned URI: http://www.w3.org/1999/xhtml/vocab#link for subject: [urn:oslo-toolchain:4a008447c07ff11b15c044c7dcd1400dbbf563634aa1cf7dd802dc5716415993](all-perceel-im.jsonld#L1519)
+2026-12-03T08:41:17.370Z warn: [JsonLdValidationService]: Found non-whitelisted assigned URI: http://www.w3.org/1999/xhtml/vocab#link for subject: [urn:oslo-toolchain:4a008447c07ff11b15c044c7dcd1400dbbf563634aa1cf7dd802dc5716415993](all-perceel-im.jsonld#L1519)
 
-2026-12-03T07:58:12.328Z info: [JsonLdValidationService]: Validation found 1 non-whitelisted assigned URIs
+2026-12-03T08:41:17.374Z info: [JsonLdValidationService]: Validation found 1 non-whitelisted assigned URIs
 
-2026-12-03T07:58:12.328Z info: [JsonLdValidationService]: Validation successful! All sentences seem to be valid, no spelling mistakes or abbreviations found.
+2026-12-03T08:41:17.374Z info: [JsonLdValidationService]: Validation successful! All sentences seem to be valid, no spelling mistakes or abbreviations found.
 
-2026-12-03T07:58:12.328Z info: [JsonLdValidationService]: Validation successful! All labels seem to be valid, no spelling mistakes or abbreviations found.
+2026-12-03T08:41:17.374Z info: [JsonLdValidationService]: Validation successful! All labels seem to be valid, no spelling mistakes or abbreviations found.
 
-2026-12-03T07:58:12.328Z info: [JsonLdValidationService]: Validation successful! All base URIs seem to be valid.
+2026-12-03T08:41:17.374Z info: [JsonLdValidationService]: Validation successful! All base URIs seem to be valid.
 
-2026-12-03T07:58:12.328Z info: [JsonLdValidationService]: Validation successful! All referenced classes and attributes seem to be included.
+2026-12-03T08:41:17.374Z info: [JsonLdValidationService]: Validation successful! All referenced classes and attributes seem to be included.
 

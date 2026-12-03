@@ -2,27 +2,35 @@
 
 #||# -------------------------------------
 
-2026-12-03T07:57:12.672Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Gebouw:Gebouw:(Gebouw -> RuimtelijkeEenheid) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.928Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Perceel:RuimtelijkeEenheid:(RuimtelijkeEenheid -> Object) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Perceel:RuimtelijkeEenheid:(RuimtelijkeEenheid -> AdresseerbaarObject) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.929Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Gebouw:Gebouw:(Gebouw -> Object) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Gebouw:Gebouweenheid:(Gebouweenheid -> AdresseerbaarObject) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.929Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Gebouw:Gebouweenheid:(Gebouweenheid -> Object) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:DataEnvelop:(DataEnvelop -> Envelope) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.929Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Adres:Adres:(Adres -> Object) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:GebouwenEnvelop:(GebouwenEnvelop -> DataEnvelop) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.930Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Gebouw:Gebouw:(Gebouw -> RuimtelijkeEenheid) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:GebouwEnvelop:(GebouwEnvelop -> DataEnvelop) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.930Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Perceel:RuimtelijkeEenheid:(RuimtelijkeEenheid -> AdresseerbaarObject) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:SF:Punt:(Punt -> Geometrie) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.930Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-Gebouw:Gebouweenheid:(Gebouweenheid -> AdresseerbaarObject) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:SF:Polygoon:(Polygoon -> Geometrie) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.930Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:DataEnvelop:(DataEnvelop -> Envelope) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:GebouweenhedenEnvelop:(GebouweenhedenEnvelop -> DataEnvelop) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.931Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:GebouwenEnvelop:(GebouwenEnvelop -> DataEnvelop) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.674Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:GebouweenheidEnvelop:(GebouweenheidEnvelop -> DataEnvelop) is not an association with a source role. Ignoring this connector.
+2026-12-03T08:39:50.931Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:GebouwEnvelop:(GebouwEnvelop -> DataEnvelop) is not an association with a source role. Ignoring this connector.
 
-2026-12-03T07:57:12.675Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
+2026-12-03T08:39:50.931Z info: Connector Model:Implementatiemodel-GRAR-Adres:SF:Punt:(Punt -> Geometrie) is not an association with a source role. Ignoring this connector.
+
+2026-12-03T08:39:50.931Z info: Connector Model:Implementatiemodel-GRAR-Adres:SF:Polygoon:(Polygoon -> Geometrie) is not an association with a source role. Ignoring this connector.
+
+2026-12-03T08:39:50.931Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:GebouweenhedenEnvelop:(GebouweenhedenEnvelop -> DataEnvelop) is not an association with a source role. Ignoring this connector.
+
+2026-12-03T08:39:50.931Z info: Connector Model:Implementatiemodel-GRAR-Adres:OSLO-GRAR-IM:GebouweenheidEnvelop:(GebouweenheidEnvelop -> DataEnvelop) is not an association with a source role. Ignoring this connector.
+
+2026-12-03T08:39:50.932Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
 
 #||# -------------------------------------
 

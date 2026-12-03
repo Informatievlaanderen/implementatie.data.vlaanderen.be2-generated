@@ -14,9 +14,31 @@
     },
     "data": {
       "type": "array",
-      "description": "De collectie van de uitgewisselde data en zijn metadata elementen. Lijst van Gebouw items.",
+      "description": "De collectie data die de envelop bevat. Lijst van Object items.",
       "items": {
-        "$ref": "#/components/schemas/Gebouw"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Adres"
+          },
+          {
+            "$ref": "#/components/schemas/Gebouw"
+          },
+          {
+            "$ref": "#/components/schemas/Gebouweenheid"
+          },
+          {
+            "$ref": "#/components/schemas/RuimtelijkeEenheid"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Adres": "#/components/schemas/Adres",
+            "Gebouw": "#/components/schemas/Gebouw",
+            "Gebouweenheid": "#/components/schemas/Gebouweenheid",
+            "RuimtelijkeEenheid": "#/components/schemas/RuimtelijkeEenheid"
+          }
+        }
       },
       "minItems": 1
     },
