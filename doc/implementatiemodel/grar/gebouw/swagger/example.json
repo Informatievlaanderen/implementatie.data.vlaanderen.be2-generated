@@ -1455,6 +1455,20 @@
               }
             },
             "links": {
+              "Gebouw.geometrie": {
+                "operationId": "GebouwGET",
+                "parameters": {
+                  "id": "$response.body#/Gebouw.geometrie/@id"
+                },
+                "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `2DGebouwgeometrie` op te halen."
+              },
+              "Gebouw.gebouwstatus": {
+                "operationId": "GebouwGET",
+                "parameters": {
+                  "id": "$response.body#/Gebouw.gebouwstatus/@id"
+                },
+                "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `GebouwstatusWaarde` op te halen."
+              },
               "Gebouw.bestaatUit": {
                 "operationId": "GebouwGET",
                 "parameters": {
@@ -1678,12 +1692,26 @@
               }
             },
             "links": {
+              "Gebouweenheid.functie": {
+                "operationId": "GebouweenheidGET",
+                "parameters": {
+                  "id": "$response.body#/Gebouweenheid.functie/@id"
+                },
+                "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FunctieWaarde` op te halen."
+              },
               "Gebouweenheid.positie": {
                 "operationId": "GebouweenheidGET",
                 "parameters": {
                   "id": "$response.body#/Gebouweenheid.positie/@id"
                 },
                 "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `GeografischePositie` op te halen."
+              },
+              "Gebouweenheid.gebouweenheidstatus": {
+                "operationId": "GebouweenheidGET",
+                "parameters": {
+                  "id": "$response.body#/Gebouweenheid.gebouweenheidstatus/@id"
+                },
+                "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `GebouweenheidstatusWaarde` op te halen."
               },
               "Gebouweenheid.isDeelVan": {
                 "operationId": "GebouweenheidGET",
@@ -3793,6 +3821,12 @@
           "detail": {
             "$ref": "#/components/schemas/Gebouw.detail"
           },
+          "geometrie": {
+            "$ref": "#/components/schemas/2DGebouwgeometrie"
+          },
+          "gebouwstatus": {
+            "$ref": "#/components/schemas/GebouwstatusWaarde"
+          },
           "bestaatUit": {
             "type": "array",
             "description": "Gebouweenheid die deel uitmaakt van het gebouw. Lijst van Gebouweenheid items.",
@@ -3867,8 +3901,14 @@
           "detail": {
             "$ref": "#/components/schemas/Gebouweenheid.detail"
           },
+          "functie": {
+            "$ref": "#/components/schemas/FunctieWaarde"
+          },
           "positie": {
             "$ref": "#/components/schemas/GeografischePositie"
+          },
+          "gebouweenheidstatus": {
+            "$ref": "#/components/schemas/GebouweenheidstatusWaarde"
           },
           "isDeelVan": {
             "$ref": "#/components/schemas/Gebouw"

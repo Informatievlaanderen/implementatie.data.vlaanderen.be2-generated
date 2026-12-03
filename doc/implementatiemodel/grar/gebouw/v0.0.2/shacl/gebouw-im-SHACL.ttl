@@ -146,15 +146,15 @@
     <https://implementatie.data.vlaanderen.be/ns/grar/gebouw#GebouweenhedenEnvelop>,
     <https://implementatie.data.vlaanderen.be/ns/grar/gebouw#GebouweenheidEnvelop>;
   shacl:xone ([
-      shacl:not _:df_2_36;
+      shacl:not _:df_2_40;
       shacl:property _:df_2_20
     ] [shacl:property _:df_2_18,
-        _:df_2_36]),
+        _:df_2_40]),
     ([
-      shacl:not _:df_2_41;
+      shacl:not _:df_2_45;
       shacl:property _:df_2_20
     ] [shacl:property _:df_2_19,
-        _:df_2_41]) .
+        _:df_2_45]) .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#EnvelopShape> a shacl:NodeShape;
   rdfs:label "envelop"@nl;
@@ -192,6 +192,26 @@
     shacl:maxCount 1;
     shacl:name "detail"@nl;
     shacl:path rdfs:seeAlso
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "geometrie"@nl;
+    rdfs:comment "2D- of 2.5D-geometrische voorstelling van het gebouw."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#Gebouw.Geometrie>;
+    shacl:class <https://data.vlaanderen.be/ns/gebouw#2DGebouwgeometrie>;
+    shacl:description "2D- of 2.5D-geometrische voorstelling van het gebouw."@nl;
+    shacl:maxCount 1;
+    shacl:name "geometrie"@nl;
+    shacl:path <https://data.vlaanderen.be/ns/gebouw#Gebouw.geometrie>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "gebouwstatus"@nl;
+    rdfs:comment "Fase van de levensloop waarin het gebouw zich bevindt."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#Gebouw.Gebouwstatus>;
+    shacl:description "Fase van de levensloop waarin het gebouw zich bevindt."@nl;
+    shacl:maxCount 1;
+    shacl:name "gebouwstatus"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <https://data.vlaanderen.be/ns/gebouw#Gebouw.status>
   ], [
     a shacl:PropertyShape;
     rdfs:label "bestaatUit"@nl;
@@ -276,6 +296,16 @@
     shacl:path rdfs:seeAlso
   ], [
     a shacl:PropertyShape;
+    rdfs:label "functie"@nl;
+    rdfs:comment "Functie waarvoor de gebouweenheid in de realiteit (zoals vastgesteld op het terrein) gebruikt wordt."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#Gebouweenheid.Functie>;
+    shacl:description "Functie waarvoor de gebouweenheid in de realiteit (zoals vastgesteld op het terrein) gebruikt wordt."@nl;
+    shacl:maxCount 1;
+    shacl:name "functie"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <https://data.vlaanderen.be/ns/gebouw#functie>
+  ], [
+    a shacl:PropertyShape;
     rdfs:label "positie"@nl;
     rdfs:comment "Positie van een karakeristiek punt dat de positie van het adres vertegenwoordigt volgens een bepaalde specificatie en inclusief informatie over de herkomst van de positie."@nl;
     rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#Gebouweenheid.Positie>;
@@ -284,6 +314,16 @@
     shacl:maxCount 1;
     shacl:name "positie"@nl;
     shacl:path <https://data.vlaanderen.be/ns/adres#positie>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "gebouweenheidstatus"@nl;
+    rdfs:comment "Fase van de levensloop waarin de gebouweenheid zich bevindt."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/gebouw/v0.0.2#Gebouweenheid.Gebouweenheidstatus>;
+    shacl:description "Fase van de levensloop waarin de gebouweenheid zich bevindt."@nl;
+    shacl:maxCount 1;
+    shacl:name "gebouweenheidstatus"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <https://data.vlaanderen.be/ns/gebouw#Gebouweenheid.status>
   ], [
     a shacl:PropertyShape;
     rdfs:label "isDeelVan"@nl;
@@ -632,8 +672,8 @@ _:df_2_20 a shacl:PropertyShape;
   shacl:or ([shacl:class prov:Entity] [shacl:class <https://data.vlaanderen.be/ns/adres#Adres>] [shacl:class <https://data.vlaanderen.be/ns/gebouw#Gebouw>] [shacl:class <https://data.vlaanderen.be/ns/gebouw#Gebouweenheid>] [shacl:class <https://data.vlaanderen.be/ns/perceel#RuimtelijkeEenheid>]);
   shacl:path <https://implementatie.data.vlaanderen.be/ns/grar/gebouw#data> .
 
-_:df_2_36 a shacl:PropertyShape;
+_:df_2_40 a shacl:PropertyShape;
   shacl:class <https://implementatie.data.vlaanderen.be/ns/grar/gebouw#GebouwEnvelop> .
 
-_:df_2_41 a shacl:PropertyShape;
+_:df_2_45 a shacl:PropertyShape;
   shacl:class <https://implementatie.data.vlaanderen.be/ns/grar/gebouw#GebouwenEnvelop> .
