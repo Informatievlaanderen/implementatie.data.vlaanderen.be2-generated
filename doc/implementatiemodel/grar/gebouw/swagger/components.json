@@ -77,6 +77,12 @@
           "@id"
         ]
       },
+      "Adres.detail": {
+        "title": "Adres.detail",
+        "description": "Een bron dat additionele info over het object bevat.",
+        "type": "string",
+        "format": "uri"
+      },
       "Adres.objectId": {
         "title": "Adres.objectId",
         "description": "Een identificator van het object.",
@@ -106,6 +112,9 @@
             "type": "string",
             "description": "Object type (klasse Adres)",
             "pattern": "^Adres$"
+          },
+          "detail": {
+            "$ref": "#/components/schemas/Adres.detail"
           },
           "isToegekendAan": {
             "type": "array",
@@ -140,6 +149,12 @@
           "@type"
         ]
       },
+      "Gebouw.detail": {
+        "title": "Gebouw.detail",
+        "description": "Een bron dat additionele info over het object bevat.",
+        "type": "string",
+        "format": "uri"
+      },
       "Gebouw.objectId": {
         "title": "Gebouw.objectId",
         "description": "Een identificator van het object.",
@@ -169,6 +184,9 @@
             "type": "string",
             "description": "Object type (klasse Gebouw)",
             "pattern": "^Gebouw$"
+          },
+          "detail": {
+            "$ref": "#/components/schemas/Gebouw.detail"
           },
           "bestaatUit": {
             "type": "array",
@@ -201,6 +219,12 @@
         "title": "Gebouweenheid.afwijkingVastgesteld",
         "description": "Wanneer de definitie van een gebouweenheid niet werd gevolgd en dus 'afwijkend' is.",
         "type": "boolean"
+      },
+      "Gebouweenheid.detail": {
+        "title": "Gebouweenheid.detail",
+        "description": "Een bron dat additionele info over het object bevat.",
+        "type": "string",
+        "format": "uri"
       },
       "Gebouweenheid.objectId": {
         "title": "Gebouweenheid.objectId",
@@ -235,6 +259,9 @@
           "afwijkingVastgesteld": {
             "$ref": "#/components/schemas/Gebouweenheid.afwijkingVastgesteld"
           },
+          "detail": {
+            "$ref": "#/components/schemas/Gebouweenheid.detail"
+          },
           "positie": {
             "$ref": "#/components/schemas/GeografischePositie"
           },
@@ -259,6 +286,12 @@
         "required": [
           "@type"
         ]
+      },
+      "RuimtelijkeEenheid.detail": {
+        "title": "RuimtelijkeEenheid.detail",
+        "description": "Een bron dat additionele info over het object bevat.",
+        "type": "string",
+        "format": "uri"
       },
       "RuimtelijkeEenheid.objectId": {
         "title": "RuimtelijkeEenheid.objectId",
@@ -290,6 +323,9 @@
             "description": "Object type (klasse RuimtelijkeEenheid)",
             "pattern": "^RuimtelijkeEenheid$"
           },
+          "detail": {
+            "$ref": "#/components/schemas/RuimtelijkeEenheid.detail"
+          },
           "toegekendAdres": {
             "type": "array",
             "description": "Het adres toegekend aan het adresseerbaar object. Lijst van Adres items.",
@@ -309,6 +345,12 @@
           "@type"
         ]
       },
+      "GebouwEnvelop.volgende": {
+        "title": "GebouwEnvelop.volgende",
+        "description": "De URL waar de volgende pagina objecten kan gevonden worden.",
+        "type": "string",
+        "format": "uri"
+      },
       "GebouwEnvelop": {
         "title": "GebouwEnvelop",
         "type": "object",
@@ -325,12 +367,21 @@
           },
           "data": {
             "$ref": "#/components/schemas/Gebouw"
+          },
+          "volgende": {
+            "$ref": "#/components/schemas/GebouwEnvelop.volgende"
           }
         },
         "required": [
           "@type",
           "data"
         ]
+      },
+      "DataEnvelop.volgende": {
+        "title": "DataEnvelop.volgende",
+        "description": "De URL waar de volgende pagina objecten kan gevonden worden.",
+        "type": "string",
+        "format": "uri"
       },
       "DataEnvelop": {
         "title": "DataEnvelop",
@@ -345,11 +396,20 @@
             "type": "string",
             "description": "Object type (klasse DataEnvelop)",
             "pattern": "^DataEnvelop$"
+          },
+          "volgende": {
+            "$ref": "#/components/schemas/DataEnvelop.volgende"
           }
         },
         "required": [
           "@type"
         ]
+      },
+      "GebouwenEnvelop.volgende": {
+        "title": "GebouwenEnvelop.volgende",
+        "description": "De URL waar de volgende pagina objecten kan gevonden worden.",
+        "type": "string",
+        "format": "uri"
       },
       "GebouwenEnvelop": {
         "title": "GebouwenEnvelop",
@@ -372,6 +432,9 @@
               "$ref": "#/components/schemas/Gebouw"
             },
             "minItems": 1
+          },
+          "volgende": {
+            "$ref": "#/components/schemas/GebouwenEnvelop.volgende"
           }
         },
         "required": [
@@ -443,6 +506,12 @@
           "type"
         ]
       },
+      "GebouweenhedenEnvelop.volgende": {
+        "title": "GebouweenhedenEnvelop.volgende",
+        "description": "De URL waar de volgende pagina objecten kan gevonden worden.",
+        "type": "string",
+        "format": "uri"
+      },
       "GebouweenhedenEnvelop": {
         "title": "GebouweenhedenEnvelop",
         "type": "object",
@@ -464,11 +533,20 @@
               "$ref": "#/components/schemas/Gebouweenheid"
             },
             "minItems": 1
+          },
+          "volgende": {
+            "$ref": "#/components/schemas/GebouweenhedenEnvelop.volgende"
           }
         },
         "required": [
           "@type"
         ]
+      },
+      "GebouweenheidEnvelop.volgende": {
+        "title": "GebouweenheidEnvelop.volgende",
+        "description": "De URL waar de volgende pagina objecten kan gevonden worden.",
+        "type": "string",
+        "format": "uri"
       },
       "GebouweenheidEnvelop": {
         "title": "GebouweenheidEnvelop",
@@ -486,11 +564,42 @@
           },
           "data": {
             "$ref": "#/components/schemas/Gebouweenheid"
+          },
+          "volgende": {
+            "$ref": "#/components/schemas/GebouweenheidEnvelop.volgende"
           }
         },
         "required": [
           "@type",
           "data"
+        ]
+      },
+      "Link.href": {
+        "title": "Link.href",
+        "description": "De referentie URI.",
+        "type": "string",
+        "format": "uri"
+      },
+      "Link": {
+        "title": "Link",
+        "type": "object",
+        "description": "Link beschrijft een hyperlink naar een andere resource volgens HAL.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Link)",
+            "pattern": "^Link$"
+          },
+          "href": {
+            "$ref": "#/components/schemas/Link.href"
+          }
+        },
+        "required": [
+          "@type"
         ]
       },
       "Identificator.identificator": {
@@ -739,25 +848,6 @@
           "@type",
           "geometrie",
           "methode"
-        ]
-      },
-      "Link": {
-        "title": "Link",
-        "type": "object",
-        "description": "Link beschrijft een hyperlink naar een andere resource volgens HAL.",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          },
-          "@type": {
-            "type": "string",
-            "description": "Object type (klasse Link)",
-            "pattern": "^Link$"
-          }
-        },
-        "required": [
-          "@type"
         ]
       },
       "Polygoon.gml": {

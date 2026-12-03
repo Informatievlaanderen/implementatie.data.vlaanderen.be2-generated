@@ -9,14 +9,17 @@
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#> rdfs:member <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#BelgischAdresShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#ObjectShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#ProblemdetailShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#RuimtelijkeEenheidShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#KadastraalPlanperceelShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#LinksShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#DataEnvelopShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#PerceelEnvelopShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#PercelenEnvelopShape>,
-    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#GestructureerdeIdentificatorShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#StringShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#UriShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#IntegerShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#GestructureerdeIdentificatorShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#IdentificatorShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#AnyURIShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#LinkShape>,
@@ -78,15 +81,15 @@
     <https://implementatie.data.vlaanderen.be/ns/grar/perceel#PerceelEnvelop>,
     <https://implementatie.data.vlaanderen.be/ns/grar/perceel#PercelenEnvelop>;
   shacl:xone ([
-      shacl:not _:df_2_21;
-      shacl:property _:df_2_13
-    ] [shacl:property _:df_2_15,
-        _:df_2_21]),
-    ([
       shacl:not _:df_2_26;
-      shacl:property _:df_2_13
-    ] [shacl:property _:df_2_18,
-        _:df_2_26]) .
+      shacl:property _:df_2_18
+    ] [shacl:property _:df_2_20,
+        _:df_2_26]),
+    ([
+      shacl:not _:df_2_31;
+      shacl:property _:df_2_18
+    ] [shacl:property _:df_2_23,
+        _:df_2_31]) .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#GestructureerdeIdentificatorShape> a shacl:NodeShape;
   rdfs:label "GestructureerdeIdentificator"@nl;
@@ -167,6 +170,12 @@
     shacl:path dc:creator
   ];
   shacl:targetClass <http://www.w3.org/ns/adms#Identifier> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#IntegerShape> a shacl:NodeShape;
+  rdfs:label "Integer";
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#Integer>;
+  shacl:closed false;
+  shacl:targetClass xsd:integer .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#KadastraalPlanperceelShape> a shacl:NodeShape;
   rdfs:label "KadastraalPlanperceel"@nl;
@@ -257,7 +266,7 @@
   rdfs:comment "De collectie van de uitgewisselde perceel en hun metadata elementen."@nl;
   rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#PerceelEnvelop>;
   shacl:closed false;
-  shacl:property _:df_2_18;
+  shacl:property _:df_2_23;
   shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/grar/perceel#PerceelEnvelop> .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#PercelenEnvelopShape> a shacl:NodeShape;
@@ -265,8 +274,72 @@
   rdfs:comment "De collectie van de uitgewisselde percelen en hun metadata elementen."@nl;
   rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#PercelenEnvelop>;
   shacl:closed false;
-  shacl:property _:df_2_15;
+  shacl:property _:df_2_20;
   shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/grar/perceel#PercelenEnvelop> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#ProblemdetailShape> a shacl:NodeShape;
+  rdfs:label "Problemdetail"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Dit ter aanvulling van een HTTP statuscode,bijvoorbeeld bij een 400 (Bad request) statuscode om aan te geven waarom de request slecht was. Gebaseerd op <a href=\"https://www.rfc-editor.org/rfc/rfc7807\">RFC7807</a>."@nl;
+  rdfs:comment "Meer gedetailleerde beschrijving van de fout in een HTTP response."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#Problemdetail>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "detail"@nl;
+    rdfs:comment "Mensleesbare beschrijving van de fout."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#Problemdetail.Detail>;
+    shacl:datatype xsd:string;
+    shacl:description "Mensleesbare beschrijving van de fout."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "detail"@nl;
+    shacl:path dc:description
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "instance"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld: de verwijzing naar de request."@nl;
+    rdfs:comment "Verwijzing naar de instantie van het object waarop de fout betrekking heeft."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#Problemdetail.Instance>;
+    shacl:datatype xsd:anyURI;
+    shacl:description "Verwijzing naar de instantie van het object waarop de fout betrekking heeft."@nl;
+    shacl:maxCount 1;
+    shacl:name "instance"@nl;
+    shacl:path dc:references
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "status"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Zoals beschreven in <a href=\"https://www.rfc-editor.org/rfc/rfc7231\">RFC7231</a>. Bijvoorbeeld: 404 voor \"Not Found\"."@nl;
+    rdfs:comment "HTTP foutcode."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#Problemdetail.Status>;
+    shacl:datatype xsd:integer;
+    shacl:description "HTTP foutcode."@nl;
+    shacl:maxCount 1;
+    shacl:name "status"@nl;
+    shacl:path <http://www.w3.org/ns/adms#status>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "title"@nl;
+    rdfs:comment "Korte mensleesbare beschrijving van de fout."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#Problemdetail.Title>;
+    shacl:datatype xsd:string;
+    shacl:description "Korte mensleesbare beschrijving van de fout."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "title"@nl;
+    shacl:path dc:title
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "type"@nl;
+    rdfs:comment "Aard van de fout."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#Problemdetail.Type>;
+    shacl:datatype xsd:anyURI;
+    shacl:description "Aard van de fout."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "type"@nl;
+    shacl:path dc:type
+  ];
+  shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/generiek#Problemdetail> .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#RuimtelijkeEenheidShape> a shacl:NodeShape;
   rdfs:label "RuimtelijkeEenheid"@nl;
@@ -324,9 +397,15 @@
   shacl:closed false;
   shacl:targetClass xsd:string .
 
-_:df_4_17 .
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#UriShape> a shacl:NodeShape;
+  rdfs:label "Uri";
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#Uri>;
+  shacl:closed false;
+  shacl:targetClass xsd:anyURI .
 
-_:df_2_13 a shacl:PropertyShape;
+_:df_4_22 .
+
+_:df_2_18 a shacl:PropertyShape;
   rdfs:label "data"@nl;
   rdfs:comment "De collectie data die de envelop bevat."@nl;
   rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#DataEnvelop.Data>;
@@ -335,7 +414,7 @@ _:df_2_13 a shacl:PropertyShape;
   shacl:or ([shacl:class prov:Entity] [shacl:class <https://data.vlaanderen.be/ns/adres#Adres>] [shacl:class <https://data.vlaanderen.be/ns/perceel#RuimtelijkeEenheid>] [shacl:class <https://data.vlaanderen.be/ns/perceel#KadastraalPlanperceel>]);
   shacl:path <https://implementatie.data.vlaanderen.be/ns/grar/perceel#data> .
 
-_:df_2_15 a shacl:PropertyShape;
+_:df_2_20 a shacl:PropertyShape;
   rdfs:label "data"@nl;
   rdfs:comment "De collectie van de uitgewisselde data en zijn metadata elementen."@nl;
   rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#PercelenEnvelop.Data>;
@@ -344,7 +423,7 @@ _:df_2_15 a shacl:PropertyShape;
   shacl:name "data"@nl;
   shacl:path <https://implementatie.data.vlaanderen.be/ns/grar/perceel#data> .
 
-_:df_2_18 a shacl:PropertyShape;
+_:df_2_23 a shacl:PropertyShape;
   rdfs:label "data"@nl;
   rdfs:comment "De collectie van de uitgewisselde data en zijn metadata elementen."@nl;
   rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/grar/perceel/v0.0.2#PerceelEnvelop.Data>;
@@ -355,8 +434,8 @@ _:df_2_18 a shacl:PropertyShape;
   shacl:name "data"@nl;
   shacl:path <https://implementatie.data.vlaanderen.be/ns/grar/perceel#data> .
 
-_:df_2_21 a shacl:PropertyShape;
+_:df_2_26 a shacl:PropertyShape;
   shacl:class <https://implementatie.data.vlaanderen.be/ns/grar/perceel#PercelenEnvelop> .
 
-_:df_2_26 a shacl:PropertyShape;
+_:df_2_31 a shacl:PropertyShape;
   shacl:class <https://implementatie.data.vlaanderen.be/ns/grar/perceel#PerceelEnvelop> .
