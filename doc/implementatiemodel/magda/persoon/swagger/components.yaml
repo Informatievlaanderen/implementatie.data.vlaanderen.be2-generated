@@ -1,8 +1,14 @@
-openapi: 3.0.4
+openapi: 3.1.0
 info:
-  title: Components of MAGDA geefPersoon REST
-  description: MAGDA OSLO-conforme REST API voor geefPersoon (MVP)
-  version: 0.2.0
+  title: Components of MAGDA persoon.personen REST
+  description: MAGDA OSLO-conforme REST API voor persoon.personen (MVP)
+  contact:
+    name: MAGDA
+    url: https://vlaamseoverheid.atlassian.net/servicedesk/customer/portal/2038
+  license:
+    name: Gebruiksvoorwaarden
+    url: https://vlaamseoverheid.atlassian.net/wiki/spaces/MG/pages/9056387121/persoon.personen+-+v1#Gebruiksvoorwaarden
+  version: 0.4.0
 components:
   schemas:
     Woonvormtype:
@@ -19,6 +25,16 @@ components:
       title: RedenAfwezigheid
       type: object
       description: Enumeratie van RedenAfwezigheid
+      properties:
+        '@id':
+          type: string
+          format: uri
+      required:
+        - '@id'
+    AfstammingDalendelijnstype:
+      title: AfstammingDalendelijnstype
+      type: object
+      description: Enumeratie van AfstammingDalendelijnstype
       properties:
         '@id':
           type: string
@@ -105,6 +121,16 @@ components:
           format: uri
       required:
         - '@id'
+    AfstammingOpgaandelijntype:
+      title: AfstammingOpgaandelijntype
+      type: object
+      description: Enumeratie van AfstammingOpgaandelijntype
+      properties:
+        '@id':
+          type: string
+          format: uri
+      required:
+        - '@id'
     Gezinsrelatietype:
       title: Gezinsrelatietype
       type: object
@@ -135,6 +161,52 @@ components:
           format: uri
       required:
         - '@id'
+    Persoon.voornaam:
+      title: Persoon.voornaam
+      type: object
+      description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Persoon.achternaam:
+      title: Persoon.achternaam
+      type: object
+      description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Persoon.creatiedatum:
+      title: Persoon.creatiedatum
+      type: object
+      description: Datum waarop de gegevens zijn ingevoerd.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
+    Persoon.modificatiedatum:
+      title: Persoon.modificatiedatum
+      type: object
+      description: Datum waarop de gegevens werden bijgewerkt.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
     Persoon:
       title: Persoon
       type: object
@@ -149,27 +221,15 @@ components:
           pattern: ^Persoon$
         voornaam:
           type: array
-          description: Lijst van String items.
+          description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie. Lijst van String items.
           items:
-            type: object
-            description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.
-            properties:
-              '@value':
-                type: string
-            required:
-              - '@value'
+            $ref: '#/components/schemas/Persoon.voornaam'
           minItems: 1
         achternaam:
           type: array
-          description: Lijst van String items.
+          description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt. Lijst van String items.
           items:
-            type: object
-            description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.
-            properties:
-              '@value':
-                type: string
-            required:
-              - '@value'
+            $ref: '#/components/schemas/Persoon.achternaam'
           minItems: 1
         contactinfo:
           $ref: '#/components/schemas/Contactinfo'
@@ -185,19 +245,21 @@ components:
           $ref: '#/components/schemas/Overlijden'
         heeftInwonerschap:
           type: array
-          description: Lijst van Inwonerschap items.
+          description: Inwonerschap van de persoon. Lijst van Inwonerschap items.
           items:
             $ref: '#/components/schemas/Inwonerschap'
           minItems: 1
         heeftPersoonsrelatie:
           type: array
-          description: Lijst van Persoonsrelatie items.
+          description: Persoonsrelatie van de persoon. Lijst van Persoonsrelatie items.
           items:
             oneOf:
               - $ref: '#/components/schemas/Gezinsrelatie'
               - $ref: '#/components/schemas/Huwelijk'
               - $ref: '#/components/schemas/Samenwonen'
               - $ref: '#/components/schemas/Afstamming'
+              - $ref: '#/components/schemas/AfstammingDalendeLijn'
+              - $ref: '#/components/schemas/AfstammingOpgaandeLijn'
             discriminator:
               propertyName: '@type'
               mapping:
@@ -205,42 +267,47 @@ components:
                 Huwelijk: '#/components/schemas/Huwelijk'
                 Samenwonen: '#/components/schemas/Samenwonen'
                 Afstamming: '#/components/schemas/Afstamming'
+                AfstammingDalendeLijn: '#/components/schemas/AfstammingDalendeLijn'
+                AfstammingOpgaandeLijn: '#/components/schemas/AfstammingOpgaandeLijn'
           minItems: 1
         isLidVan:
           type: array
-          description: Lijst van Gezin items.
+          description: Persoon die tot een Gezin behoort. Lijst van Gezin items.
           items:
             $ref: '#/components/schemas/Gezin'
           minItems: 1
         creatiedatum:
-          type: object
-          description: Datum waarop de gegevens zijn ingevoerd.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/Persoon.creatiedatum'
         modificatiedatum:
-          type: object
-          description: Datum waarop de gegevens werden bijgewerkt.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/Persoon.modificatiedatum'
         bron:
           $ref: '#/components/schemas/Organisatie'
       required:
+        - '@type'
+    Plaats.plaatsnaam:
+      title: Plaats.plaatsnaam
+      type: object
+      description: Naam van de plaats of van het gebied.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Plaats.landcode:
+      title: Plaats.landcode
+      type: object
+      description: Code van het land waartoe de plaats behoort.
+      properties:
+        '@value':
+          type: string
+        '@type':
+          type: string
+      required:
+        - '@value'
         - '@type'
     Plaats:
       title: Plaats
@@ -255,25 +322,9 @@ components:
           description: Object type (klasse Plaats)
           pattern: ^Plaats$
         plaatsnaam:
-          type: object
-          description: Naam van de plaats of van het gebied.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Plaats.plaatsnaam'
         landcode:
-          type: object
-          description: Code van het land waartoe de plaats behoort.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Plaats.landcode'
       required:
         - '@type'
     Gezinsrelatie:
@@ -292,13 +343,13 @@ components:
           $ref: '#/components/schemas/Gezinsrelatietype'
         metPersoon:
           oneOf:
-            - $ref: '#/components/schemas/Persoon'
-            - $ref: '#/components/schemas/GeregistreerdPersoon'
+            - $ref: '#/components/schemas/PersoonReferentie'
+            - $ref: '#/components/schemas/GeregistreerdPersoonReferentie'
           discriminator:
             propertyName: '@type'
             mapping:
-              Persoon: '#/components/schemas/Persoon'
-              GeregistreerdPersoon: '#/components/schemas/GeregistreerdPersoon'
+              PersoonReferentie: '#/components/schemas/PersoonReferentie'
+              GeregistreerdPersoonReferentie: '#/components/schemas/GeregistreerdPersoonReferentie'
       required:
         - '@type'
         - metPersoon
@@ -372,13 +423,13 @@ components:
           $ref: '#/components/schemas/Plaats'
         metPersoon:
           oneOf:
-            - $ref: '#/components/schemas/Persoon'
-            - $ref: '#/components/schemas/GeregistreerdPersoon'
+            - $ref: '#/components/schemas/PersoonReferentie'
+            - $ref: '#/components/schemas/GeregistreerdPersoonReferentie'
           discriminator:
             propertyName: '@type'
             mapping:
-              Persoon: '#/components/schemas/Persoon'
-              GeregistreerdPersoon: '#/components/schemas/GeregistreerdPersoon'
+              PersoonReferentie: '#/components/schemas/PersoonReferentie'
+              GeregistreerdPersoonReferentie: '#/components/schemas/GeregistreerdPersoonReferentie'
       required:
         - '@type'
         - metPersoon
@@ -396,7 +447,7 @@ components:
           pattern: ^Registratie$
         dossierstatus:
           type: array
-          description: Lijst van Dossierstatus items.
+          description: 'Toestand van het dossier van de Registratie. In het Rijksregister gebruikt wanneer de inschrijving in het register niet meer geldig is, bijvoorbeeld: omdat de persoon uit het register is geschrapt of een eerdere registratie werd geannuleerd of de persoon is overleden, etc. Lijst van Dossierstatus items.'
           items:
             $ref: '#/components/schemas/Dossierstatus'
           minItems: 1
@@ -405,6 +456,34 @@ components:
         redenAfwezigheid:
           $ref: '#/components/schemas/RedenAfwezigheid'
       required:
+        - '@type'
+    Versie.creatiedatum:
+      title: Versie.creatiedatum
+      type: object
+      description: Datum waarop de gegevens zijn ingevoerd.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
+    Versie.modificatiedatum:
+      title: Versie.modificatiedatum
+      type: object
+      description: Datum waarop de gegevens werden bijgewerkt.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
         - '@type'
     Versie:
       title: Versie
@@ -419,31 +498,9 @@ components:
           description: Object type (klasse Versie)
           pattern: ^Versie$
         creatiedatum:
-          type: object
-          description: Datum waarop de gegevens zijn ingevoerd.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/Versie.creatiedatum'
         modificatiedatum:
-          type: object
-          description: Datum waarop de gegevens werden bijgewerkt.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/Versie.modificatiedatum'
         bron:
           $ref: '#/components/schemas/Organisatie'
       required:
@@ -462,6 +519,66 @@ components:
           pattern: ^FormeleOrganisatie$
       required:
         - '@type'
+    Problemdetail.type:
+      title: Problemdetail.type
+      type: object
+      description: Aard van de fout.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          pattern: ^AnyURI$
+      required:
+        - '@id'
+        - '@type'
+    Problemdetail.title:
+      title: Problemdetail.title
+      type: object
+      description: Korte mensleesbare beschrijving van de fout.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Problemdetail.status:
+      title: Problemdetail.status
+      type: object
+      description: 'HTTP foutcode. Zoals beschreven in <a href="https://www.rfc-editor.org/rfc/rfc7231">RFC7231</a>. Bijvoorbeeld: 404 voor "Not Found".'
+      properties:
+        '@value':
+          type: number
+          format: int64
+        '@type':
+          type: string
+          pattern: ^Integer$
+      required:
+        - '@value'
+        - '@type'
+    Problemdetail.detail:
+      title: Problemdetail.detail
+      type: object
+      description: Mensleesbare beschrijving van de fout.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Problemdetail.instance:
+      title: Problemdetail.instance
+      type: object
+      description: 'Verwijzing naar de instantie van het object waarop de fout betrekking heeft. Bijvoorbeeld: de verwijzing naar de request.'
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          pattern: ^AnyURI$
+      required:
+        - '@id'
+        - '@type'
     Problemdetail:
       title: Problemdetail
       type: object
@@ -475,52 +592,21 @@ components:
           description: Object type (klasse Problemdetail)
           pattern: ^Problemdetail$
         type:
-          type: object
-          description: Aard van de fout.
-          properties:
-            '@id':
-              type: string
-              format: uri
-          required:
-            - '@id'
+          $ref: '#/components/schemas/Problemdetail.type'
         title:
-          type: object
-          description: Korte mensleesbare beschrijving van de fout.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Problemdetail.title'
         status:
-          type: object
-          description: 'HTTP foutcode. Zoals beschreven in <a href="https://www.rfc-editor.org/rfc/rfc7231">RFC7231</a>. Bijvoorbeeld: 404 voor "Not Found".'
-          properties:
-            '@value':
-              type: number
-              format: int64
-            '@type':
-              type: string
-              pattern: ^Integer$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/Problemdetail.status'
         detail:
-          type: object
-          description: Mensleesbare beschrijving van de fout.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Problemdetail.detail'
         instance:
-          type: object
-          description: 'Verwijzing naar de instantie van het object waarop de fout betrekking heeft. Bijvoorbeeld: de verwijzing naar de request.'
-          properties:
-            '@id':
-              type: string
-              format: uri
-          required:
-            - '@id'
+          $ref: '#/components/schemas/Problemdetail.instance'
+        errors:
+          type: array
+          description: Mogelijke validatie-fouten die de aanleiding geven voor het probleem. Lijst van Error items.
+          items:
+            $ref: '#/components/schemas/Error'
+          minItems: 1
       required:
         - '@type'
         - type
@@ -540,7 +626,7 @@ components:
           pattern: ^PersonEnvelope$
         warning:
           type: array
-          description: Lijst van Uitzondering items.
+          description: Foutmeldingen die opgetreden zijn bij het afleveren van de data. Foutmeldingen kunnen ook optreden bij HTTP 200 waarbij validatiefouten worden meegegeven zoals MAGDA Uitzonderingen. Lijst van Uitzondering items.
           items:
             $ref: '#/components/schemas/Uitzondering'
           minItems: 1
@@ -549,10 +635,24 @@ components:
         '@context':
           type: string
           description: URI of the JSON-LD versioned context file for this response.
-          pattern: ^https:\/\/implementatie.data.dev-vlaanderen.be\/\/doc\/implementatiemodel\/magda\/persoon\/v0.2.0\/context\/persoon.jsonld$
+          pattern: ^https:\/\/implementatie.data.dev-vlaanderen.be\/doc\/implementatiemodel\/magda\/persoon\/v0.4.0\/context\/persoon.jsonld$
       required:
         - '@type'
         - data
+    NietMededeelbaar.sinds:
+      title: NietMededeelbaar.sinds
+      type: object
+      description: Datum wanneer de beslissing genomen is dat de informatie vertrouwelijk is.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
     NietMededeelbaar:
       title: NietMededeelbaar
       type: object
@@ -566,18 +666,7 @@ components:
           description: Object type (klasse NietMededeelbaar)
           pattern: ^NietMededeelbaar$
         sinds:
-          type: object
-          description: Datum wanneer de beslissing genomen is dat de informatie vertrouwelijk is.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/NietMededeelbaar.sinds'
         periode:
           $ref: '#/components/schemas/Periode'
       required:
@@ -598,7 +687,7 @@ components:
           $ref: '#/components/schemas/Jurisdictie'
         heeftVerblijfplaats:
           type: array
-          description: Lijst van Verblijfplaats items.
+          description: Plaats waar een persoon verblijft. Lijst van Verblijfplaats items.
           items:
             oneOf:
               - $ref: '#/components/schemas/Domicilie'
@@ -642,16 +731,62 @@ components:
           $ref: '#/components/schemas/Plaats'
         metPersoon:
           oneOf:
-            - $ref: '#/components/schemas/Persoon'
-            - $ref: '#/components/schemas/GeregistreerdPersoon'
+            - $ref: '#/components/schemas/PersoonReferentie'
+            - $ref: '#/components/schemas/GeregistreerdPersoonReferentie'
           discriminator:
             propertyName: '@type'
             mapping:
-              Persoon: '#/components/schemas/Persoon'
-              GeregistreerdPersoon: '#/components/schemas/GeregistreerdPersoon'
+              PersoonReferentie: '#/components/schemas/PersoonReferentie'
+              GeregistreerdPersoonReferentie: '#/components/schemas/GeregistreerdPersoonReferentie'
       required:
         - '@type'
         - metPersoon
+    GeregistreerdPersoon.voornaam:
+      title: GeregistreerdPersoon.voornaam
+      type: object
+      description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    GeregistreerdPersoon.achternaam:
+      title: GeregistreerdPersoon.achternaam
+      type: object
+      description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    GeregistreerdPersoon.creatiedatum:
+      title: GeregistreerdPersoon.creatiedatum
+      type: object
+      description: Datum waarop de gegevens zijn ingevoerd.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
+    GeregistreerdPersoon.modificatiedatum:
+      title: GeregistreerdPersoon.modificatiedatum
+      type: object
+      description: Datum waarop de gegevens werden bijgewerkt.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
     GeregistreerdPersoon:
       title: GeregistreerdPersoon
       type: object
@@ -670,33 +805,21 @@ components:
           $ref: '#/components/schemas/Registratie'
         beheerder:
           type: array
-          description: Lijst van AdministratiefBeheerder items.
+          description: 'Verwijzing naar de Adminstratiefbeheerder van het dossier van de persoon. Normaal is er maar 1 beheerder aanwezig bij een persoon, maar in uitzonderlijke gevallen kunnen er meerdere beheerders zijn. Bijvoorbeeld: de persoon heeft een adres in het buitenland, is aan het verhuizen tussen gemeenten, etc. Lijst van AdministratiefBeheerder items.'
           items:
             $ref: '#/components/schemas/AdministratiefBeheerder'
           minItems: 1
         voornaam:
           type: array
-          description: Lijst van String items.
+          description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie. Lijst van String items.
           items:
-            type: object
-            description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.
-            properties:
-              '@value':
-                type: string
-            required:
-              - '@value'
+            $ref: '#/components/schemas/GeregistreerdPersoon.voornaam'
           minItems: 1
         achternaam:
           type: array
-          description: Lijst van String items.
+          description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt. Lijst van String items.
           items:
-            type: object
-            description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.
-            properties:
-              '@value':
-                type: string
-            required:
-              - '@value'
+            $ref: '#/components/schemas/GeregistreerdPersoon.achternaam'
           minItems: 1
         contactinfo:
           $ref: '#/components/schemas/Contactinfo'
@@ -712,19 +835,21 @@ components:
           $ref: '#/components/schemas/Overlijden'
         heeftInwonerschap:
           type: array
-          description: Lijst van Inwonerschap items.
+          description: Inwonerschap van de persoon. Lijst van Inwonerschap items.
           items:
             $ref: '#/components/schemas/Inwonerschap'
           minItems: 1
         heeftPersoonsrelatie:
           type: array
-          description: Lijst van Persoonsrelatie items.
+          description: Persoonsrelatie van de persoon. Lijst van Persoonsrelatie items.
           items:
             oneOf:
               - $ref: '#/components/schemas/Gezinsrelatie'
               - $ref: '#/components/schemas/Huwelijk'
               - $ref: '#/components/schemas/Samenwonen'
               - $ref: '#/components/schemas/Afstamming'
+              - $ref: '#/components/schemas/AfstammingDalendeLijn'
+              - $ref: '#/components/schemas/AfstammingOpgaandeLijn'
             discriminator:
               propertyName: '@type'
               mapping:
@@ -732,39 +857,19 @@ components:
                 Huwelijk: '#/components/schemas/Huwelijk'
                 Samenwonen: '#/components/schemas/Samenwonen'
                 Afstamming: '#/components/schemas/Afstamming'
+                AfstammingDalendeLijn: '#/components/schemas/AfstammingDalendeLijn'
+                AfstammingOpgaandeLijn: '#/components/schemas/AfstammingOpgaandeLijn'
           minItems: 1
         isLidVan:
           type: array
-          description: Lijst van Gezin items.
+          description: Persoon die tot een Gezin behoort. Lijst van Gezin items.
           items:
             $ref: '#/components/schemas/Gezin'
           minItems: 1
         creatiedatum:
-          type: object
-          description: Datum waarop de gegevens zijn ingevoerd.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/GeregistreerdPersoon.creatiedatum'
         modificatiedatum:
-          type: object
-          description: Datum waarop de gegevens werden bijgewerkt.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/GeregistreerdPersoon.modificatiedatum'
         bron:
           $ref: '#/components/schemas/Organisatie'
       required:
@@ -790,49 +895,10 @@ components:
           $ref: '#/components/schemas/NietMededeelbaar'
       required:
         - '@type'
-    Afstamming:
-      title: Afstamming
-      type: object
-      description: "Afstamming\_is de dalende lijn van\_bloedverwantschap\_tussen verschillende\_generaties."
-      properties:
-        '@id':
-          type: string
-          format: uri
-        '@type':
-          type: string
-          description: Object type (klasse Afstamming)
-          pattern: ^Afstamming$
-        datumVanAfstamming:
-          type: object
-          description: De datum waarop de afstamming wordt vastgesteld.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
-        afstammingstype:
-          $ref: '#/components/schemas/Afstammingstype'
-        metPersoon:
-          oneOf:
-            - $ref: '#/components/schemas/Persoon'
-            - $ref: '#/components/schemas/GeregistreerdPersoon'
-          discriminator:
-            propertyName: '@type'
-            mapping:
-              Persoon: '#/components/schemas/Persoon'
-              GeregistreerdPersoon: '#/components/schemas/GeregistreerdPersoon'
-      required:
-        - '@type'
-        - metPersoon
     AangegevenAdres:
       title: AangegevenAdres
       type: object
-      description: Adres dat door een persoon wordt opgegeven als hoofdverblijplaats.
+      description: Adres dat door een persoon wordt opgegeven als hoofdverblijfplaats.
       properties:
         '@id':
           type: string
@@ -876,7 +942,7 @@ components:
     Contactadres:
       title: Contactadres
       type: object
-      description: Het domicillie adres voor personen die in het BIS, RAD of RAN register geregistreerd zijn bij KSZ.
+      description: Het domicillieadres voor personen die in het BIS, RAD of RAN register geregistreerd zijn bij KSZ.
       properties:
         '@id':
           type: string
@@ -893,6 +959,29 @@ components:
           $ref: '#/components/schemas/NietMededeelbaar'
       required:
         - '@type'
+    Uitzondering.datum:
+      title: Uitzondering.datum
+      type: object
+      description: De datum waarop de Uitzondering aangemaakt werd.
+      properties:
+        '@value':
+          type: string
+          format: date-time
+        '@type':
+          type: string
+          pattern: ^DateTime$
+      required:
+        - '@value'
+        - '@type'
+    Uitzondering.diagnose:
+      title: Uitzondering.diagnose
+      type: object
+      description: Een beschrijving waarom de Uitzondering aangemaakt werd.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
     Uitzondering:
       title: Uitzondering
       type: object
@@ -906,26 +995,9 @@ components:
           description: Object type (klasse Uitzondering)
           pattern: ^Uitzondering$
         datum:
-          type: object
-          description: De datum waarop de Uitzondering aangemaakt werd.
-          properties:
-            '@value':
-              type: string
-              format: date-time
-            '@type':
-              type: string
-              pattern: ^DateTime$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/Uitzondering.datum'
         diagnose:
-          type: object
-          description: Een beschrijving waarom de Uitzondering aangemaakt werd.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Uitzondering.diagnose'
         oorsprong:
           $ref: '#/components/schemas/UitzonderingOorsprong'
         type:
@@ -934,7 +1006,7 @@ components:
           $ref: '#/components/schemas/Omstandigheid'
         annotatie:
           type: array
-          description: Lijst van Annotatie items.
+          description: Verwijzing naar annotaties die bij de Uitzondering horen. Lijst van Annotatie items.
           items:
             $ref: '#/components/schemas/Annotatie'
           minItems: 1
@@ -954,6 +1026,24 @@ components:
           pattern: ^BelgischAdres$
       required:
         - '@type'
+    Annotatie.waarde:
+      title: Annotatie.waarde
+      type: object
+      description: De waarde van het veld.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Annotatie.naam:
+      title: Annotatie.naam
+      type: object
+      description: Naam van het veld.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
     Annotatie:
       title: Annotatie
       type: object
@@ -967,21 +1057,9 @@ components:
           description: Object type (klasse Annotatie)
           pattern: ^Annotatie$
         waarde:
-          type: object
-          description: De waarde van het veld.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Annotatie.waarde'
         naam:
-          type: object
-          description: Naam van het veld.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Annotatie.naam'
       required:
         - '@type'
         - waarde
@@ -1029,7 +1107,7 @@ components:
               GeregistreerdPersoon: '#/components/schemas/GeregistreerdPersoon'
         gezinslid:
           type: array
-          description: Lijst van Persoon items.
+          description: Personen waaruit het gezin bestaat. Lijst van Persoon items.
           items:
             oneOf:
               - $ref: '#/components/schemas/Persoon'
@@ -1058,6 +1136,19 @@ components:
           $ref: '#/components/schemas/BurgerlijkeStaatType'
       required:
         - '@type'
+    Organisatie.voorkeursnaam:
+      title: Organisatie.voorkeursnaam
+      type: object
+      description: Naam waarmee de Organisatie bij voorkeur wordt aangeduid.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Organisatie:
       title: Organisatie
       type: object
@@ -1071,17 +1162,7 @@ components:
           description: Object type (klasse Organisatie)
           pattern: ^Organisatie$
         voorkeursnaam:
-          type: object
-          description: Naam waarmee de Organisatie bij voorkeur wordt aangeduid.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Organisatie.voorkeursnaam'
         identificator:
           $ref: '#/components/schemas/Identificator'
       required:
@@ -1102,6 +1183,20 @@ components:
           $ref: '#/components/schemas/Adresvoorstelling'
       required:
         - '@type'
+    Referentieadres.einddatum:
+      title: Referentieadres.einddatum
+      type: object
+      description: De datum waarop het referentieadres vervalt.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
     Referentieadres:
       title: Referentieadres
       type: object
@@ -1115,18 +1210,7 @@ components:
           description: Object type (klasse Referentieadres)
           pattern: ^Referentieadres$
         einddatum:
-          type: object
-          description: De datum waarop het referentieadres vervalt.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/Referentieadres.einddatum'
         verblijfsadres:
           $ref: '#/components/schemas/Adresvoorstelling'
         status:
@@ -1138,7 +1222,7 @@ components:
     VerblijfplaatsBuitenlandDomicilie:
       title: VerblijfplaatsBuitenlandDomicilie
       type: object
-      description: Hoofdverblijplaats in het buitenland.
+      description: Hoofdverblijfplaats in het buitenland.
       properties:
         '@id':
           type: string
@@ -1158,7 +1242,7 @@ components:
     VerblijfplaatsBuitenland:
       title: VerblijfplaatsBuitenland
       type: object
-      description: Verblijplaats in het buitenland.
+      description: Verblijfplaats in het buitenland.
       properties:
         '@id':
           type: string
@@ -1174,7 +1258,7 @@ components:
     WettelijkVerblijf:
       title: WettelijkVerblijf
       type: object
-      description: Juridisch vastgelegde verblijplaats.
+      description: Juridisch vastgelegde verblijfplaats.
       properties:
         '@id':
           type: string
@@ -1187,6 +1271,19 @@ components:
           $ref: '#/components/schemas/Adresvoorstelling'
       required:
         - '@type'
+    AdministratiefBeheerder.voorkeursnaam:
+      title: AdministratiefBeheerder.voorkeursnaam
+      type: object
+      description: Naam waarmee de Organisatie bij voorkeur wordt aangeduid.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     AdministratiefBeheerder:
       title: AdministratiefBeheerder
       type: object
@@ -1200,23 +1297,346 @@ components:
           description: Object type (klasse AdministratiefBeheerder)
           pattern: ^AdministratiefBeheerder$
         voorkeursnaam:
-          type: object
-          description: Naam waarmee de Organisatie bij voorkeur wordt aangeduid.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/AdministratiefBeheerder.voorkeursnaam'
         type:
           $ref: '#/components/schemas/AdministratiefBeheerdertype'
         identificator:
           $ref: '#/components/schemas/Identificator'
       required:
         - '@type'
+    AfstammingDalendeLijn.datumVanAfstamming:
+      title: AfstammingDalendeLijn.datumVanAfstamming
+      type: object
+      description: De datum waarop de afstamming wordt vastgesteld.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
+    AfstammingDalendeLijn:
+      title: AfstammingDalendeLijn
+      type: object
+      description: Juridische band tussen een kind en zijn ouder vanuit het standpunt van de ouder.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          description: Object type (klasse AfstammingDalendeLijn)
+          pattern: ^AfstammingDalendeLijn$
+        afstammingstype:
+          oneOf:
+            - $ref: '#/components/schemas/Afstammingstype'
+            - $ref: '#/components/schemas/AfstammingDalendelijnstype'
+            - $ref: '#/components/schemas/AfstammingOpgaandelijntype'
+          discriminator:
+            propertyName: '@type'
+            mapping:
+              Afstammingstype: '#/components/schemas/Afstammingstype'
+              AfstammingDalendelijnstype: '#/components/schemas/AfstammingDalendelijnstype'
+              AfstammingOpgaandelijntype: '#/components/schemas/AfstammingOpgaandelijntype'
+        metPersoon:
+          oneOf:
+            - $ref: '#/components/schemas/PersoonReferentie'
+            - $ref: '#/components/schemas/GeregistreerdPersoonReferentie'
+          discriminator:
+            propertyName: '@type'
+            mapping:
+              PersoonReferentie: '#/components/schemas/PersoonReferentie'
+              GeregistreerdPersoonReferentie: '#/components/schemas/GeregistreerdPersoonReferentie'
+        datumVanAfstamming:
+          $ref: '#/components/schemas/AfstammingDalendeLijn.datumVanAfstamming'
+      required:
+        - '@type'
+        - metPersoon
+    AfstammingOpgaandeLijn.datumVanAfstamming:
+      title: AfstammingOpgaandeLijn.datumVanAfstamming
+      type: object
+      description: De datum waarop de afstamming wordt vastgesteld.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
+    AfstammingOpgaandeLijn:
+      title: AfstammingOpgaandeLijn
+      type: object
+      description: Juridische band tussen een kind en zijn ouder vanuit het standpunt van het kind.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          description: Object type (klasse AfstammingOpgaandeLijn)
+          pattern: ^AfstammingOpgaandeLijn$
+        afstammingstype:
+          oneOf:
+            - $ref: '#/components/schemas/Afstammingstype'
+            - $ref: '#/components/schemas/AfstammingDalendelijnstype'
+            - $ref: '#/components/schemas/AfstammingOpgaandelijntype'
+          discriminator:
+            propertyName: '@type'
+            mapping:
+              Afstammingstype: '#/components/schemas/Afstammingstype'
+              AfstammingDalendelijnstype: '#/components/schemas/AfstammingDalendelijnstype'
+              AfstammingOpgaandelijntype: '#/components/schemas/AfstammingOpgaandelijntype'
+        metPersoon:
+          oneOf:
+            - $ref: '#/components/schemas/PersoonReferentie'
+            - $ref: '#/components/schemas/GeregistreerdPersoonReferentie'
+          discriminator:
+            propertyName: '@type'
+            mapping:
+              PersoonReferentie: '#/components/schemas/PersoonReferentie'
+              GeregistreerdPersoonReferentie: '#/components/schemas/GeregistreerdPersoonReferentie'
+        datumVanAfstamming:
+          $ref: '#/components/schemas/AfstammingOpgaandeLijn.datumVanAfstamming'
+      required:
+        - '@type'
+        - metPersoon
+    PersoonReferentie.achternaam:
+      title: PersoonReferentie.achternaam
+      type: object
+      description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    PersoonReferentie.voornaam:
+      title: PersoonReferentie.voornaam
+      type: object
+      description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    PersoonReferentie:
+      title: PersoonReferentie
+      type: object
+      description: Natuurlijk persoon.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          description: Object type (klasse PersoonReferentie)
+          pattern: ^PersoonReferentie$
+        achternaam:
+          type: array
+          description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt. Lijst van String items.
+          items:
+            $ref: '#/components/schemas/PersoonReferentie.achternaam'
+          minItems: 1
+        voornaam:
+          type: array
+          description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie. Lijst van String items.
+          items:
+            $ref: '#/components/schemas/PersoonReferentie.voornaam'
+          minItems: 1
+        geslacht:
+          $ref: '#/components/schemas/Geslacht'
+        heeftGeboorte:
+          $ref: '#/components/schemas/Geboorte'
+        heeftOverlijden:
+          $ref: '#/components/schemas/Overlijden'
+      required:
+        - '@type'
+    GeregistreerdPersoonReferentie.achternaam:
+      title: GeregistreerdPersoonReferentie.achternaam
+      type: object
+      description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    GeregistreerdPersoonReferentie.voornaam:
+      title: GeregistreerdPersoonReferentie.voornaam
+      type: object
+      description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    GeregistreerdPersoonReferentie.creatiedatum:
+      title: GeregistreerdPersoonReferentie.creatiedatum
+      type: object
+      description: Datum waarop de gegevens zijn ingevoerd.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
+    GeregistreerdPersoonReferentie.modificatiedatum:
+      title: GeregistreerdPersoonReferentie.modificatiedatum
+      type: object
+      description: Datum waarop de gegevens werden bijgewerkt.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
+        - '@type'
+    GeregistreerdPersoonReferentie:
+      title: GeregistreerdPersoonReferentie
+      type: object
+      description: Persoon waarvan de gegevens zijn ingeschreven in een register.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          description: Object type (klasse GeregistreerdPersoonReferentie)
+          pattern: ^GeregistreerdPersoonReferentie$
+        registratie:
+          $ref: '#/components/schemas/Identificator'
+        achternaam:
+          type: array
+          description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt. Lijst van String items.
+          items:
+            $ref: '#/components/schemas/GeregistreerdPersoonReferentie.achternaam'
+          minItems: 1
+        voornaam:
+          type: array
+          description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie. Lijst van String items.
+          items:
+            $ref: '#/components/schemas/GeregistreerdPersoonReferentie.voornaam'
+          minItems: 1
+        geslacht:
+          $ref: '#/components/schemas/Geslacht'
+        heeftGeboorte:
+          $ref: '#/components/schemas/Geboorte'
+        heeftOverlijden:
+          $ref: '#/components/schemas/Overlijden'
+        contactinfo:
+          $ref: '#/components/schemas/Contactinfo'
+        isHoofdVan:
+          $ref: '#/components/schemas/Gezin'
+        heeftBurgerlijkeStaat:
+          $ref: '#/components/schemas/BurgerlijkeStaat'
+        heeftInwonerschap:
+          type: array
+          description: Inwonerschap van de persoon. Lijst van Inwonerschap items.
+          items:
+            $ref: '#/components/schemas/Inwonerschap'
+          minItems: 1
+        heeftPersoonsrelatie:
+          type: array
+          description: Persoonsrelatie van de persoon. Lijst van Persoonsrelatie items.
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/Gezinsrelatie'
+              - $ref: '#/components/schemas/Huwelijk'
+              - $ref: '#/components/schemas/Samenwonen'
+              - $ref: '#/components/schemas/Afstamming'
+              - $ref: '#/components/schemas/AfstammingDalendeLijn'
+              - $ref: '#/components/schemas/AfstammingOpgaandeLijn'
+            discriminator:
+              propertyName: '@type'
+              mapping:
+                Gezinsrelatie: '#/components/schemas/Gezinsrelatie'
+                Huwelijk: '#/components/schemas/Huwelijk'
+                Samenwonen: '#/components/schemas/Samenwonen'
+                Afstamming: '#/components/schemas/Afstamming'
+                AfstammingDalendeLijn: '#/components/schemas/AfstammingDalendeLijn'
+                AfstammingOpgaandeLijn: '#/components/schemas/AfstammingOpgaandeLijn'
+          minItems: 1
+        isLidVan:
+          type: array
+          description: Persoon die tot een Gezin behoort. Lijst van Gezin items.
+          items:
+            $ref: '#/components/schemas/Gezin'
+          minItems: 1
+        creatiedatum:
+          $ref: '#/components/schemas/GeregistreerdPersoonReferentie.creatiedatum'
+        modificatiedatum:
+          $ref: '#/components/schemas/GeregistreerdPersoonReferentie.modificatiedatum'
+        bron:
+          $ref: '#/components/schemas/Organisatie'
+      required:
+        - '@type'
+        - registratie
+    Error.detail:
+      title: Error.detail
+      type: object
+      description: Mensleesbare beschrijving van de fout.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Error.title:
+      title: Error.title
+      type: object
+      description: Korte mensleesbare beschrijving van de fout.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Error.type:
+      title: Error.type
+      type: object
+      description: Aard van de fout.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          pattern: ^AnyURI$
+      required:
+        - '@id'
+        - '@type'
+    Error:
+      title: Error
+      type: object
+      description: Beschrijving van de fout die is opgetreden.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          description: Object type (klasse Error)
+          pattern: ^Error$
+        detail:
+          $ref: '#/components/schemas/Error.detail'
+        title:
+          $ref: '#/components/schemas/Error.title'
+        type:
+          $ref: '#/components/schemas/Error.type'
+      required:
+        - '@type'
+        - detail
+        - title
+        - type
     Locatie:
       title: Locatie
       type: object
@@ -1231,6 +1651,168 @@ components:
           pattern: ^Locatie$
       required:
         - '@type'
+    Adresvoorstelling.administratieveEenheidNiveau1:
+      title: Adresvoorstelling.administratieveEenheidNiveau1
+      type: object
+      description: Hoogste Administratieve eenheid van het adres, doorgaans een land.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Adresvoorstelling.administratieveEenheidNiveau2:
+      title: Adresvoorstelling.administratieveEenheidNiveau2
+      type: object
+      description: De regio van het adres, doorgaans een provincie of deelstaat of gelijkaardig gebied dat typisch meerdere plaatsen omvat.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Adresvoorstelling.adresgebied:
+      title: Adresvoorstelling.adresgebied
+      type: object
+      description: 'Naam van een geografisch gebied of plaats die een aantal adresseerbare objecten groepeert om deze te adresseren zonder dat het gebied of de plaats een administratieve eenheid is. Bijvoorbeeld: de naam van het gehucht waarin het adres ligt.'
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Adresvoorstelling.busnummer:
+      title: Adresvoorstelling.busnummer
+      type: object
+      description: Officieel toegekende alfanumerieke code die wordt toegevoegd aan het huisnummer om meerdere gebouweenheden, standplaatsen, ligplaatsen of percelen te onderscheiden die eenzelfde huisnummer hebben. Specialisatie van Adresvoorstelling:locatieaanduiding ten behoeve van Belgische adressen.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Adresvoorstelling.gemeentenaam:
+      title: Adresvoorstelling.gemeentenaam
+      type: object
+      description: Gemeentenaam van het adres.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Adresvoorstelling.huisnummer:
+      title: Adresvoorstelling.huisnummer
+      type: object
+      description: Alfanumerieke code officieel toegekend aan gebouweenheden, ligplaatsen, standplaatsen of percelen. Specialisatie van Adresvoorstelling:locatieaanduiding ten behoeve van Belgische adressen.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Adresvoorstelling.land:
+      title: Adresvoorstelling.land
+      type: object
+      description: Land waarin het adres gelegen is.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Adresvoorstelling.locatieaanduiding:
+      title: Adresvoorstelling.locatieaanduiding
+      type: object
+      description: Alfanumerieke code die de adreslocator uniek identificeert binnen de straat, administratieve eenheid etc.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Adresvoorstelling.locatienaam:
+      title: Adresvoorstelling.locatienaam
+      type: object
+      description: Naam of omschrijving van het het geografisch object dat de adreslocator aanduidt.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Adresvoorstelling.postbus:
+      title: Adresvoorstelling.postbus
+      type: object
+      description: Postbusnummer in een postkantoor.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Adresvoorstelling.postcode:
+      title: Adresvoorstelling.postcode
+      type: object
+      description: Code waarmee het geografisch gebied dat adressen voor postale doeleinden groepeert wordt aangeduid.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Adresvoorstelling.postnaam:
+      title: Adresvoorstelling.postnaam
+      type: object
+      description: Naam waarmee het geografisch gebied dat adressen voor postale doeleinden groepeert wordt aangeduid.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Adresvoorstelling.straatnaam:
+      title: Adresvoorstelling.straatnaam
+      type: object
+      description: Straatnaam van het adres.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Adresvoorstelling.volledigAdres:
+      title: Adresvoorstelling.volledigAdres
+      type: object
+      description: Het complete adres in één string, al dan niet geformatteerd. Vermijdt fouten ten gevolge van het opsplitsen van een adres in zijn onderdelen. Geeft de voorgeschreven volgorde van de verschillende onderdelen weer.
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Adresvoorstelling:
       title: Adresvoorstelling
       type: object
@@ -1244,164 +1826,56 @@ components:
           description: Object type (klasse Adresvoorstelling)
           pattern: ^Adresvoorstelling$
         administratieveEenheidNiveau1:
-          type: object
-          description: Hoogste Administratieve eenheid van het adres, doorgaans een land.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Adresvoorstelling.administratieveEenheidNiveau1'
         administratieveEenheidNiveau2:
-          type: object
-          description: De regio van het adres, doorgaans een provincie of deelstaat of gelijkaardig gebied dat typisch meerdere plaatsen omvat.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Adresvoorstelling.administratieveEenheidNiveau2'
         adresgebied:
-          type: object
-          description: 'Naam van een geografisch gebied of plaats die een aantal adresseerbare objecten groepeert om deze te adresseren zonder dat het gebied of de plaats een administratieve eenheid is. Bijvoorbeeld: de naam van het gehucht waarin het adres ligt.'
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Adresvoorstelling.adresgebied'
         busnummer:
-          type: object
-          description: Officieel toegekende alfanumerieke code die wordt toegevoegd aan het huisnummer om meerdere gebouweenheden, standplaatsen, ligplaatsen of percelen te onderscheiden die eenzelfde huisnummer hebben. Specialisatie van Adresvoorstelling:locatieaanduiding ten behoeve van Belgische adressen.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Adresvoorstelling.busnummer'
         gemeentenaam:
-          type: object
-          description: Gemeentenaam van het adres.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Adresvoorstelling.gemeentenaam'
         huisnummer:
-          type: object
-          description: Alfanumerieke code officieel toegekend aan gebouweenheden, ligplaatsen, standplaatsen of percelen. Specialisatie van Adresvoorstelling:locatieaanduiding ten behoeve van Belgische adressen.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Adresvoorstelling.huisnummer'
         land:
-          type: object
-          description: Land waarin het adres gelegen is.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Adresvoorstelling.land'
         locatieaanduiding:
           type: array
-          description: Lijst van String items.
+          description: Alfanumerieke code die de adreslocator uniek identificeert binnen de straat, administratieve eenheid etc. Lijst van String items.
           items:
-            type: object
-            description: Alfanumerieke code die de adreslocator uniek identificeert binnen de straat, administratieve eenheid etc.
-            properties:
-              '@value':
-                type: string
-            required:
-              - '@value'
+            $ref: '#/components/schemas/Adresvoorstelling.locatieaanduiding'
           minItems: 1
         locatienaam:
           type: array
-          description: Lijst van LangString items.
+          description: Naam of omschrijving van het het geografisch object dat de adreslocator aanduidt. Lijst van LangString items.
           items:
-            type: object
-            description: Naam of omschrijving van het het geografisch object dat de adreslocator aanduidt.
-            properties:
-              '@value':
-                type: string
-              '@language':
-                type: string
-                pattern: ^nl$
-            required:
-              - '@value'
-              - '@language'
+            $ref: '#/components/schemas/Adresvoorstelling.locatienaam'
           minItems: 1
         postbus:
-          type: object
-          description: Postbusnummer in een postkantoor.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Adresvoorstelling.postbus'
         postcode:
-          type: object
-          description: Code waarmee het geografisch gebied dat adressen voor postale doeleinden groepeert wordt aangeduid.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Adresvoorstelling.postcode'
         postnaam:
-          type: object
-          description: Naam waarmee het geografisch gebied dat adressen voor postale doeleinden groepeert wordt aangeduid.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Adresvoorstelling.postnaam'
         straatnaam:
-          type: object
-          description: Straatnaam van het adres.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Adresvoorstelling.straatnaam'
         volledigAdres:
-          type: object
-          description: Het complete adres in één string, al dan niet geformatteerd. Vermijdt fouten ten gevolge van het opsplitsen van een adres in zijn onderdelen. Geeft de voorgeschreven volgorde van de verschillende onderdelen weer.
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Adresvoorstelling.volledigAdres'
         verwijstNaar:
           $ref: '#/components/schemas/BelgischAdres'
       required:
+        - '@type'
+    Identificator.identificator:
+      title: Identificator.identificator
+      type: object
+      description: String gebruikt om het object uniek te identificeren. Type van de string slaat op het identificatiesysteem (inclusief de versie ervan), de string zelf op de eigenlijke identificator.
+      properties:
+        '@value':
+          type: string
+        '@type':
+          type: string
+      required:
+        - '@value'
         - '@type'
     Identificator:
       title: Identificator
@@ -1416,14 +1890,71 @@ components:
           description: Object type (klasse Identificator)
           pattern: ^Identificator$
         identificator:
-          type: object
-          description: String gebruikt om het object uniek te identificeren. Type van de string slaat op het identificatiesysteem (inclusief de versie ervan), de string zelf op de eigenlijke identificator.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Identificator.identificator'
       required:
+        - '@type'
+    Contactinfo.aanschrijfvorm:
+      title: Contactinfo.aanschrijfvorm
+      type: object
+      description: 'Titel waarmee iemand wordt aangeschreven of aangesproken of waarmee naar iemand wordt verwezen. Bijvoorbeeld: De heer/Mevrouw, Excellentie, Dokter, ...'
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
+    Contactinfo.naam:
+      title: Contactinfo.naam
+      type: object
+      description: Naam van bijvoorbeeld de persoon die men kan contacteren.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Contactinfo.email:
+      title: Contactinfo.email
+      type: object
+      description: Email-adres waarnaar men kan mailen.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Contactinfo.faxnummer:
+      title: Contactinfo.faxnummer
+      type: object
+      description: Faxnummer waarnaar men kan faxen.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Contactinfo.telefoon:
+      title: Contactinfo.telefoon
+      type: object
+      description: Telefoonnummer waarop men kan bellen.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    Contactinfo.website:
+      title: Contactinfo.website
+      type: object
+      description: Website waarnaar men kan surfen.
+      properties:
+        '@id':
+          type: string
+          format: uri
+        '@type':
+          type: string
+          pattern: ^AnyURI$
+      required:
+        - '@id'
         - '@type'
     Contactinfo:
       title: Contactinfo
@@ -1438,61 +1969,34 @@ components:
           description: Object type (klasse Contactinfo)
           pattern: ^Contactinfo$
         aanschrijfvorm:
-          type: object
-          description: 'Titel waarmee iemand wordt aangeschreven of aangesproken of waarmee naar iemand wordt verwezen. Bijvoorbeeld: De heer/Mevrouw, Excellentie, Dokter, ...'
-          properties:
-            '@value':
-              type: string
-            '@language':
-              type: string
-              pattern: ^nl$
-          required:
-            - '@value'
-            - '@language'
+          $ref: '#/components/schemas/Contactinfo.aanschrijfvorm'
         naam:
-          type: object
-          description: Naam van bijvoorbeeld de persoon die men kan contacteren.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Contactinfo.naam'
         email:
-          type: object
-          description: Email-adres waarnaar men kan mailen.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Contactinfo.email'
         faxnummer:
-          type: object
-          description: Faxnummer waarnaar men kan faxen.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Contactinfo.faxnummer'
         telefoon:
-          type: object
-          description: Telefoonnummer waarop men kan bellen.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/Contactinfo.telefoon'
         website:
-          type: object
-          description: Website waarnaar men kan surfen.
-          properties:
-            '@id':
-              type: string
-              format: uri
-          required:
-            - '@id'
+          $ref: '#/components/schemas/Contactinfo.website'
         adres:
           $ref: '#/components/schemas/Adresvoorstelling'
       required:
+        - '@type'
+    Moment.inXSDdatum:
+      title: Moment.inXSDdatum
+      type: object
+      description: Positie in de tijd uitgedrukt door middel van xsd:date.
+      properties:
+        '@value':
+          type: string
+          format: date
+        '@type':
+          type: string
+          pattern: ^Date$
+      required:
+        - '@value'
         - '@type'
     Moment:
       title: Moment
@@ -1507,22 +2011,38 @@ components:
           description: Object type (klasse Moment)
           pattern: ^Moment$
         inXSDdatum:
-          type: object
-          description: Positie in de tijd uitgedrukt door middel van xsd:date.
-          properties:
-            '@value':
-              type: string
-              format: date
-            '@type':
-              type: string
-              pattern: ^Date$
-          required:
-            - '@value'
-            - '@type'
+          $ref: '#/components/schemas/Moment.inXSDdatum'
         inDatumTijd:
           $ref: '#/components/schemas/AlgemeneDatumTijdBeschrijving'
       required:
         - '@type'
+    AlgemeneDatumTijdBeschrijving.jaar:
+      title: AlgemeneDatumTijdBeschrijving.jaar
+      type: object
+      description: Jaar positie in een kalendersysteem.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    AlgemeneDatumTijdBeschrijving.maand:
+      title: AlgemeneDatumTijdBeschrijving.maand
+      type: object
+      description: Maand positie in een kalendersysteem.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
+    AlgemeneDatumTijdBeschrijving.dag:
+      title: AlgemeneDatumTijdBeschrijving.dag
+      type: object
+      description: Dag positie in een kalendersysteem.
+      properties:
+        '@value':
+          type: string
+      required:
+        - '@value'
     AlgemeneDatumTijdBeschrijving:
       title: AlgemeneDatumTijdBeschrijving
       type: object
@@ -1536,29 +2056,11 @@ components:
           description: Object type (klasse AlgemeneDatumTijdBeschrijving)
           pattern: ^AlgemeneDatumTijdBeschrijving$
         jaar:
-          type: object
-          description: Jaar positie in een kalendersysteem.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/AlgemeneDatumTijdBeschrijving.jaar'
         maand:
-          type: object
-          description: Maand positie in een kalendersysteem.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/AlgemeneDatumTijdBeschrijving.maand'
         dag:
-          type: object
-          description: Dag positie in een kalendersysteem.
-          properties:
-            '@value':
-              type: string
-          required:
-            - '@value'
+          $ref: '#/components/schemas/AlgemeneDatumTijdBeschrijving.dag'
       required:
         - '@type'
     Periode:
@@ -1607,414 +2109,3 @@ components:
           pattern: ^TemporelePositie$
       required:
         - '@type'
-  links:
-    Persoon.contactinfo:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.contactinfo/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Contactinfo` op te halen.
-    Persoon.geslacht:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.geslacht/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Geslacht` op te halen.
-    Persoon.isHoofdVan:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.isHoofdVan/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Gezin` op te halen.
-    Persoon.heeftBurgerlijkeStaat:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.heeftBurgerlijkeStaat/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `BurgerlijkeStaat` op te halen.
-    Persoon.heeftGeboorte:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.heeftGeboorte/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Geboorte` op te halen.
-    Persoon.heeftOverlijden:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.heeftOverlijden/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Overlijden` op te halen.
-    Persoon.heeftInwonerschap:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.heeftInwonerschap/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Inwonerschap` op te halen.
-    Persoon.heeftPersoonsrelatie:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.heeftPersoonsrelatie/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoonsrelatie` op te halen.
-    Persoon.isLidVan:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.isLidVan/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Gezin` op te halen.
-    Persoon.bron:
-      operationId: PersoonGET
-      parameters:
-        id: $response.body#/Persoon.bron/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Organisatie` op te halen.
-    Gezinsrelatie.gezinsrelatietype:
-      operationId: GezinsrelatieGET
-      parameters:
-        id: $response.body#/Gezinsrelatie.gezinsrelatietype/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Gezinsrelatietype` op te halen.
-    Gezinsrelatie.metPersoon:
-      operationId: GezinsrelatieGET
-      parameters:
-        id: $response.body#/Gezinsrelatie.metPersoon/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen.
-    Overlijden.plaats:
-      operationId: OverlijdenGET
-      parameters:
-        id: $response.body#/Overlijden.plaats/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Plaats` op te halen.
-    Overlijden.datum:
-      operationId: OverlijdenGET
-      parameters:
-        id: $response.body#/Overlijden.datum/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Moment` op te halen.
-    Persoonsgebeurtenis.plaats:
-      operationId: PersoonsgebeurtenisGET
-      parameters:
-        id: $response.body#/Persoonsgebeurtenis.plaats/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Plaats` op te halen.
-    Persoonsgebeurtenis.datum:
-      operationId: PersoonsgebeurtenisGET
-      parameters:
-        id: $response.body#/Persoonsgebeurtenis.datum/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Moment` op te halen.
-    Geboorte.plaats:
-      operationId: GeboorteGET
-      parameters:
-        id: $response.body#/Geboorte.plaats/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Plaats` op te halen.
-    Geboorte.datum:
-      operationId: GeboorteGET
-      parameters:
-        id: $response.body#/Geboorte.datum/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Moment` op te halen.
-    Huwelijk.plaats:
-      operationId: HuwelijkGET
-      parameters:
-        id: $response.body#/Huwelijk.plaats/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Plaats` op te halen.
-    Huwelijk.metPersoon:
-      operationId: HuwelijkGET
-      parameters:
-        id: $response.body#/Huwelijk.metPersoon/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen.
-    Registratie.dossierstatus:
-      operationId: RegistratieGET
-      parameters:
-        id: $response.body#/Registratie.dossierstatus/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Dossierstatus` op te halen.
-    Registratie.referentiedossier:
-      operationId: RegistratieGET
-      parameters:
-        id: $response.body#/Registratie.referentiedossier/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identificator` op te halen.
-    Registratie.redenAfwezigheid:
-      operationId: RegistratieGET
-      parameters:
-        id: $response.body#/Registratie.redenAfwezigheid/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `RedenAfwezigheid` op te halen.
-    Versie.bron:
-      operationId: VersieGET
-      parameters:
-        id: $response.body#/Versie.bron/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Organisatie` op te halen.
-    PersonEnvelope.warning:
-      operationId: PersonEnvelopeGET
-      parameters:
-        id: $response.body#/PersonEnvelope.warning/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Uitzondering` op te halen.
-    PersonEnvelope.data:
-      operationId: PersonEnvelopeGET
-      parameters:
-        id: $response.body#/PersonEnvelope.data/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `GeregistreerdPersoon` op te halen.
-    NietMededeelbaar.periode:
-      operationId: NietMededeelbaarGET
-      parameters:
-        id: $response.body#/NietMededeelbaar.periode/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Periode` op te halen.
-    Inwonerschap.jurisdictie:
-      operationId: InwonerschapGET
-      parameters:
-        id: $response.body#/Inwonerschap.jurisdictie/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Jurisdictie` op te halen.
-    Inwonerschap.heeftVerblijfplaats:
-      operationId: InwonerschapGET
-      parameters:
-        id: $response.body#/Inwonerschap.heeftVerblijfplaats/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Verblijfplaats` op te halen.
-    Samenwonen.plaats:
-      operationId: SamenwonenGET
-      parameters:
-        id: $response.body#/Samenwonen.plaats/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Plaats` op te halen.
-    Samenwonen.metPersoon:
-      operationId: SamenwonenGET
-      parameters:
-        id: $response.body#/Samenwonen.metPersoon/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen.
-    GeregistreerdPersoon.registratie:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.registratie/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identificator` op te halen.
-    GeregistreerdPersoon.registratiedetail:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.registratiedetail/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Registratie` op te halen.
-    GeregistreerdPersoon.beheerder:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.beheerder/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `AdministratiefBeheerder` op te halen.
-    GeregistreerdPersoon.contactinfo:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.contactinfo/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Contactinfo` op te halen.
-    GeregistreerdPersoon.geslacht:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.geslacht/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Geslacht` op te halen.
-    GeregistreerdPersoon.isHoofdVan:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.isHoofdVan/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Gezin` op te halen.
-    GeregistreerdPersoon.heeftBurgerlijkeStaat:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.heeftBurgerlijkeStaat/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `BurgerlijkeStaat` op te halen.
-    GeregistreerdPersoon.heeftGeboorte:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.heeftGeboorte/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Geboorte` op te halen.
-    GeregistreerdPersoon.heeftOverlijden:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.heeftOverlijden/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Overlijden` op te halen.
-    GeregistreerdPersoon.heeftInwonerschap:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.heeftInwonerschap/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Inwonerschap` op te halen.
-    GeregistreerdPersoon.heeftPersoonsrelatie:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.heeftPersoonsrelatie/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoonsrelatie` op te halen.
-    GeregistreerdPersoon.isLidVan:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.isLidVan/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Gezin` op te halen.
-    GeregistreerdPersoon.bron:
-      operationId: GeregistreerdPersoonGET
-      parameters:
-        id: $response.body#/GeregistreerdPersoon.bron/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Organisatie` op te halen.
-    Domicilie.verblijfsadres:
-      operationId: DomicilieGET
-      parameters:
-        id: $response.body#/Domicilie.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    Domicilie.status:
-      operationId: DomicilieGET
-      parameters:
-        id: $response.body#/Domicilie.status/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DomicilieStatus` op te halen.
-    Domicilie.nietMededeelbaar:
-      operationId: DomicilieGET
-      parameters:
-        id: $response.body#/Domicilie.nietMededeelbaar/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `NietMededeelbaar` op te halen.
-    Afstamming.afstammingstype:
-      operationId: AfstammingGET
-      parameters:
-        id: $response.body#/Afstamming.afstammingstype/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Afstammingstype` op te halen.
-    Afstamming.metPersoon:
-      operationId: AfstammingGET
-      parameters:
-        id: $response.body#/Afstamming.metPersoon/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen.
-    AangegevenAdres.verblijfsadres:
-      operationId: AangegevenAdresGET
-      parameters:
-        id: $response.body#/AangegevenAdres.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    AangegevenAdres.status:
-      operationId: AangegevenAdresGET
-      parameters:
-        id: $response.body#/AangegevenAdres.status/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DomicilieStatus` op te halen.
-    AangegevenAdres.nietMededeelbaar:
-      operationId: AangegevenAdresGET
-      parameters:
-        id: $response.body#/AangegevenAdres.nietMededeelbaar/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `NietMededeelbaar` op te halen.
-    VoorlopigeInschrijving.geldigheid:
-      operationId: VoorlopigeInschrijvingGET
-      parameters:
-        id: $response.body#/VoorlopigeInschrijving.geldigheid/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Periode` op te halen.
-    VoorlopigeInschrijving.procedure:
-      operationId: VoorlopigeInschrijvingGET
-      parameters:
-        id: $response.body#/VoorlopigeInschrijving.procedure/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `ProcedureType` op te halen.
-    VoorlopigeInschrijving.verblijfsadres:
-      operationId: VoorlopigeInschrijvingGET
-      parameters:
-        id: $response.body#/VoorlopigeInschrijving.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    VoorlopigeInschrijving.status:
-      operationId: VoorlopigeInschrijvingGET
-      parameters:
-        id: $response.body#/VoorlopigeInschrijving.status/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DomicilieStatus` op te halen.
-    VoorlopigeInschrijving.nietMededeelbaar:
-      operationId: VoorlopigeInschrijvingGET
-      parameters:
-        id: $response.body#/VoorlopigeInschrijving.nietMededeelbaar/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `NietMededeelbaar` op te halen.
-    Contactadres.verblijfsadres:
-      operationId: ContactadresGET
-      parameters:
-        id: $response.body#/Contactadres.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    Contactadres.status:
-      operationId: ContactadresGET
-      parameters:
-        id: $response.body#/Contactadres.status/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DomicilieStatus` op te halen.
-    Contactadres.nietMededeelbaar:
-      operationId: ContactadresGET
-      parameters:
-        id: $response.body#/Contactadres.nietMededeelbaar/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `NietMededeelbaar` op te halen.
-    Uitzondering.oorsprong:
-      operationId: UitzonderingGET
-      parameters:
-        id: $response.body#/Uitzondering.oorsprong/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `UitzonderingOorsprong` op te halen.
-    Uitzondering.type:
-      operationId: UitzonderingGET
-      parameters:
-        id: $response.body#/Uitzondering.type/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `UitzonderingType` op te halen.
-    Uitzondering.omstandigheid:
-      operationId: UitzonderingGET
-      parameters:
-        id: $response.body#/Uitzondering.omstandigheid/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Omstandigheid` op te halen.
-    Uitzondering.annotatie:
-      operationId: UitzonderingGET
-      parameters:
-        id: $response.body#/Uitzondering.annotatie/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Annotatie` op te halen.
-    Jurisdictie.plaats:
-      operationId: JurisdictieGET
-      parameters:
-        id: $response.body#/Jurisdictie.plaats/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Plaats` op te halen.
-    Gezin.gezinsadres:
-      operationId: GezinGET
-      parameters:
-        id: $response.body#/Gezin.gezinsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    Gezin.woonvorm:
-      operationId: GezinGET
-      parameters:
-        id: $response.body#/Gezin.woonvorm/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Woonvormtype` op te halen.
-    Gezin.gezinshoofd:
-      operationId: GezinGET
-      parameters:
-        id: $response.body#/Gezin.gezinshoofd/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen.
-    Gezin.gezinslid:
-      operationId: GezinGET
-      parameters:
-        id: $response.body#/Gezin.gezinslid/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen.
-    BurgerlijkeStaat.type:
-      operationId: BurgerlijkeStaatGET
-      parameters:
-        id: $response.body#/BurgerlijkeStaat.type/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `BurgerlijkeStaatType` op te halen.
-    Organisatie.identificator:
-      operationId: OrganisatieGET
-      parameters:
-        id: $response.body#/Organisatie.identificator/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identificator` op te halen.
-    Postadres.verblijfsadres:
-      operationId: PostadresGET
-      parameters:
-        id: $response.body#/Postadres.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    Referentieadres.verblijfsadres:
-      operationId: ReferentieadresGET
-      parameters:
-        id: $response.body#/Referentieadres.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    Referentieadres.status:
-      operationId: ReferentieadresGET
-      parameters:
-        id: $response.body#/Referentieadres.status/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DomicilieStatus` op te halen.
-    Referentieadres.nietMededeelbaar:
-      operationId: ReferentieadresGET
-      parameters:
-        id: $response.body#/Referentieadres.nietMededeelbaar/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `NietMededeelbaar` op te halen.
-    VerblijfplaatsBuitenlandDomicilie.verblijfsadres:
-      operationId: VerblijfplaatsBuitenlandDomicilieGET
-      parameters:
-        id: $response.body#/VerblijfplaatsBuitenlandDomicilie.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    VerblijfplaatsBuitenlandDomicilie.status:
-      operationId: VerblijfplaatsBuitenlandDomicilieGET
-      parameters:
-        id: $response.body#/VerblijfplaatsBuitenlandDomicilie.status/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `DomicilieStatus` op te halen.
-    VerblijfplaatsBuitenlandDomicilie.nietMededeelbaar:
-      operationId: VerblijfplaatsBuitenlandDomicilieGET
-      parameters:
-        id: $response.body#/VerblijfplaatsBuitenlandDomicilie.nietMededeelbaar/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `NietMededeelbaar` op te halen.
-    VerblijfplaatsBuitenland.verblijfsadres:
-      operationId: VerblijfplaatsBuitenlandGET
-      parameters:
-        id: $response.body#/VerblijfplaatsBuitenland.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    WettelijkVerblijf.verblijfsadres:
-      operationId: WettelijkVerblijfGET
-      parameters:
-        id: $response.body#/WettelijkVerblijf.verblijfsadres/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Adresvoorstelling` op te halen.
-    AdministratiefBeheerder.type:
-      operationId: AdministratiefBeheerderGET
-      parameters:
-        id: $response.body#/AdministratiefBeheerder.type/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `AdministratiefBeheerdertype` op te halen.
-    AdministratiefBeheerder.identificator:
-      operationId: AdministratiefBeheerderGET
-      parameters:
-        id: $response.body#/AdministratiefBeheerder.identificator/@id
-      description: De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Identificator` op te halen.

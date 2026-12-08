@@ -7,131 +7,27 @@
   },
   "components": {
     "schemas": {
-      "DomicilieStatus": {
-        "title": "DomicilieStatus",
-        "type": "object",
-        "description": "Enumeratie van DomicilieStatus",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
+      "Persoon.voornaam": {
+        "title": "Persoon.voornaam",
+        "description": "Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.",
+        "type": "string"
       },
-      "Afstammingstype": {
-        "title": "Afstammingstype",
-        "type": "object",
-        "description": "Enumeratie van Afstammingstype",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
+      "Persoon.achternaam": {
+        "title": "Persoon.achternaam",
+        "description": "Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.",
+        "type": "string"
       },
-      "Geslacht": {
-        "title": "Geslacht",
-        "type": "object",
-        "description": "Enumeratie van Geslacht",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
+      "Persoon.creatiedatum": {
+        "title": "Persoon.creatiedatum",
+        "description": "Datum waarop de gegevens zijn ingevoerd.",
+        "type": "string",
+        "format": "date"
       },
-      "Gezinsrelatietype": {
-        "title": "Gezinsrelatietype",
-        "type": "object",
-        "description": "Enumeratie van Gezinsrelatietype",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
-      },
-      "BurgerlijkeStaatType": {
-        "title": "BurgerlijkeStaatType",
-        "type": "object",
-        "description": "Enumeratie van BurgerlijkeStaatType",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
-      },
-      "AdministratiefBeheerdertype": {
-        "title": "AdministratiefBeheerdertype",
-        "type": "object",
-        "description": "Enumeratie van AdministratiefBeheerdertype",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
-      },
-      "Woonvormtype": {
-        "title": "Woonvormtype",
-        "type": "object",
-        "description": "Enumeratie van Woonvormtype",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
-      },
-      "Dossierstatus": {
-        "title": "Dossierstatus",
-        "type": "object",
-        "description": "Enumeratie van Dossierstatus",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
-      },
-      "RedenAfwezigheid": {
-        "title": "RedenAfwezigheid",
-        "type": "object",
-        "description": "Enumeratie van RedenAfwezigheid",
-        "properties": {
-          "@id": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "@id"
-        ]
+      "Persoon.modificatiedatum": {
+        "title": "Persoon.modificatiedatum",
+        "description": "Datum waarop de gegevens werden bijgewerkt.",
+        "type": "string",
+        "format": "date"
       },
       "Persoon": {
         "title": "Persoon",
@@ -149,35 +45,17 @@
           },
           "voornaam": {
             "type": "array",
-            "description": "Lijst van String items.",
+            "description": "Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie. Lijst van String items.",
             "items": {
-              "type": "object",
-              "description": "Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.",
-              "properties": {
-                "@value": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "@value"
-              ]
+              "$ref": "#/components/schemas/Persoon.voornaam"
             },
             "minItems": 1
           },
           "achternaam": {
             "type": "array",
-            "description": "Lijst van String items.",
+            "description": "Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt. Lijst van String items.",
             "items": {
-              "type": "object",
-              "description": "Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.",
-              "properties": {
-                "@value": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "@value"
-              ]
+              "$ref": "#/components/schemas/Persoon.achternaam"
             },
             "minItems": 1
           },
@@ -201,7 +79,7 @@
           },
           "heeftInwonerschap": {
             "type": "array",
-            "description": "Lijst van Inwonerschap items.",
+            "description": "Inwonerschap van de persoon. Lijst van Inwonerschap items.",
             "items": {
               "$ref": "#/components/schemas/Inwonerschap"
             },
@@ -209,7 +87,7 @@
           },
           "heeftPersoonsrelatie": {
             "type": "array",
-            "description": "Lijst van Persoonsrelatie items.",
+            "description": "Persoonsrelatie van de persoon. Lijst van Persoonsrelatie items.",
             "items": {
               "oneOf": [
                 {
@@ -239,47 +117,17 @@
           },
           "isLidVan": {
             "type": "array",
-            "description": "Lijst van Gezin items.",
+            "description": "Persoon die tot een Gezin behoort. Lijst van Gezin items.",
             "items": {
               "$ref": "#/components/schemas/Gezin"
             },
             "minItems": 1
           },
           "creatiedatum": {
-            "type": "object",
-            "description": "Datum waarop de gegevens zijn ingevoerd.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Persoon.creatiedatum"
           },
           "modificatiedatum": {
-            "type": "object",
-            "description": "Datum waarop de gegevens werden bijgewerkt.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Persoon.modificatiedatum"
           },
           "bron": {
             "$ref": "#/components/schemas/Organisatie"
@@ -288,6 +136,16 @@
         "required": [
           "@type"
         ]
+      },
+      "Plaats.plaatsnaam": {
+        "title": "Plaats.plaatsnaam",
+        "description": "Naam van de plaats of van het gebied.",
+        "type": "string"
+      },
+      "Plaats.land": {
+        "title": "Plaats.land",
+        "description": "Land waartoe de administratieveeenheid behoort.",
+        "type": "string"
       },
       "Plaats": {
         "title": "Plaats",
@@ -304,33 +162,10 @@
             "pattern": "^Plaats$"
           },
           "plaatsnaam": {
-            "type": "object",
-            "description": "Naam van de plaats of van het gebied.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Plaats.plaatsnaam"
           },
           "land": {
-            "type": "object",
-            "description": "Land waartoe de administratieveeenheid behoort.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Plaats.land"
           }
         },
         "required": [
@@ -354,23 +189,6 @@
           "gezinsrelatietype": {
             "$ref": "#/components/schemas/Gezinsrelatietype"
           },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
           "metPersoon": {
             "oneOf": [
               {
@@ -391,9 +209,14 @@
         },
         "required": [
           "@type",
-          "vanPersoon",
           "metPersoon"
         ]
+      },
+      "Overlijden.datum": {
+        "title": "Overlijden.datum",
+        "description": "Datum waarop de gebeurtenis plaatsvond.",
+        "type": "string",
+        "format": "date"
       },
       "Overlijden": {
         "title": "Overlijden",
@@ -410,22 +233,7 @@
             "pattern": "^Overlijden$"
           },
           "datum": {
-            "type": "object",
-            "description": "Datum waarop de gebeurtenis plaatsvond.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Overlijden.datum"
           },
           "plaats": {
             "$ref": "#/components/schemas/Plaats"
@@ -434,6 +242,12 @@
         "required": [
           "@type"
         ]
+      },
+      "Persoonsgebeurtenis.datum": {
+        "title": "Persoonsgebeurtenis.datum",
+        "description": "Datum waarop de gebeurtenis plaatsvond.",
+        "type": "string",
+        "format": "date"
       },
       "Persoonsgebeurtenis": {
         "title": "Persoonsgebeurtenis",
@@ -450,22 +264,7 @@
             "pattern": "^Persoonsgebeurtenis$"
           },
           "datum": {
-            "type": "object",
-            "description": "Datum waarop de gebeurtenis plaatsvond.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Persoonsgebeurtenis.datum"
           },
           "plaats": {
             "$ref": "#/components/schemas/Plaats"
@@ -474,6 +273,12 @@
         "required": [
           "@type"
         ]
+      },
+      "Geboorte.datum": {
+        "title": "Geboorte.datum",
+        "description": "Datum waarop de gebeurtenis plaatsvond.",
+        "type": "string",
+        "format": "date"
       },
       "Geboorte": {
         "title": "Geboorte",
@@ -490,22 +295,7 @@
             "pattern": "^Geboorte$"
           },
           "datum": {
-            "type": "object",
-            "description": "Datum waarop de gebeurtenis plaatsvond.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Geboorte.datum"
           },
           "plaats": {
             "$ref": "#/components/schemas/Plaats"
@@ -532,23 +322,6 @@
           "plaats": {
             "$ref": "#/components/schemas/Plaats"
           },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
           "metPersoon": {
             "oneOf": [
               {
@@ -569,9 +342,20 @@
         },
         "required": [
           "@type",
-          "vanPersoon",
           "metPersoon"
         ]
+      },
+      "Versie.creatiedatum": {
+        "title": "Versie.creatiedatum",
+        "description": "Datum waarop de gegevens zijn ingevoerd.",
+        "type": "string",
+        "format": "date"
+      },
+      "Versie.modificatiedatum": {
+        "title": "Versie.modificatiedatum",
+        "description": "Datum waarop de gegevens werden bijgewerkt.",
+        "type": "string",
+        "format": "date"
       },
       "Versie": {
         "title": "Versie",
@@ -588,40 +372,10 @@
             "pattern": "^Versie$"
           },
           "creatiedatum": {
-            "type": "object",
-            "description": "Datum waarop de gegevens zijn ingevoerd.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Versie.creatiedatum"
           },
           "modificatiedatum": {
-            "type": "object",
-            "description": "Datum waarop de gegevens werden bijgewerkt.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Versie.modificatiedatum"
           },
           "bron": {
             "$ref": "#/components/schemas/Organisatie"
@@ -650,6 +404,34 @@
           "@type"
         ]
       },
+      "Probleemdetail.type": {
+        "title": "Probleemdetail.type",
+        "description": "Aard van de fout.",
+        "type": "string",
+        "format": "uri"
+      },
+      "Probleemdetail.titel": {
+        "title": "Probleemdetail.titel",
+        "description": "Korte mensleesbare beschrijving van de fout.",
+        "type": "string"
+      },
+      "Probleemdetail.status": {
+        "title": "Probleemdetail.status",
+        "description": "HTTP foutcode. Zoals beschreven in <a href=\"https://www.rfc-editor.org/rfc/rfc7231\">RFC7231</a>. Bijvoorbeeld: 404 voor \"Not Found\".",
+        "type": "number",
+        "format": "int64"
+      },
+      "Probleemdetail.detail": {
+        "title": "Probleemdetail.detail",
+        "description": "Mensleesbare beschrijving van de fout.",
+        "type": "string"
+      },
+      "Probleemdetail.instantie": {
+        "title": "Probleemdetail.instantie",
+        "description": "Verwijzing naar de instantie van het object waarop de fout betrekking heeft. Bijvoorbeeld: de verwijzing naar de request.",
+        "type": "string",
+        "format": "uri"
+      },
       "Probleemdetail": {
         "title": "Probleemdetail",
         "type": "object",
@@ -665,82 +447,19 @@
             "pattern": "^Probleemdetail$"
           },
           "type": {
-            "type": "object",
-            "description": "Aard van de fout.",
-            "properties": {
-              "@id": {
-                "type": "string",
-                "format": "uri"
-              }
-            },
-            "required": [
-              "@id"
-            ]
+            "$ref": "#/components/schemas/Probleemdetail.type"
           },
           "titel": {
-            "type": "object",
-            "description": "Korte mensleesbare beschrijving van de fout.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Probleemdetail.titel"
           },
           "status": {
-            "type": "object",
-            "description": "HTTP foutcode. Zoals beschreven in <a href=\"https://www.rfc-editor.org/rfc/rfc7231\">RFC7231</a>. Bijvoorbeeld: 404 voor \"Not Found\".",
-            "properties": {
-              "@value": {
-                "type": "number",
-                "format": "int64"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Integer$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Probleemdetail.status"
           },
           "detail": {
-            "type": "object",
-            "description": "Mensleesbare beschrijving van de fout.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Probleemdetail.detail"
           },
           "instantie": {
-            "type": "object",
-            "description": "Verwijzing naar de instantie van het object waarop de fout betrekking heeft. Bijvoorbeeld: de verwijzing naar de request.",
-            "properties": {
-              "@id": {
-                "type": "string",
-                "format": "uri"
-              }
-            },
-            "required": [
-              "@id"
-            ]
+            "$ref": "#/components/schemas/Probleemdetail.instantie"
           }
         },
         "required": [
@@ -765,7 +484,7 @@
           },
           "warning": {
             "type": "array",
-            "description": "Lijst van Probleemdetail items.",
+            "description": "Foutmeldingen die opgetreden zijn bij het afleveren van de data. Foutmeldingen kunnen ook optreden bij HTTP 200 waarbij validatiefouten worden meegegeven zoals MAGDA Uitzonderingen. Lijst van Probleemdetail items.",
             "items": {
               "$ref": "#/components/schemas/Probleemdetail"
             },
@@ -777,7 +496,7 @@
           "@context": {
             "type": "string",
             "description": "URI of the JSON-LD versioned context file for this response.",
-            "pattern": "^https:\\/\\/implementatie.data.dev-vlaanderen.be\\/\\/doc\\/implementatiemodel\\/magda\\/persoon\\/v0.1.1\\/context\\/persoon.jsonld$"
+            "pattern": "^https:\\/\\/implementatie.data.dev-vlaanderen.be\\/doc\\/implementatiemodel\\/magda\\/persoon\\/v0.1.1\\/context\\/persoon.jsonld$"
           }
         },
         "required": [
@@ -799,29 +518,12 @@
             "description": "Object type (klasse Inwonerschap)",
             "pattern": "^Inwonerschap$"
           },
-          "persoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
-          },
           "jurisdictie": {
             "$ref": "#/components/schemas/Jurisdictie"
           },
           "heeftVerblijfplaats": {
             "type": "array",
-            "description": "Lijst van Verblijfplaats items.",
+            "description": "Plaats waar een persoon verblijft. Lijst van Verblijfplaats items.",
             "items": {
               "oneOf": [
                 {
@@ -852,7 +554,6 @@
         },
         "required": [
           "@type",
-          "persoon",
           "jurisdictie"
         ]
       },
@@ -872,23 +573,6 @@
           },
           "plaats": {
             "$ref": "#/components/schemas/Plaats"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           },
           "metPersoon": {
             "oneOf": [
@@ -910,9 +594,30 @@
         },
         "required": [
           "@type",
-          "vanPersoon",
           "metPersoon"
         ]
+      },
+      "GeregistreerdPersoon.voornaam": {
+        "title": "GeregistreerdPersoon.voornaam",
+        "description": "Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.",
+        "type": "string"
+      },
+      "GeregistreerdPersoon.achternaam": {
+        "title": "GeregistreerdPersoon.achternaam",
+        "description": "Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.",
+        "type": "string"
+      },
+      "GeregistreerdPersoon.creatiedatum": {
+        "title": "GeregistreerdPersoon.creatiedatum",
+        "description": "Datum waarop de gegevens zijn ingevoerd.",
+        "type": "string",
+        "format": "date"
+      },
+      "GeregistreerdPersoon.modificatiedatum": {
+        "title": "GeregistreerdPersoon.modificatiedatum",
+        "description": "Datum waarop de gegevens werden bijgewerkt.",
+        "type": "string",
+        "format": "date"
       },
       "GeregistreerdPersoon": {
         "title": "GeregistreerdPersoon",
@@ -942,7 +647,7 @@
           },
           "beheerder": {
             "type": "array",
-            "description": "Lijst van AdministratiefBeheerder items.",
+            "description": "Verwijzing naar de Adminstratiefbeheerder van het dossier van de persoon. Normaal is er maar 1 beheerder aanwezig bij een persoon, maar in uitzonderlijke gevallen kunnen er meerdere beheerders zijn. Bijvoorbeeld: de persoon heeft een adres in het buitenland, is aan het verhuizen tussen gemeenten, etc. Lijst van AdministratiefBeheerder items.",
             "items": {
               "$ref": "#/components/schemas/AdministratiefBeheerder"
             },
@@ -950,35 +655,17 @@
           },
           "voornaam": {
             "type": "array",
-            "description": "Lijst van String items.",
+            "description": "Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie. Lijst van String items.",
             "items": {
-              "type": "object",
-              "description": "Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.",
-              "properties": {
-                "@value": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "@value"
-              ]
+              "$ref": "#/components/schemas/GeregistreerdPersoon.voornaam"
             },
             "minItems": 1
           },
           "achternaam": {
             "type": "array",
-            "description": "Lijst van String items.",
+            "description": "Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt. Lijst van String items.",
             "items": {
-              "type": "object",
-              "description": "Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.",
-              "properties": {
-                "@value": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "@value"
-              ]
+              "$ref": "#/components/schemas/GeregistreerdPersoon.achternaam"
             },
             "minItems": 1
           },
@@ -1002,7 +689,7 @@
           },
           "heeftInwonerschap": {
             "type": "array",
-            "description": "Lijst van Inwonerschap items.",
+            "description": "Inwonerschap van de persoon. Lijst van Inwonerschap items.",
             "items": {
               "$ref": "#/components/schemas/Inwonerschap"
             },
@@ -1010,7 +697,7 @@
           },
           "heeftPersoonsrelatie": {
             "type": "array",
-            "description": "Lijst van Persoonsrelatie items.",
+            "description": "Persoonsrelatie van de persoon. Lijst van Persoonsrelatie items.",
             "items": {
               "oneOf": [
                 {
@@ -1040,47 +727,17 @@
           },
           "isLidVan": {
             "type": "array",
-            "description": "Lijst van Gezin items.",
+            "description": "Persoon die tot een Gezin behoort. Lijst van Gezin items.",
             "items": {
               "$ref": "#/components/schemas/Gezin"
             },
             "minItems": 1
           },
           "creatiedatum": {
-            "type": "object",
-            "description": "Datum waarop de gegevens zijn ingevoerd.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/GeregistreerdPersoon.creatiedatum"
           },
           "modificatiedatum": {
-            "type": "object",
-            "description": "Datum waarop de gegevens werden bijgewerkt.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/GeregistreerdPersoon.modificatiedatum"
           },
           "bron": {
             "$ref": "#/components/schemas/Organisatie"
@@ -1119,6 +776,12 @@
           "@type"
         ]
       },
+      "Afstamming.datumVanAfstamming": {
+        "title": "Afstamming.datumVanAfstamming",
+        "description": "De datum waarop de afstamming wordt vastgesteld.",
+        "type": "string",
+        "format": "date"
+      },
       "Afstamming": {
         "title": "Afstamming",
         "type": "object",
@@ -1134,42 +797,10 @@
             "pattern": "^Afstamming$"
           },
           "datumVanAfstamming": {
-            "type": "object",
-            "description": "De datum waarop de afstamming wordt vastgesteld.",
-            "properties": {
-              "@value": {
-                "type": "string",
-                "format": "date"
-              },
-              "@type": {
-                "type": "string",
-                "pattern": "^Date$"
-              }
-            },
-            "required": [
-              "@value",
-              "@type"
-            ]
+            "$ref": "#/components/schemas/Afstamming.datumVanAfstamming"
           },
           "afstammingstype": {
             "$ref": "#/components/schemas/Afstammingstype"
-          },
-          "vanPersoon": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Persoon"
-              },
-              {
-                "$ref": "#/components/schemas/GeregistreerdPersoon"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "@type",
-              "mapping": {
-                "Persoon": "#/components/schemas/Persoon",
-                "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-              }
-            }
           },
           "metPersoon": {
             "oneOf": [
@@ -1191,7 +822,6 @@
         },
         "required": [
           "@type",
-          "vanPersoon",
           "metPersoon"
         ]
       },
@@ -1303,7 +933,7 @@
           },
           "gezinslid": {
             "type": "array",
-            "description": "Lijst van Persoon items.",
+            "description": "Personen waaruit het gezin bestaat. Lijst van Persoon items.",
             "items": {
               "oneOf": [
                 {
@@ -1350,6 +980,11 @@
           "@type"
         ]
       },
+      "Organisatie.voorkeursnaam": {
+        "title": "Organisatie.voorkeursnaam",
+        "description": "Naam waarmee de Organisatie bij voorkeur wordt aangeduid.",
+        "type": "string"
+      },
       "Organisatie": {
         "title": "Organisatie",
         "type": "object",
@@ -1365,21 +1000,7 @@
             "pattern": "^Organisatie$"
           },
           "voorkeursnaam": {
-            "type": "object",
-            "description": "Naam waarmee de Organisatie bij voorkeur wordt aangeduid.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Organisatie.voorkeursnaam"
           },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
@@ -1511,6 +1132,11 @@
           "@type"
         ]
       },
+      "AdministratiefBeheerder.voorkeursnaam": {
+        "title": "AdministratiefBeheerder.voorkeursnaam",
+        "description": "Naam waarmee de Organisatie bij voorkeur wordt aangeduid.",
+        "type": "string"
+      },
       "AdministratiefBeheerder": {
         "title": "AdministratiefBeheerder",
         "type": "object",
@@ -1529,21 +1155,7 @@
             "$ref": "#/components/schemas/AdministratiefBeheerdertype"
           },
           "voorkeursnaam": {
-            "type": "object",
-            "description": "Naam waarmee de Organisatie bij voorkeur wordt aangeduid.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/AdministratiefBeheerder.voorkeursnaam"
           },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
@@ -1572,6 +1184,76 @@
           "@type"
         ]
       },
+      "Adresvoorstelling.administratieveEenheidNiveau1": {
+        "title": "Adresvoorstelling.administratieveEenheidNiveau1",
+        "description": "Hoogste Administratieve eenheid van het adres, doorgaans een land.",
+        "type": "string"
+      },
+      "Adresvoorstelling.administratieveEenheidNiveau2": {
+        "title": "Adresvoorstelling.administratieveEenheidNiveau2",
+        "description": "De regio van het adres, doorgaans een provincie of deelstaat of gelijkaardig gebied dat typisch meerdere plaatsen omvat.",
+        "type": "string"
+      },
+      "Adresvoorstelling.adresgebied": {
+        "title": "Adresvoorstelling.adresgebied",
+        "description": "Naam van een geografisch gebied of plaats die een aantal adresseerbare objecten groepeert om deze te adresseren zonder dat het gebied of de plaats een administratieve eenheid is. Bijvoorbeeld: de naam van het gehucht waarin het adres ligt.",
+        "type": "string"
+      },
+      "Adresvoorstelling.busnummer": {
+        "title": "Adresvoorstelling.busnummer",
+        "description": "Officieel toegekende alfanumerieke code die wordt toegevoegd aan het huisnummer om meerdere gebouweenheden, standplaatsen, ligplaatsen of percelen te onderscheiden die eenzelfde huisnummer hebben. Specialisatie van Adresvoorstelling:locatieaanduiding ten behoeve van Belgische adressen.",
+        "type": "string"
+      },
+      "Adresvoorstelling.gemeentenaam": {
+        "title": "Adresvoorstelling.gemeentenaam",
+        "description": "Gemeentenaam van het adres.",
+        "type": "string"
+      },
+      "Adresvoorstelling.huisnummer": {
+        "title": "Adresvoorstelling.huisnummer",
+        "description": "Alfanumerieke code officieel toegekend aan gebouweenheden, ligplaatsen, standplaatsen of percelen. Specialisatie van Adresvoorstelling:locatieaanduiding ten behoeve van Belgische adressen.",
+        "type": "string"
+      },
+      "Adresvoorstelling.land": {
+        "title": "Adresvoorstelling.land",
+        "description": "Land waarin het adres gelegen is.",
+        "type": "string"
+      },
+      "Adresvoorstelling.locatieaanduiding": {
+        "title": "Adresvoorstelling.locatieaanduiding",
+        "description": "Alfanumerieke code die de adreslocator uniek identificeert binnen de straat, administratieve eenheid etc.",
+        "type": "string"
+      },
+      "Adresvoorstelling.locatienaam": {
+        "title": "Adresvoorstelling.locatienaam",
+        "description": "Naam of omschrijving van het het geografisch object dat de adreslocator aanduidt.",
+        "type": "string"
+      },
+      "Adresvoorstelling.postbus": {
+        "title": "Adresvoorstelling.postbus",
+        "description": "Postbusnummer in een postkantoor.",
+        "type": "string"
+      },
+      "Adresvoorstelling.postcode": {
+        "title": "Adresvoorstelling.postcode",
+        "description": "Code waarmee het geografisch gebied dat adressen voor postale doeleinden groepeert wordt aangeduid.",
+        "type": "string"
+      },
+      "Adresvoorstelling.postnaam": {
+        "title": "Adresvoorstelling.postnaam",
+        "description": "Naam waarmee het geografisch gebied dat adressen voor postale doeleinden groepeert wordt aangeduid.",
+        "type": "string"
+      },
+      "Adresvoorstelling.straatnaam": {
+        "title": "Adresvoorstelling.straatnaam",
+        "description": "Straatnaam van het adres.",
+        "type": "string"
+      },
+      "Adresvoorstelling.volledigAdres": {
+        "title": "Adresvoorstelling.volledigAdres",
+        "description": "Het complete adres in één string, al dan niet geformatteerd. Vermijdt fouten ten gevolge van het opsplitsen van een adres in zijn onderdelen. Geeft de voorgeschreven volgorde van de verschillende onderdelen weer.",
+        "type": "string"
+      },
       "Adresvoorstelling": {
         "title": "Adresvoorstelling",
         "type": "object",
@@ -1587,227 +1269,56 @@
             "pattern": "^Adresvoorstelling$"
           },
           "administratieveEenheidNiveau1": {
-            "type": "object",
-            "description": "Hoogste Administratieve eenheid van het adres, doorgaans een land.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.administratieveEenheidNiveau1"
           },
           "administratieveEenheidNiveau2": {
-            "type": "object",
-            "description": "De regio van het adres, doorgaans een provincie of deelstaat of gelijkaardig gebied dat typisch meerdere plaatsen omvat.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.administratieveEenheidNiveau2"
           },
           "adresgebied": {
-            "type": "object",
-            "description": "Naam van een geografisch gebied of plaats die een aantal adresseerbare objecten groepeert om deze te adresseren zonder dat het gebied of de plaats een administratieve eenheid is. Bijvoorbeeld: de naam van het gehucht waarin het adres ligt.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.adresgebied"
           },
           "busnummer": {
-            "type": "object",
-            "description": "Officieel toegekende alfanumerieke code die wordt toegevoegd aan het huisnummer om meerdere gebouweenheden, standplaatsen, ligplaatsen of percelen te onderscheiden die eenzelfde huisnummer hebben. Specialisatie van Adresvoorstelling:locatieaanduiding ten behoeve van Belgische adressen.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.busnummer"
           },
           "gemeentenaam": {
-            "type": "object",
-            "description": "Gemeentenaam van het adres.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.gemeentenaam"
           },
           "huisnummer": {
-            "type": "object",
-            "description": "Alfanumerieke code officieel toegekend aan gebouweenheden, ligplaatsen, standplaatsen of percelen. Specialisatie van Adresvoorstelling:locatieaanduiding ten behoeve van Belgische adressen.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.huisnummer"
           },
           "land": {
-            "type": "object",
-            "description": "Land waarin het adres gelegen is.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.land"
           },
           "locatieaanduiding": {
             "type": "array",
-            "description": "Lijst van String items.",
+            "description": "Alfanumerieke code die de adreslocator uniek identificeert binnen de straat, administratieve eenheid etc. Lijst van String items.",
             "items": {
-              "type": "object",
-              "description": "Alfanumerieke code die de adreslocator uniek identificeert binnen de straat, administratieve eenheid etc.",
-              "properties": {
-                "@value": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "@value"
-              ]
+              "$ref": "#/components/schemas/Adresvoorstelling.locatieaanduiding"
             },
             "minItems": 1
           },
           "locatienaam": {
             "type": "array",
-            "description": "Lijst van LangString items.",
+            "description": "Naam of omschrijving van het het geografisch object dat de adreslocator aanduidt. Lijst van LangString items.",
             "items": {
-              "type": "object",
-              "description": "Naam of omschrijving van het het geografisch object dat de adreslocator aanduidt.",
-              "properties": {
-                "@value": {
-                  "type": "string"
-                },
-                "@language": {
-                  "type": "string",
-                  "pattern": "^nl$"
-                }
-              },
-              "required": [
-                "@value",
-                "@language"
-              ]
+              "$ref": "#/components/schemas/Adresvoorstelling.locatienaam"
             },
             "minItems": 1
           },
           "postbus": {
-            "type": "object",
-            "description": "Postbusnummer in een postkantoor.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.postbus"
           },
           "postcode": {
-            "type": "object",
-            "description": "Code waarmee het geografisch gebied dat adressen voor postale doeleinden groepeert wordt aangeduid.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.postcode"
           },
           "postnaam": {
-            "type": "object",
-            "description": "Naam waarmee het geografisch gebied dat adressen voor postale doeleinden groepeert wordt aangeduid.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.postnaam"
           },
           "straatnaam": {
-            "type": "object",
-            "description": "Straatnaam van het adres.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.straatnaam"
           },
           "volledigAdres": {
-            "type": "object",
-            "description": "Het complete adres in één string, al dan niet geformatteerd. Vermijdt fouten ten gevolge van het opsplitsen van een adres in zijn onderdelen. Geeft de voorgeschreven volgorde van de verschillende onderdelen weer.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Adresvoorstelling.volledigAdres"
           },
           "verwijstNaar": {
             "$ref": "#/components/schemas/BelgischAdres"
@@ -1816,6 +1327,11 @@
         "required": [
           "@type"
         ]
+      },
+      "Identificator.identificator": {
+        "title": "Identificator.identificator",
+        "description": "String gebruikt om het object uniek te identificeren. Type van de string slaat op het identificatiesysteem (inclusief de versie ervan), de string zelf op de eigenlijke identificator.",
+        "type": "string"
       },
       "Identificator": {
         "title": "Identificator",
@@ -1832,21 +1348,43 @@
             "pattern": "^Identificator$"
           },
           "identificator": {
-            "type": "object",
-            "description": "String gebruikt om het object uniek te identificeren. Type van de string slaat op het identificatiesysteem (inclusief de versie ervan), de string zelf op de eigenlijke identificator.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Identificator.identificator"
           }
         },
         "required": [
           "@type"
         ]
+      },
+      "Contactinfo.aanschrijfvorm": {
+        "title": "Contactinfo.aanschrijfvorm",
+        "description": "Titel waarmee iemand wordt aangeschreven of aangesproken of waarmee naar iemand wordt verwezen. Bijvoorbeeld: De heer/Mevrouw, Excellentie, Dokter, ...",
+        "type": "string"
+      },
+      "Contactinfo.naam": {
+        "title": "Contactinfo.naam",
+        "description": "Naam van bijvoorbeeld de persoon die men kan contacteren.",
+        "type": "string"
+      },
+      "Contactinfo.email": {
+        "title": "Contactinfo.email",
+        "description": "Email-adres waarnaar men kan mailen.",
+        "type": "string"
+      },
+      "Contactinfo.faxnummer": {
+        "title": "Contactinfo.faxnummer",
+        "description": "Faxnummer waarnaar men kan faxen.",
+        "type": "string"
+      },
+      "Contactinfo.telefoon": {
+        "title": "Contactinfo.telefoon",
+        "description": "Telefoonnummer waarop men kan bellen.",
+        "type": "string"
+      },
+      "Contactinfo.website": {
+        "title": "Contactinfo.website",
+        "description": "Website waarnaar men kan surfen.",
+        "type": "string",
+        "format": "uri"
       },
       "Contactinfo": {
         "title": "Contactinfo",
@@ -1863,82 +1401,22 @@
             "pattern": "^Contactinfo$"
           },
           "aanschrijfvorm": {
-            "type": "object",
-            "description": "Titel waarmee iemand wordt aangeschreven of aangesproken of waarmee naar iemand wordt verwezen. Bijvoorbeeld: De heer/Mevrouw, Excellentie, Dokter, ...",
-            "properties": {
-              "@value": {
-                "type": "string"
-              },
-              "@language": {
-                "type": "string",
-                "pattern": "^nl$"
-              }
-            },
-            "required": [
-              "@value",
-              "@language"
-            ]
+            "$ref": "#/components/schemas/Contactinfo.aanschrijfvorm"
           },
           "naam": {
-            "type": "object",
-            "description": "Naam van bijvoorbeeld de persoon die men kan contacteren.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Contactinfo.naam"
           },
           "email": {
-            "type": "object",
-            "description": "Email-adres waarnaar men kan mailen.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Contactinfo.email"
           },
           "faxnummer": {
-            "type": "object",
-            "description": "Faxnummer waarnaar men kan faxen.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Contactinfo.faxnummer"
           },
           "telefoon": {
-            "type": "object",
-            "description": "Telefoonnummer waarop men kan bellen.",
-            "properties": {
-              "@value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "@value"
-            ]
+            "$ref": "#/components/schemas/Contactinfo.telefoon"
           },
           "website": {
-            "type": "object",
-            "description": "Website waarnaar men kan surfen.",
-            "properties": {
-              "@id": {
-                "type": "string",
-                "format": "uri"
-              }
-            },
-            "required": [
-              "@id"
-            ]
+            "$ref": "#/components/schemas/Contactinfo.website"
           },
           "adres": {
             "$ref": "#/components/schemas/Adresvoorstelling"
@@ -2027,13 +1505,6 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Gezinsrelatietype` op te halen."
       },
-      "Gezinsrelatie.vanPersoon": {
-        "operationId": "GezinsrelatieGET",
-        "parameters": {
-          "id": "$response.body#/Gezinsrelatie.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
       "Gezinsrelatie.metPersoon": {
         "operationId": "GezinsrelatieGET",
         "parameters": {
@@ -2069,13 +1540,6 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Plaats` op te halen."
       },
-      "Huwelijk.vanPersoon": {
-        "operationId": "HuwelijkGET",
-        "parameters": {
-          "id": "$response.body#/Huwelijk.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
       "Huwelijk.metPersoon": {
         "operationId": "HuwelijkGET",
         "parameters": {
@@ -2104,13 +1568,6 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `GeregistreerdPersoon` op te halen."
       },
-      "Inwonerschap.persoon": {
-        "operationId": "InwonerschapGET",
-        "parameters": {
-          "id": "$response.body#/Inwonerschap.persoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
-      },
       "Inwonerschap.jurisdictie": {
         "operationId": "InwonerschapGET",
         "parameters": {
@@ -2131,13 +1588,6 @@
           "id": "$response.body#/Samenwonen.plaats/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Plaats` op te halen."
-      },
-      "Samenwonen.vanPersoon": {
-        "operationId": "SamenwonenGET",
-        "parameters": {
-          "id": "$response.body#/Samenwonen.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
       },
       "Samenwonen.metPersoon": {
         "operationId": "SamenwonenGET",
@@ -2278,13 +1728,6 @@
           "id": "$response.body#/Afstamming.afstammingstype/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Afstammingstype` op te halen."
-      },
-      "Afstamming.vanPersoon": {
-        "operationId": "AfstammingGET",
-        "parameters": {
-          "id": "$response.body#/Afstamming.vanPersoon/@id"
-        },
-        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Persoon` op te halen."
       },
       "Afstamming.metPersoon": {
         "operationId": "AfstammingGET",

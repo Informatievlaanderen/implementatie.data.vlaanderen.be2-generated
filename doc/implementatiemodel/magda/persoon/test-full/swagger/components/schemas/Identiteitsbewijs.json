@@ -1,0 +1,83 @@
+{
+  "title": "Identiteitsbewijs",
+  "type": "object",
+  "description": "Bewijsstuk, uitgegeven door een bevoegde instantie, waarmee de identiteit van een Persoon kan worden aangetoond.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Identiteitsbewijs)",
+      "pattern": "^Identiteitsbewijs$"
+    },
+    "duplicaatnummer": {
+      "$ref": "#/components/schemas/Identiteitsbewijs.duplicaatnummer"
+    },
+    "verlengingsnummer": {
+      "$ref": "#/components/schemas/Identiteitsbewijs.verlengingsnummer"
+    },
+    "geldigheidsduur": {
+      "$ref": "#/components/schemas/Identiteitsbewijs.geldigheidsduur"
+    },
+    "type": {
+      "$ref": "#/components/schemas/Bewijsstuktype"
+    },
+    "kaartnummer": {
+      "$ref": "#/components/schemas/Identificator"
+    },
+    "uitgereiktOp": {
+      "$ref": "#/components/schemas/Identiteitsbewijs.uitgereiktOp"
+    },
+    "geldigVan": {
+      "$ref": "#/components/schemas/Identiteitsbewijs.geldigVan"
+    },
+    "geldigTot": {
+      "$ref": "#/components/schemas/Identiteitsbewijs.geldigTot"
+    },
+    "begindatum": {
+      "$ref": "#/components/schemas/Identiteitsbewijs.begindatum"
+    },
+    "einddatum": {
+      "$ref": "#/components/schemas/Identiteitsbewijs.einddatum"
+    },
+    "identificator": {
+      "$ref": "#/components/schemas/Identificator"
+    },
+    "uitgereiktDoor": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Agent"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        },
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Agent": "#/components/schemas/Agent",
+          "Persoon": "#/components/schemas/Persoon",
+          "Organisatie": "#/components/schemas/Organisatie"
+        }
+      }
+    },
+    "credentialSubject": {
+      "type": "array",
+      "description": "Verwijzing naar het subject van de Credential en de claims die erover worden gedaan. Lijst van CredentialSubject items.",
+      "items": {
+        "$ref": "#/components/schemas/CredentialSubject"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "begindatum",
+    "credentialSubject"
+  ]
+}

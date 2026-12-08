@@ -8,6 +8,5 @@
 #||#  
 Error: the following directories are unsupported
 [
-  "/tmp/generated/doc/implementatiemodel/magda/persoon/v0.0.1",
-  "/tmp/generated/doc/implementatiemodel/magda/persoon/v0.1.1"
+  "/tmp/generated/doc/implementatiemodel/magda/persoon/v0.0.1"
 ]

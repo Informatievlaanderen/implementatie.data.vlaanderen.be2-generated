@@ -11,27 +11,15 @@ properties:
     pattern: ^Persoon$
   voornaam:
     type: array
-    description: Lijst van String items.
+    description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie. Lijst van String items.
     items:
-      type: object
-      description: Naam die een Persoon bij geboorte wordt gegeven. Onderscheidt de Persoon van de andere personen in de familie.
-      properties:
-        '@value':
-          type: string
-      required:
-        - '@value'
+      $ref: '#/components/schemas/Persoon.voornaam'
     minItems: 1
   achternaam:
     type: array
-    description: Lijst van String items.
+    description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt. Lijst van String items.
     items:
-      type: object
-      description: Gedeelte van de volledige naam van de Persoon ontvangen van de vorige generatie. Ook wel familienaam genoemd omdat de achternaam een familiale verwantschap aanduidt.
-      properties:
-        '@value':
-          type: string
-      required:
-        - '@value'
+      $ref: '#/components/schemas/Persoon.achternaam'
     minItems: 1
   contactinfo:
     $ref: '#/components/schemas/Contactinfo'
@@ -47,19 +35,21 @@ properties:
     $ref: '#/components/schemas/Overlijden'
   heeftInwonerschap:
     type: array
-    description: Lijst van Inwonerschap items.
+    description: Inwonerschap van de persoon. Lijst van Inwonerschap items.
     items:
       $ref: '#/components/schemas/Inwonerschap'
     minItems: 1
   heeftPersoonsrelatie:
     type: array
-    description: Lijst van Persoonsrelatie items.
+    description: Persoonsrelatie van de persoon. Lijst van Persoonsrelatie items.
     items:
       oneOf:
         - $ref: '#/components/schemas/Gezinsrelatie'
         - $ref: '#/components/schemas/Huwelijk'
         - $ref: '#/components/schemas/Samenwonen'
         - $ref: '#/components/schemas/Afstamming'
+        - $ref: '#/components/schemas/AfstammingDalendeLijn'
+        - $ref: '#/components/schemas/AfstammingOpgaandeLijn'
       discriminator:
         propertyName: '@type'
         mapping:
@@ -67,39 +57,19 @@ properties:
           Huwelijk: '#/components/schemas/Huwelijk'
           Samenwonen: '#/components/schemas/Samenwonen'
           Afstamming: '#/components/schemas/Afstamming'
+          AfstammingDalendeLijn: '#/components/schemas/AfstammingDalendeLijn'
+          AfstammingOpgaandeLijn: '#/components/schemas/AfstammingOpgaandeLijn'
     minItems: 1
   isLidVan:
     type: array
-    description: Lijst van Gezin items.
+    description: Persoon die tot een Gezin behoort. Lijst van Gezin items.
     items:
       $ref: '#/components/schemas/Gezin'
     minItems: 1
   creatiedatum:
-    type: object
-    description: Datum waarop de gegevens zijn ingevoerd.
-    properties:
-      '@value':
-        type: string
-        format: date
-      '@type':
-        type: string
-        pattern: ^Date$
-    required:
-      - '@value'
-      - '@type'
+    $ref: '#/components/schemas/Persoon.creatiedatum'
   modificatiedatum:
-    type: object
-    description: Datum waarop de gegevens werden bijgewerkt.
-    properties:
-      '@value':
-        type: string
-        format: date
-      '@type':
-        type: string
-        pattern: ^Date$
-    required:
-      - '@value'
-      - '@type'
+    $ref: '#/components/schemas/Persoon.modificatiedatum'
   bron:
     $ref: '#/components/schemas/Organisatie'
 required:

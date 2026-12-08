@@ -2,19 +2,21 @@
 
 #||# -------------------------------------  
 
-2026-06-17T15:46:25.954Z info: Loaded 54 URI prefixes into whitelist
+#||# command: oslo-jsonld-validator --input /tmp/workspace/report4/doc/implementatiemodel/magda/persoon/v0.1.1/all-persoon.jsonld --whitelist https://raw.githubusercontent.com/Informatievlaanderen/OSLO-UML-Transformer/refs/heads/configuration/whitelist.json --specificationType ApplicationProfile --publicationEnvironment implementatie.data.vlaanderen.be --language nl  
 
-2026-06-17T15:46:26.115Z warn: Found non-whitelisted assigned URI: https://w3id.org/dpv#ConfidentialData for subject: [urn:oslo-toolchain:94e3e1672e17217f7086f5f6fb1b6de3e251f757fd2c501a6a783c434a5430e8](all-persoon.jsonld#L4673)
+2026-12-08T15:36:51.367Z info: [JsonLdValidationService]: Loaded 63 URI prefixes into whitelist
 
-2026-06-17T15:46:26.117Z warn: Found sentence without a '.': 'Plaats waar de Persoon het grootste deel van de tijd verblijft binnen de jurisdictie waarvan hij Inwoner is. Dit wordt doorgaans officieel vastgesteld en geregistreerd in het bevolkingsregister. Kan in praktijk verschillend zijn van de feitelijke verblijfplaats' for subject: [urn:oslo-toolchain:de099dc1385d817cf323fe0e3f42c68714378ca9a8014d48935f334518528536](all-persoon.jsonld#L607)
+2026-12-08T15:36:51.573Z warn: [JsonLdValidationService]: Found sentence without a '.': 'Plaats waar de Persoon het grootste deel van de tijd verblijft binnen de jurisdictie waarvan hij Inwoner is. Dit wordt doorgaans officieel vastgesteld en geregistreerd in het bevolkingsregister. Kan in praktijk verschillend zijn van de feitelijke verblijfplaats' for subject: [urn:oslo-toolchain:de099dc1385d817cf323fe0e3f42c68714378ca9a8014d48935f334518528536](all-persoon.jsonld#L607)
 
-2026-06-17T15:46:26.128Z info: Validation found 1 non-whitelisted assigned URIs
+2026-12-08T15:36:51.579Z info: [JsonLdValidationService]: Validation successful! All assigned URIs are whitelisted.
 
-2026-06-17T15:46:26.128Z info: Validation found 1 sentences with spelling mistakes.
+2026-12-08T15:36:51.580Z info: [JsonLdValidationService]: Validation found 1 sentences with spelling mistakes or abbreviations.
 
-2026-06-17T15:46:26.128Z info: Validation successful! All labels seem to be valid, no spelling mistakes found.
+2026-12-08T15:36:51.580Z info: [JsonLdValidationService]: Validation successful! All labels seem to be valid, no spelling mistakes or abbreviations found.
 
-2026-06-17T15:46:26.128Z info: Validation successful! All base URIs seem to be valid.
+2026-12-08T15:36:51.580Z info: [JsonLdValidationService]: Validation successful! All base URIs seem to be valid.
 
-2026-06-17T15:46:26.128Z info: Validation successful! All referenced classes and attributes seem to be included.
+2026-12-08T15:36:51.580Z info: [JsonLdValidationService]: Validation successful! All referenced classes and attributes seem to be included.
+
+#||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/implementatiemodel/magda/persoon/v0.1.1/all-persoon.jsonld -o /tmp/reportlines  
 

@@ -12,29 +12,12 @@
       "description": "Object type (klasse Inwonerschap)",
       "pattern": "^Inwonerschap$"
     },
-    "persoon": {
-      "oneOf": [
-        {
-          "$ref": "#/components/schemas/Persoon"
-        },
-        {
-          "$ref": "#/components/schemas/GeregistreerdPersoon"
-        }
-      ],
-      "discriminator": {
-        "propertyName": "@type",
-        "mapping": {
-          "Persoon": "#/components/schemas/Persoon",
-          "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
-        }
-      }
-    },
     "jurisdictie": {
       "$ref": "#/components/schemas/Jurisdictie"
     },
     "heeftVerblijfplaats": {
       "type": "array",
-      "description": "Lijst van Verblijfplaats items.",
+      "description": "Plaats waar een persoon verblijft. Lijst van Verblijfplaats items.",
       "items": {
         "oneOf": [
           {
@@ -65,7 +48,6 @@
   },
   "required": [
     "@type",
-    "persoon",
     "jurisdictie"
   ]
 }

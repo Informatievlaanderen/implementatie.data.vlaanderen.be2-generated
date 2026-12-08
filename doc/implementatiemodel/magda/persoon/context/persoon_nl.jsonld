@@ -3,7 +3,7 @@
     "AangegevenAdres": {
       "@context": {
         "nietMededeelbaar": {
-          "@id": "https://data.vlaanderen.be/ns/persoon#nietMededeelbaar",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#nietMededeelbaar",
           "@type": "https://w3id.org/dpv#ConfidentialData"
         },
         "status": {
@@ -28,7 +28,7 @@
           "@type": "http://www.w3.org/2004/02/skos/core#Concept"
         },
         "voorkeursnaam": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#voorkeursnaam",
+          "@id": "http://www.w3.org/2004/02/skos/core#prefLabel",
           "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
         }
       },
@@ -113,6 +113,19 @@
         "datumVanAfstamming": {
           "@id": "https://data.vlaanderen.be/ns/persoon#datumVanAfstamming",
           "@type": "http://www.w3.org/2001/XMLSchema#date"
+        }
+      },
+      "@id": "https://data.vlaanderen.be/ns/persoon#Afstamming"
+    },
+    "AfstammingDalendeLijn": {
+      "@context": {
+        "afstammingstype": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#afstammingsType",
+          "@type": "http://www.w3.org/2004/02/skos/core#Concept"
+        },
+        "datumVanAfstamming": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#datumVanAfstamming",
+          "@type": "http://www.w3.org/2001/XMLSchema#date"
         },
         "metPersoon": {
           "@id": "https://data.vlaanderen.be/ns/persoon#isRelatieMet",
@@ -123,7 +136,34 @@
           "@type": "http://www.w3.org/ns/person#Person"
         }
       },
-      "@id": "https://data.vlaanderen.be/ns/persoon#Afstamming"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#AfstammingDalendeLijn"
+    },
+    "AfstammingDalendelijnstype": {
+      "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "AfstammingOpgaandeLijn": {
+      "@context": {
+        "afstammingstype": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#afstammingsType",
+          "@type": "http://www.w3.org/2004/02/skos/core#Concept"
+        },
+        "datumVanAfstamming": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#datumVanAfstamming",
+          "@type": "http://www.w3.org/2001/XMLSchema#date"
+        },
+        "metPersoon": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#isRelatieMet",
+          "@type": "http://www.w3.org/ns/person#Person"
+        },
+        "vanPersoon": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#Persoonsrelatie.persoon",
+          "@type": "http://www.w3.org/ns/person#Person"
+        }
+      },
+      "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#AfstammingOpgaandeLijn"
+    },
+    "AfstammingOpgaandelijntype": {
+      "@id": "http://www.w3.org/2004/02/skos/core#Concept"
     },
     "Afstammingstype": {
       "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -179,7 +219,7 @@
     "Contactadres": {
       "@context": {
         "nietMededeelbaar": {
-          "@id": "https://data.vlaanderen.be/ns/persoon#nietMededeelbaar",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#nietMededeelbaar",
           "@type": "https://w3id.org/dpv#ConfidentialData"
         },
         "status": {
@@ -235,7 +275,7 @@
     "Domicilie": {
       "@context": {
         "nietMededeelbaar": {
-          "@id": "https://data.vlaanderen.be/ns/persoon#nietMededeelbaar",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#nietMededeelbaar",
           "@type": "https://w3id.org/dpv#ConfidentialData"
         },
         "status": {
@@ -254,6 +294,23 @@
     },
     "Dossierstatus": {
       "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "Error": {
+      "@context": {
+        "detail": {
+          "@id": "http://purl.org/dc/terms/description",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "title": {
+          "@id": "http://purl.org/dc/terms/title",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "type": {
+          "@id": "http://purl.org/dc/terms/type",
+          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+        }
+      },
+      "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#Error"
     },
     "FormeleOrganisatie": {
       "@id": "http://www.w3.org/ns/org#FormalOrganization"
@@ -339,8 +396,78 @@
           "@type": "http://www.w3.org/ns/adms#Identifier"
         },
         "registratiedetail": {
-          "@id": "https://data.vlaanderen.be/ns/persoon#registratiedetail",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#registratiedetail",
           "@type": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#Registratie"
+        },
+        "voornaam": {
+          "@container": "@set",
+          "@id": "http://xmlns.com/foaf/0.1/givenName",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      },
+      "@id": "https://data.vlaanderen.be/ns/persoon#GeregistreerdPersoon"
+    },
+    "GeregistreerdPersoonReferentie": {
+      "@context": {
+        "achternaam": {
+          "@container": "@set",
+          "@id": "http://xmlns.com/foaf/0.1/familyName",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "bron": {
+          "@id": "http://purl.org/dc/terms/creator",
+          "@type": "http://www.w3.org/ns/org#Organization"
+        },
+        "contactinfo": {
+          "@id": "https://schema.org/contactPoint",
+          "@type": "https://schema.org/ContactPoint"
+        },
+        "creatiedatum": {
+          "@id": "http://purl.org/dc/terms/created",
+          "@type": "http://www.w3.org/2001/XMLSchema#date"
+        },
+        "geslacht": {
+          "@id": "http://data.europa.eu/m8g/gender",
+          "@type": "http://www.w3.org/2004/02/skos/core#Concept"
+        },
+        "heeftBurgerlijkeStaat": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#heeftBurgerlijkeStaat",
+          "@type": "https://data.vlaanderen.be/ns/persoon#BurgerlijkeStaat"
+        },
+        "heeftGeboorte": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#heeftGeboorte",
+          "@type": "https://data.vlaanderen.be/ns/persoon#Geboorte"
+        },
+        "heeftInwonerschap": {
+          "@container": "@set",
+          "@id": "https://data.vlaanderen.be/ns/persoon#heeftInwonerschap",
+          "@type": "https://data.vlaanderen.be/ns/persoon#Inwonerschap"
+        },
+        "heeftOverlijden": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#heeftOverlijden",
+          "@type": "https://data.vlaanderen.be/ns/persoon#Overlijden"
+        },
+        "heeftPersoonsrelatie": {
+          "@container": "@set",
+          "@id": "https://data.vlaanderen.be/ns/persoon#heeftPersoonsrelatie",
+          "@type": "https://data.vlaanderen.be/ns/persoon#Persoonsrelatie"
+        },
+        "isHoofdVan": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#isHoofdVan",
+          "@type": "https://data.vlaanderen.be/ns/persoon#Gezin"
+        },
+        "isLidVan": {
+          "@container": "@set",
+          "@id": "http://www.w3.org/ns/org#memberOf",
+          "@type": "https://data.vlaanderen.be/ns/persoon#Gezin"
+        },
+        "modificatiedatum": {
+          "@id": "http://purl.org/dc/terms/modified",
+          "@type": "http://www.w3.org/2001/XMLSchema#date"
+        },
+        "registratie": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#registratie",
+          "@type": "http://www.w3.org/ns/adms#Identifier"
         },
         "voornaam": {
           "@container": "@set",
@@ -611,6 +738,33 @@
       },
       "@id": "http://www.w3.org/ns/person#Person"
     },
+    "PersoonReferentie": {
+      "@context": {
+        "achternaam": {
+          "@container": "@set",
+          "@id": "http://xmlns.com/foaf/0.1/familyName",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "geslacht": {
+          "@id": "http://data.europa.eu/m8g/gender",
+          "@type": "http://www.w3.org/2004/02/skos/core#Concept"
+        },
+        "heeftGeboorte": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#heeftGeboorte",
+          "@type": "https://data.vlaanderen.be/ns/persoon#Geboorte"
+        },
+        "heeftOverlijden": {
+          "@id": "https://data.vlaanderen.be/ns/persoon#heeftOverlijden",
+          "@type": "https://data.vlaanderen.be/ns/persoon#Overlijden"
+        },
+        "voornaam": {
+          "@container": "@set",
+          "@id": "http://xmlns.com/foaf/0.1/givenName",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      },
+      "@id": "http://www.w3.org/ns/person#Person"
+    },
     "Persoonsgebeurtenis": {
       "@context": {
         "datum": {
@@ -665,6 +819,11 @@
           "@id": "http://purl.org/dc/terms/description",
           "@type": "http://www.w3.org/2001/XMLSchema#string"
         },
+        "errors": {
+          "@container": "@set",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#errors",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Error"
+        },
         "instance": {
           "@id": "http://purl.org/dc/terms/references",
           "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
@@ -682,7 +841,7 @@
           "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#Problemdetail"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#Problemdetail"
     },
     "ProcedureType": {
       "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -697,7 +856,7 @@
           "@type": "http://www.w3.org/2001/XMLSchema#date"
         },
         "nietMededeelbaar": {
-          "@id": "https://data.vlaanderen.be/ns/persoon#nietMededeelbaar",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#nietMededeelbaar",
           "@type": "https://w3id.org/dpv#ConfidentialData"
         },
         "status": {
@@ -815,7 +974,7 @@
     "VerblijfplaatsBuitenlandDomicilie": {
       "@context": {
         "nietMededeelbaar": {
-          "@id": "https://data.vlaanderen.be/ns/persoon#nietMededeelbaar",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#nietMededeelbaar",
           "@type": "https://w3id.org/dpv#ConfidentialData"
         },
         "status": {
@@ -853,7 +1012,7 @@
           "@type": "http://www.w3.org/2006/time#ProperInterval"
         },
         "nietMededeelbaar": {
-          "@id": "https://data.vlaanderen.be/ns/persoon#nietMededeelbaar",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/magda/persoon#nietMededeelbaar",
           "@type": "https://w3id.org/dpv#ConfidentialData"
         },
         "procedure": {

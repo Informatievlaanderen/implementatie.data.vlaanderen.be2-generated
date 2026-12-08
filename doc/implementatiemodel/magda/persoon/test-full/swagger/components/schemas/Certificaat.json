@@ -1,0 +1,77 @@
+{
+  "title": "Certificaat",
+  "type": "object",
+  "description": "In deze context de formele bevestiging dat een persoon zich elektronisch mag authenticeren of een elektronische handtekening mag plaatsen.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Certificaat)",
+      "pattern": "^Certificaat$"
+    },
+    "type": {
+      "$ref": "#/components/schemas/Bewijsstuktype"
+    },
+    "certificaatnummer": {
+      "$ref": "#/components/schemas/Identificator"
+    },
+    "identiteitsbewijs": {
+      "$ref": "#/components/schemas/Identiteitsbewijs"
+    },
+    "uitgereiktOp": {
+      "$ref": "#/components/schemas/Certificaat.uitgereiktOp"
+    },
+    "geldigVan": {
+      "$ref": "#/components/schemas/Certificaat.geldigVan"
+    },
+    "geldigTot": {
+      "$ref": "#/components/schemas/Certificaat.geldigTot"
+    },
+    "begindatum": {
+      "$ref": "#/components/schemas/Certificaat.begindatum"
+    },
+    "einddatum": {
+      "$ref": "#/components/schemas/Certificaat.einddatum"
+    },
+    "identificator": {
+      "$ref": "#/components/schemas/Identificator"
+    },
+    "uitgereiktDoor": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Agent"
+        },
+        {
+          "$ref": "#/components/schemas/Persoon"
+        },
+        {
+          "$ref": "#/components/schemas/Organisatie"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Agent": "#/components/schemas/Agent",
+          "Persoon": "#/components/schemas/Persoon",
+          "Organisatie": "#/components/schemas/Organisatie"
+        }
+      }
+    },
+    "credentialSubject": {
+      "type": "array",
+      "description": "Verwijzing naar het subject van de Credential en de claims die erover worden gedaan. Lijst van CredentialSubject items.",
+      "items": {
+        "$ref": "#/components/schemas/CredentialSubject"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "begindatum",
+    "credentialSubject"
+  ]
+}

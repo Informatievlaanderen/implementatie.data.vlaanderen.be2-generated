@@ -10,26 +10,9 @@ properties:
     description: Object type (klasse Uitzondering)
     pattern: ^Uitzondering$
   datum:
-    type: object
-    description: De datum waarop de Uitzondering aangemaakt werd.
-    properties:
-      '@value':
-        type: string
-        format: date-time
-      '@type':
-        type: string
-        pattern: ^DateTime$
-    required:
-      - '@value'
-      - '@type'
+    $ref: '#/components/schemas/Uitzondering.datum'
   diagnose:
-    type: object
-    description: Een beschrijving waarom de Uitzondering aangemaakt werd.
-    properties:
-      '@value':
-        type: string
-    required:
-      - '@value'
+    $ref: '#/components/schemas/Uitzondering.diagnose'
   oorsprong:
     $ref: '#/components/schemas/UitzonderingOorsprong'
   type:
@@ -38,7 +21,7 @@ properties:
     $ref: '#/components/schemas/Omstandigheid'
   annotatie:
     type: array
-    description: Lijst van Annotatie items.
+    description: Verwijzing naar annotaties die bij de Uitzondering horen. Lijst van Annotatie items.
     items:
       $ref: '#/components/schemas/Annotatie'
     minItems: 1
