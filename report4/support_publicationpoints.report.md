@@ -22,6 +22,8 @@
 #||#  
 #||#   + adding supporting /home/circleci/project/config/test/vmsw.publication.json
 #||#  
+#||#   + adding supporting /home/circleci/project/config/test/voertuigkenmerken-im.publication.json
+#||#  
 #||#   + adding supporting /home/circleci/project/config/test/voertuigregistratie-im.publication.json
 #||#  
 #||#   + adding supporting /home/circleci/project/config/test/wegenregister.publication.json

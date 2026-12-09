@@ -1,0 +1,896 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MAGDA VoertuigKenmerken REST",
+    "description": "OSLO-conforme REST API voor het opvragen van de kenmerken van een geregistreerd voertuig.",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "https://implementatie.data.test-vlaanderen.be",
+      "description": "Basis URL"
+    }
+  ],
+  "paths": {
+    "/id/VoertuigKenmerkenEnvelope/{id}": {
+      "get": {
+        "summary": "Enveloppe om voertuigkenmerken en bijhorende validatiewaarschuwingen uit te wisselen.",
+        "description": "Volg de REST richtlijnen van Digitaal Vlaanderen bij het gebruik van deze klasse binnen VDIP.",
+        "operationId": "VoertuigKenmerkenEnvelopeGET",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificator van een VoertuigKenmerkenEnvelope object.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "VoertuigKenmerkenEnvelope object gevonden.",
+            "content": {
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoertuigKenmerkenEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data supplied.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid authorization.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "403": {
+            "description": "Authentication failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "412": {
+            "description": "Pre-condition failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected Server Error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "VoertuigKenmerkenEnvelopeGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Problemdetail": {
+        "title": "Problemdetail",
+        "type": "object",
+        "description": "Meer gedetailleerde beschrijving van de fout in een HTTP response.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Problemdetail)",
+            "pattern": "^Problemdetail$",
+            "default": "Problemdetail"
+          },
+          "detail": {
+            "$ref": "#/components/schemas/Problemdetail.detail"
+          },
+          "instance": {
+            "$ref": "#/components/schemas/Problemdetail.instance"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Problemdetail.status"
+          },
+          "title": {
+            "$ref": "#/components/schemas/Problemdetail.title"
+          },
+          "type": {
+            "$ref": "#/components/schemas/Problemdetail.type"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Mogelijke validatie-fouten die de aanleiding geven voor het probleem. Lijst van Error items.",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "detail",
+          "title",
+          "type"
+        ]
+      },
+      "Euronorm.code": {
+        "title": "Euronorm.code",
+        "description": "Code waarmee het concept binnen de codelijst wordt aangeduid.",
+        "type": "string"
+      },
+      "Euronorm.voorkeursnaam": {
+        "title": "Euronorm.voorkeursnaam",
+        "description": "Naam waarmee het concept bij voorkeur wordt aangeduid.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@language": {
+            "type": "string",
+            "pattern": "^nl$"
+          }
+        },
+        "required": [
+          "@value",
+          "@language"
+        ]
+      },
+      "Euronorm": {
+        "title": "Euronorm",
+        "type": "object",
+        "description": "Enumeratie van Euronorm",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Euronorm)",
+            "pattern": "^Euronorm$",
+            "default": "Euronorm"
+          },
+          "code": {
+            "$ref": "#/components/schemas/Euronorm.code"
+          },
+          "voorkeursnaam": {
+            "$ref": "#/components/schemas/Euronorm.voorkeursnaam"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Brandstoftype.code": {
+        "title": "Brandstoftype.code",
+        "description": "Code waarmee het concept binnen de codelijst wordt aangeduid.",
+        "type": "string"
+      },
+      "Brandstoftype.voorkeursnaam": {
+        "title": "Brandstoftype.voorkeursnaam",
+        "description": "Naam waarmee het concept bij voorkeur wordt aangeduid.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@language": {
+            "type": "string",
+            "pattern": "^nl$"
+          }
+        },
+        "required": [
+          "@value",
+          "@language"
+        ]
+      },
+      "Brandstoftype": {
+        "title": "Brandstoftype",
+        "type": "object",
+        "description": "Enumeratie van Brandstoftype",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Brandstoftype)",
+            "pattern": "^Brandstoftype$",
+            "default": "Brandstoftype"
+          },
+          "code": {
+            "$ref": "#/components/schemas/Brandstoftype.code"
+          },
+          "voorkeursnaam": {
+            "$ref": "#/components/schemas/Brandstoftype.voorkeursnaam"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Motortype.code": {
+        "title": "Motortype.code",
+        "description": "Code waarmee het concept binnen de codelijst wordt aangeduid.",
+        "type": "string"
+      },
+      "Motortype.voorkeursnaam": {
+        "title": "Motortype.voorkeursnaam",
+        "description": "Naam waarmee het concept bij voorkeur wordt aangeduid.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@language": {
+            "type": "string",
+            "pattern": "^nl$"
+          }
+        },
+        "required": [
+          "@value",
+          "@language"
+        ]
+      },
+      "Motortype": {
+        "title": "Motortype",
+        "type": "object",
+        "description": "Enumeratie van Motortype",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Motortype)",
+            "pattern": "^Motortype$",
+            "default": "Motortype"
+          },
+          "code": {
+            "$ref": "#/components/schemas/Motortype.code"
+          },
+          "voorkeursnaam": {
+            "$ref": "#/components/schemas/Motortype.voorkeursnaam"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Problemdetail.detail": {
+        "title": "Problemdetail.detail",
+        "description": "Mensleesbare beschrijving van de fout.",
+        "type": "string"
+      },
+      "Problemdetail.instance": {
+        "title": "Problemdetail.instance",
+        "description": "Verwijzing naar de instantie van het object waarop de fout betrekking heeft. Bijvoorbeeld: de verwijzing naar de request.",
+        "type": "string",
+        "format": "uri"
+      },
+      "Problemdetail.status": {
+        "title": "Problemdetail.status",
+        "description": "HTTP foutcode. Zoals beschreven in <a href=\"https://www.rfc-editor.org/rfc/rfc9110#section-15\">RFC9110</a>. Bijvoorbeeld: 404 voor \"Not Found\".",
+        "type": "integer",
+        "format": "int64"
+      },
+      "Problemdetail.title": {
+        "title": "Problemdetail.title",
+        "description": "Korte mensleesbare beschrijving van de fout.",
+        "type": "string"
+      },
+      "Problemdetail.type": {
+        "title": "Problemdetail.type",
+        "description": "Aard van de fout.",
+        "type": "string",
+        "format": "uri"
+      },
+      "VoertuigKenmerkenEnvelope": {
+        "title": "VoertuigKenmerkenEnvelope",
+        "type": "object",
+        "description": "Enveloppe om voertuigkenmerken en bijhorende validatiewaarschuwingen uit te wisselen.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse VoertuigKenmerkenEnvelope)",
+            "pattern": "^VoertuigKenmerkenEnvelope$",
+            "default": "VoertuigKenmerkenEnvelope"
+          },
+          "data": {
+            "type": "array",
+            "description": "De data die overgedragen werd. Ontbreekt als er geen registraties gevonden zijn; een Uitzondering in warning legt dan uit wat niet gevonden werd. Lijst van Registratie items.",
+            "items": {
+              "$ref": "#/components/schemas/Registratie"
+            },
+            "minItems": 1
+          },
+          "warning": {
+            "type": "array",
+            "description": "Foutmeldingen die opgetreden zijn bij het afleveren van de data. Foutmeldingen kunnen ook optreden bij HTTP 200 waarbij validatiefouten worden meegegeven zoals MAGDA Uitzonderingen. Lijst van Uitzondering items.",
+            "items": {
+              "$ref": "#/components/schemas/Uitzondering"
+            },
+            "minItems": 1
+          },
+          "@context": {
+            "type": "string",
+            "description": "URI of the JSON-LD versioned context file for this response.",
+            "pattern": "^https:\\/\\/implementatie.data.test-vlaanderen.be\\/doc\\/implementatiemodel\\/magda\\/voertuigkenmerken\\/v0.2.0\\/context\\/voertuigkenmerken.jsonld$"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Concept.code": {
+        "title": "Concept.code",
+        "description": "Code waarmee het concept binnen de codelijst wordt aangeduid.",
+        "type": "string"
+      },
+      "Concept.voorkeursnaam": {
+        "title": "Concept.voorkeursnaam",
+        "description": "Naam waarmee het concept bij voorkeur wordt aangeduid.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@language": {
+            "type": "string",
+            "pattern": "^nl$"
+          }
+        },
+        "required": [
+          "@value",
+          "@language"
+        ]
+      },
+      "Concept": {
+        "title": "Concept",
+        "type": "object",
+        "description": "Idee of begrip.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Concept)",
+            "pattern": "^Concept$",
+            "default": "Concept"
+          },
+          "code": {
+            "$ref": "#/components/schemas/Concept.code"
+          },
+          "voorkeursnaam": {
+            "$ref": "#/components/schemas/Concept.voorkeursnaam"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Registratie.datum": {
+        "title": "Registratie.datum",
+        "description": "Tijdstip waarop de gegevens van de registratie werden opgevraagd. Gelijk aan de queryparameter registratiedatum waarmee de voertuigkenmerken opgevraagd werden.",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Registratie": {
+        "title": "Registratie",
+        "type": "object",
+        "description": "Inschrijving van een Voertuig in een nationaal register.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Registratie)",
+            "pattern": "^Registratie$",
+            "default": "Registratie"
+          },
+          "datum": {
+            "$ref": "#/components/schemas/Registratie.datum"
+          },
+          "nummerplaat": {
+            "$ref": "#/components/schemas/Nummerplaat"
+          },
+          "voertuig": {
+            "$ref": "#/components/schemas/Voertuig"
+          }
+        },
+        "required": [
+          "@type",
+          "datum",
+          "nummerplaat"
+        ]
+      },
+      "Nummerplaat": {
+        "title": "Nummerplaat",
+        "type": "object",
+        "description": "Fysieke drager van het registratienummer van het Voertuig.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Nummerplaat)",
+            "pattern": "^Nummerplaat$",
+            "default": "Nummerplaat"
+          },
+          "registratienummer": {
+            "$ref": "#/components/schemas/Identificator"
+          }
+        },
+        "required": [
+          "@type",
+          "registratienummer"
+        ]
+      },
+      "Uitzondering.datum": {
+        "title": "Uitzondering.datum",
+        "description": "De datum waarop de Uitzondering aangemaakt werd.",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Uitzondering.diagnose": {
+        "title": "Uitzondering.diagnose",
+        "description": "Een beschrijving waarom de Uitzondering aangemaakt werd.",
+        "type": "string"
+      },
+      "Uitzondering": {
+        "title": "Uitzondering",
+        "type": "object",
+        "description": "Uitzondering geeft niet-kritieke problemen weer bij het uitwisselen.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Uitzondering)",
+            "pattern": "^Uitzondering$",
+            "default": "Uitzondering"
+          },
+          "datum": {
+            "$ref": "#/components/schemas/Uitzondering.datum"
+          },
+          "diagnose": {
+            "$ref": "#/components/schemas/Uitzondering.diagnose"
+          },
+          "oorsprong": {
+            "$ref": "#/components/schemas/Concept"
+          },
+          "type": {
+            "$ref": "#/components/schemas/Concept"
+          },
+          "omstandigheid": {
+            "$ref": "#/components/schemas/Concept"
+          },
+          "annotatie": {
+            "type": "array",
+            "description": "Verwijzing naar annotaties die bij de Uitzondering horen. Lijst van Annotatie items.",
+            "items": {
+              "$ref": "#/components/schemas/Annotatie"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "datum",
+          "diagnose",
+          "oorsprong",
+          "type",
+          "omstandigheid"
+        ]
+      },
+      "Annotatie.naam": {
+        "title": "Annotatie.naam",
+        "description": "Naam van het veld.",
+        "type": "string"
+      },
+      "Annotatie.waarde": {
+        "title": "Annotatie.waarde",
+        "description": "De waarde van het veld.",
+        "type": "string"
+      },
+      "Annotatie": {
+        "title": "Annotatie",
+        "type": "object",
+        "description": "Detailinformatie die meegegeven is bij een Uitzondering.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Annotatie)",
+            "pattern": "^Annotatie$",
+            "default": "Annotatie"
+          },
+          "naam": {
+            "$ref": "#/components/schemas/Annotatie.naam"
+          },
+          "waarde": {
+            "$ref": "#/components/schemas/Annotatie.waarde"
+          }
+        },
+        "required": [
+          "@type",
+          "naam",
+          "waarde"
+        ]
+      },
+      "Voertuig.eersteRegistratieDatum": {
+        "title": "Voertuig.eersteRegistratieDatum",
+        "description": "Eerste datum waarop het voertuig werd geregistreerd in een register.",
+        "type": "string",
+        "format": "date"
+      },
+      "Voertuig": {
+        "title": "Voertuig",
+        "type": "object",
+        "description": "Een voertuig is een apparaat dat ontworpen of gebruikt is om mensen of vracht te vervoeren over land, water, lucht, of door de ruimte.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Voertuig)",
+            "pattern": "^Voertuig$",
+            "default": "Voertuig"
+          },
+          "eersteRegistratieDatum": {
+            "$ref": "#/components/schemas/Voertuig.eersteRegistratieDatum"
+          },
+          "emissienorm": {
+            "$ref": "#/components/schemas/Euronorm"
+          },
+          "vin": {
+            "$ref": "#/components/schemas/Identificator"
+          },
+          "voertuigMotor": {
+            "type": "array",
+            "description": "De motor of motoren van het Voertuig. Lijst van MotorSpecificatie items.",
+            "items": {
+              "$ref": "#/components/schemas/MotorSpecificatie"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "MotorSpecificatie": {
+        "title": "MotorSpecificatie",
+        "type": "object",
+        "description": "Informatie over de motor of motoren van een Voertuig.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse MotorSpecificatie)",
+            "pattern": "^MotorSpecificatie$",
+            "default": "MotorSpecificatie"
+          },
+          "brandstofType": {
+            "type": "array",
+            "description": "Het type brandstof dat geschikt is voor de motor of motoren van het voertuig. De waarde komt uit de codelijst Brandstoftype, die de IVI-brandstofcodes overneemt. Een motorspecificatie kan meerdere brandstoftypes hebben, bijvoorbeeld benzine en LPG. Lijst van Brandstoftype items.",
+            "items": {
+              "$ref": "#/components/schemas/Brandstoftype"
+            },
+            "minItems": 1
+          },
+          "motorType": {
+            "type": "array",
+            "description": "Het type motor of motoren dat het voertuig aandrijft. De waarde komt uit de codelijst Motortype: verbrandingsmotor of elektromotor. Een motorSpecificatie kan meerdere motorTypes hebben om aan te geven dat één geregistreerde motorSpecificatie in werkelijkheid betrekking heeft op meerdere fysieke motoren. Tevens kan het motortype ook ontbreken wanneer het niet uit de bron kan worden afgeleid. Lijst van Motortype items.",
+            "items": {
+              "$ref": "#/components/schemas/Motortype"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Error.type": {
+        "title": "Error.type",
+        "description": "Aard van de fout.",
+        "type": "string",
+        "format": "uri"
+      },
+      "Error.title": {
+        "title": "Error.title",
+        "description": "Korte mensleesbare beschrijving van de fout.",
+        "type": "string"
+      },
+      "Error.detail": {
+        "title": "Error.detail",
+        "description": "Mensleesbare beschrijving van de fout.",
+        "type": "string"
+      },
+      "Error": {
+        "title": "Error",
+        "type": "object",
+        "description": "Beschrijving van de fout die is opgetreden.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Error)",
+            "pattern": "^Error$",
+            "default": "Error"
+          },
+          "type": {
+            "$ref": "#/components/schemas/Error.type"
+          },
+          "title": {
+            "$ref": "#/components/schemas/Error.title"
+          },
+          "detail": {
+            "$ref": "#/components/schemas/Error.detail"
+          }
+        },
+        "required": [
+          "@type",
+          "type",
+          "title",
+          "detail"
+        ]
+      },
+      "GestructureerdeIdentificator.lokaleIdentificator": {
+        "title": "GestructureerdeIdentificator.lokaleIdentificator",
+        "description": "String gebruikt om het object uniek te identificeren binnen de naamruimte.",
+        "type": "string"
+      },
+      "GestructureerdeIdentificator.versieIdentificator": {
+        "title": "GestructureerdeIdentificator.versieIdentificator",
+        "description": "Identificator van de specifieke versie van een object.",
+        "type": "string"
+      },
+      "GestructureerdeIdentificator": {
+        "title": "GestructureerdeIdentificator",
+        "type": "object",
+        "description": "Identificator van een object opgesplitst in zijn onderdelen.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse GestructureerdeIdentificator)",
+            "pattern": "^GestructureerdeIdentificator$",
+            "default": "GestructureerdeIdentificator"
+          },
+          "lokaleIdentificator": {
+            "$ref": "#/components/schemas/GestructureerdeIdentificator.lokaleIdentificator"
+          },
+          "versieIdentificator": {
+            "$ref": "#/components/schemas/GestructureerdeIdentificator.versieIdentificator"
+          }
+        },
+        "required": [
+          "@type",
+          "lokaleIdentificator"
+        ]
+      },
+      "Identificator.identificator": {
+        "title": "Identificator.identificator",
+        "description": "String gebruikt om het object uniek te identificeren. Type van de string slaat op het identificatiesysteem (inclusief de versie ervan), de string zelf op de eigenlijke identificator.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
+      "Identificator": {
+        "title": "Identificator",
+        "type": "object",
+        "description": "Informatie gebruikt om een object uniek te identificeren.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Identificator)",
+            "pattern": "^Identificator$",
+            "default": "Identificator"
+          },
+          "identificator": {
+            "$ref": "#/components/schemas/Identificator.identificator"
+          },
+          "gestructureerdeIdentificator": {
+            "$ref": "#/components/schemas/GestructureerdeIdentificator"
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      }
+    }
+  }
+}

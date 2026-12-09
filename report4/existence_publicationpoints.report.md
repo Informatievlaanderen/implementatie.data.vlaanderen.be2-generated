@@ -75,6 +75,12 @@ error: missing '/tmp/generated/ns/vsds-verkeersmetingverzameling//index.html'
 #||# 
 #||# index.html check
 
+#||#    + checking /home/circleci/project/config/test/voertuigkenmerken-im.publication.json
+#||# 
+#||# Directory check
+#||# 
+#||# index.html check
+
 #||#    + checking /home/circleci/project/config/test/voertuigregistratie-im.publication.json
 #||# 
 #||# Directory check
