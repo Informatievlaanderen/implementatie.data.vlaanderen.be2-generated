@@ -1,0 +1,144 @@
+{
+  "title": "Property",
+  "type": "object",
+  "description": "Identificeerbare kwaliteit van features of interest die geobserveerd of waarop ingewerkt kan worden. Eenzelfde property kan van toepassing zijn op verschillende features of interest.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Property)",
+      "pattern": "^Property$",
+      "default": "Property"
+    },
+    "definition": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Property.definition"
+      },
+      "minItems": 1
+    },
+    "notation": {
+      "type": "array",
+      "description": "undefined Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/Property.notation"
+      },
+      "minItems": 1
+    },
+    "prefLabel": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Property.prefLabel"
+      },
+      "minItems": 1
+    },
+    "scopeNote": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Property.scopeNote"
+      },
+      "minItems": 1
+    },
+    "hasQuantityKind": {
+      "type": "array",
+      "description": "undefined Lijst van QuantityKind items.",
+      "items": {
+        "$ref": "#/components/schemas/QuantityKind"
+      },
+      "minItems": 1
+    },
+    "wasObservedBy": {
+      "type": "array",
+      "description": "undefined Lijst van Resource items.",
+      "items": {
+        "$ref": "#/components/schemas/Resource"
+      },
+      "minItems": 1
+    },
+    "heeftProcedure": {
+      "type": "array",
+      "description": "Relatie van een Property naar een Procedure die haar kan observeren of erop kan inwerken. Inverse: sosa:isProcedureFor. Lijst van Procedure items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Procedure": "#/components/schemas/Procedure",
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isObservedBy": {
+      "type": "array",
+      "description": "undefined Lijst van Sensor items.",
+      "items": {
+        "$ref": "#/components/schemas/Sensor"
+      },
+      "minItems": 1
+    },
+    "isPropertyOf": {
+      "type": "array",
+      "description": "undefined Lijst van FeatureOfInterest items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Sample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Sample": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "wasActedOnBy": {
+      "type": "array",
+      "description": "undefined Lijst van Actuation items.",
+      "items": {
+        "$ref": "#/components/schemas/Actuation"
+      },
+      "minItems": 1
+    },
+    "isActedOnBy": {
+      "type": "array",
+      "description": "undefined Lijst van Actuator items.",
+      "items": {
+        "$ref": "#/components/schemas/Actuator"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

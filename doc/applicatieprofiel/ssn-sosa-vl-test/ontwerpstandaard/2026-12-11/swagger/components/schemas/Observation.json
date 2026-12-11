@@ -1,0 +1,207 @@
+{
+  "title": "Observation",
+  "type": "object",
+  "description": "Uitvoeren van een (Observation)Procedure om een Property van een FeatureOfInterest te schatten",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Observation)",
+      "pattern": "^Observation$",
+      "default": "Observation"
+    },
+    "created": {
+      "type": "array",
+      "description": "undefined Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/Observation.created"
+      },
+      "minItems": 1
+    },
+    "modified": {
+      "type": "array",
+      "description": "undefined Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/Observation.modified"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "undefined Een soort zonder eigen regels, als begrip uit een codelijst. Heeft een soort eigen eigenschappen, kardinaliteiten of beperkingen, dan wordt ze een subklasse in een domeinprofiel (kit R18). Lijst van Concept items.",
+      "items": {
+        "$ref": "#/components/schemas/Concept"
+      },
+      "minItems": 1
+    },
+    "isVersionOf": {
+      "type": "array",
+      "description": "undefined Lijst van Resource items.",
+      "items": {
+        "$ref": "#/components/schemas/Resource"
+      },
+      "minItems": 1
+    },
+    "observedProperty": {
+      "$ref": "#/components/schemas/Property"
+    },
+    "madeBySensor": {
+      "type": "array",
+      "description": "Inverse: sosa:madeObservation Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2). Lijst van Sensor items.",
+      "items": {
+        "$ref": "#/components/schemas/Sensor"
+      },
+      "minItems": 1
+    },
+    "observationRelatedTo": {
+      "type": "array",
+      "description": "undefined Lijst van Execution items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "$ref": "#/components/schemas/Actuation"
+          },
+          {
+            "$ref": "#/components/schemas/Sampling"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Observation": "#/components/schemas/Observation",
+            "Actuation": "#/components/schemas/Actuation",
+            "Sampling": "#/components/schemas/Sampling"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "endTime": {
+      "$ref": "#/components/schemas/Observation.endTime"
+    },
+    "hasSimpleResult": {
+      "$ref": "#/components/schemas/Observation.hasSimpleResult"
+    },
+    "resultTime": {
+      "$ref": "#/components/schemas/Observation.resultTime"
+    },
+    "startTime": {
+      "$ref": "#/components/schemas/Observation.startTime"
+    },
+    "phenomenonTime": {
+      "$ref": "#/components/schemas/TemporalEntity"
+    },
+    "hasFeatureOfInterest": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/FeatureOfInterest"
+        },
+        {
+          "$ref": "#/components/schemas/Sample"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+          "Sample": "#/components/schemas/Sample"
+        }
+      }
+    },
+    "hasUltimateFeatureOfInterest": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/FeatureOfInterest"
+        },
+        {
+          "$ref": "#/components/schemas/Sample"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+          "Sample": "#/components/schemas/Sample"
+        }
+      }
+    },
+    "madeBySystem": {
+      "type": "array",
+      "description": "Inverse: sosa:madeExecution Lijst van Systeem items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Sensor"
+          },
+          {
+            "$ref": "#/components/schemas/Actuator"
+          },
+          {
+            "$ref": "#/components/schemas/Sampler"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Systeem": "#/components/schemas/Systeem",
+            "Sensor": "#/components/schemas/Sensor",
+            "Actuator": "#/components/schemas/Actuator",
+            "Sampler": "#/components/schemas/Sampler"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "relatedObservation": {
+      "type": "array",
+      "description": "undefined Naar de bronobservaties van een afgeleide observatie (kit R7, R13). Lijst van Observation items.",
+      "items": {
+        "$ref": "#/components/schemas/Observation"
+      },
+      "minItems": 1
+    },
+    "usedProcedure": {
+      "type": "array",
+      "description": "Geeft de gebruikte Procedure aan Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2). Geen maximum: property chains (sosa-prov, pplan-sosa.ttl) maken de eigenschap niet simple (pplan-sosa-bespreking §5.2). Lijst van Procedure items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Procedure": "#/components/schemas/Procedure",
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "resultTime"
+  ]
+}

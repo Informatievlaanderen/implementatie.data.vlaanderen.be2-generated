@@ -18,6 +18,8 @@
 #||#  
 #||#   + adding supporting /home/circleci/project/config/test/persoon-im.publication.json
 #||#  
+#||#   + adding supporting /home/circleci/project/config/test/ssn-sosa-vl-test-ap.publication.json
+#||#  
 #||#   + adding supporting /home/circleci/project/config/test/verkeersmetingen-im.publication.json
 #||#  
 #||#   + adding supporting /home/circleci/project/config/test/vmsw.publication.json

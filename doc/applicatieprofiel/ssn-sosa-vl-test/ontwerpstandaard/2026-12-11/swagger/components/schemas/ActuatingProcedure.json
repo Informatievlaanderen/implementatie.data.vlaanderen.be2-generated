@@ -1,0 +1,124 @@
+{
+  "title": "ActuatingProcedure",
+  "type": "object",
+  "description": "Specialisatie van Procedure specifiek voor Actuations",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse ActuatingProcedure)",
+      "pattern": "^ActuatingProcedure$",
+      "default": "ActuatingProcedure"
+    },
+    "created": {
+      "type": "array",
+      "description": "undefined Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/ActuatingProcedure.created"
+      },
+      "minItems": 1
+    },
+    "modified": {
+      "type": "array",
+      "description": "undefined Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/ActuatingProcedure.modified"
+      },
+      "minItems": 1
+    },
+    "source": {
+      "type": "array",
+      "description": "undefined Lijst van Uri items.",
+      "items": {
+        "$ref": "#/components/schemas/ActuatingProcedure.source"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "type": "array",
+      "description": "undefined Lijst van Concept items.",
+      "items": {
+        "$ref": "#/components/schemas/Concept"
+      },
+      "minItems": 1
+    },
+    "forProperty": {
+      "type": "array",
+      "description": "Property waarop de procedure werkt/observeert Lijst van Property items.",
+      "items": {
+        "$ref": "#/components/schemas/Property"
+      },
+      "minItems": 1
+    },
+    "geïMplementeerdDoor": {
+      "type": "array",
+      "description": "Inverse van sosa:implements Lijst van Systeem items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Sensor"
+          },
+          {
+            "$ref": "#/components/schemas/Actuator"
+          },
+          {
+            "$ref": "#/components/schemas/Sampler"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Systeem": "#/components/schemas/Systeem",
+            "Sensor": "#/components/schemas/Sensor",
+            "Actuator": "#/components/schemas/Actuator",
+            "Sampler": "#/components/schemas/Sampler"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isProcedureFor": {
+      "type": "array",
+      "description": "undefined Lijst van Property items.",
+      "items": {
+        "$ref": "#/components/schemas/Property"
+      },
+      "minItems": 1
+    },
+    "gebruiktVoor": {
+      "type": "array",
+      "description": "Inverse van sosa:usedProcedure Lijst van Execution items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "$ref": "#/components/schemas/Actuation"
+          },
+          {
+            "$ref": "#/components/schemas/Sampling"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Observation": "#/components/schemas/Observation",
+            "Actuation": "#/components/schemas/Actuation",
+            "Sampling": "#/components/schemas/Sampling"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}
