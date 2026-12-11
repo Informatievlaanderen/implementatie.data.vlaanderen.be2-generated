@@ -2,6 +2,10 @@
 #||# 
 #||#   + adding supporting /home/circleci/project/config/production/asbestinventaris.publication.json
 #||#  
+#||#   + adding supporting /home/circleci/project/config/production/basisregisters-changefeeds-im.publication.json
+#||#  
+#||#   + adding supporting /home/circleci/project/config/production/cloudeventsld.publication.json
+#||#  
 #||#   + adding supporting /home/circleci/project/config/production/generiek-implementatie.publication.json
 #||#  
 #||#   + adding supporting /home/circleci/project/config/production/grondverzet.publication.json

@@ -6,6 +6,18 @@
 #||# 
 #||# index.html check
 
+#||#    + checking /home/circleci/project/config/production/basisregisters-changefeeds-im.publication.json
+#||# 
+#||# Directory check
+#||# 
+#||# index.html check
+
+#||#    + checking /home/circleci/project/config/production/cloudeventsld.publication.json
+#||# 
+#||# Directory check
+#||# 
+#||# index.html check
+
 #||#    + checking /home/circleci/project/config/production/generiek-implementatie.publication.json
 #||# 
 #||# Directory check
