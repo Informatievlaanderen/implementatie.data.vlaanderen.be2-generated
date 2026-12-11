@@ -18,6 +18,8 @@
 #||#  
 #||#   + adding supporting /home/circleci/project/config/production/vmsw.publication.json
 #||#  
+#||#   + adding supporting /home/circleci/project/config/production/voertuigkenmerken-im.publication.json
+#||#  
 #||#   + adding supporting /home/circleci/project/config/production/voertuigregistratie-im.publication.json
 #||#  
 #||#   + adding supporting /home/circleci/project/config/production/wegenvignetregistratie-im.publication.json
