@@ -1,18 +1,38 @@
 {
   "@context": {
+    "ActuatingProcedure": "https://data.vlaanderen.be/ns/ssn-sosa-vl#ActuatingProcedure",
+    "Actuation": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation",
+    "Actuator": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator",
     "DateTime": "http://www.w3.org/2001/XMLSchema#dateTime",
     "Execution": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution",
     "FeatureOfInterest": "https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest",
     "LangString": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
     "Literal": "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "MaterialSample": "https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample",
     "Observation": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation",
     "ObservingProcedure": "https://data.vlaanderen.be/ns/ssn-sosa-vl#ObservingProcedure",
     "Procedure": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Procedure",
     "Property": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Property",
+    "Sample": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+    "Sampler": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler",
+    "Sampling": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling",
+    "SamplingProcedure": "https://data.vlaanderen.be/ns/ssn-sosa-vl#SamplingProcedure",
     "Sensor": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor",
+    "SpatialSample": "https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample",
+    "StatisticalSample": "https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample",
     "String": "http://www.w3.org/2001/XMLSchema#string",
     "Systeem": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem",
     "Uri": "http://www.w3.org/2001/XMLSchema#anyURI",
+    "actsOn": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/actsOn",
+      "@type": "@id"
+    },
+    "actsOnProperty": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/actsOnProperty",
+      "@type": "@id"
+    },
     "created": {
       "@container": "@set",
       "@id": "http://purl.org/dc/terms/created",
@@ -37,6 +57,11 @@
       "@id": "http://www.w3.org/ns/sosa/endTime",
       "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
     },
+    "featureHasUltimateSample": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/featureHasUltimateSample",
+      "@type": "@id"
+    },
     "forProperty": {
       "@container": "@set",
       "@id": "http://www.w3.org/ns/sosa/forProperty",
@@ -56,6 +81,11 @@
       "@id": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
       "@type": "@id"
     },
+    "hasOriginalSample": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasOriginalSample",
+      "@type": "@id"
+    },
     "hasProperty": {
       "@container": "@set",
       "@id": "http://www.w3.org/ns/sosa/hasProperty",
@@ -64,6 +94,11 @@
     "hasQuantityKind": {
       "@container": "@set",
       "@id": "http://qudt.org/schema/qudt/hasQuantityKind",
+      "@type": "@id"
+    },
+    "hasSample": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasSample",
       "@type": "@id"
     },
     "hasSimpleResult": {
@@ -94,6 +129,11 @@
       "@id": "http://www.w3.org/ns/prov#influenced",
       "@type": "@id"
     },
+    "isActedOnBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isActedOnBy",
+      "@type": "@id"
+    },
     "isFeatureOfInterestOf": {
       "@container": "@set",
       "@id": "http://www.w3.org/ns/sosa/isFeatureOfInterestOf",
@@ -104,6 +144,11 @@
       "@id": "http://www.w3.org/ns/sosa/isObservedBy",
       "@type": "@id"
     },
+    "isOriginalSampleOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isOriginalSampleOf",
+      "@type": "@id"
+    },
     "isProcedureFor": {
       "@container": "@set",
       "@id": "http://www.w3.org/ns/sosa/isProcedureFor",
@@ -112,6 +157,16 @@
     "isPropertyOf": {
       "@container": "@set",
       "@id": "http://www.w3.org/ns/sosa/isPropertyOf",
+      "@type": "@id"
+    },
+    "isSampleOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isSampleOf",
+      "@type": "@id"
+    },
+    "isSampleOfUltimateFOI": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isSampleOfUltimateFOI",
       "@type": "@id"
     },
     "isSubSystemOf": {
@@ -134,6 +189,21 @@
       "@id": "http://www.w3.org/ns/sosa/madeExecution",
       "@type": "@id"
     },
+    "madeActuation": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeActuation",
+      "@type": "@id"
+    },
+    "madeByActuator": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeByActuator",
+      "@type": "@id"
+    },
+    "madeBySampler": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeBySampler",
+      "@type": "@id"
+    },
     "madeBySensor": {
       "@container": "@set",
       "@id": "http://www.w3.org/ns/sosa/madeBySensor",
@@ -147,6 +217,11 @@
     "madeObservation": {
       "@container": "@set",
       "@id": "http://www.w3.org/ns/sosa/madeObservation",
+      "@type": "@id"
+    },
+    "madeSampling": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeSampling",
       "@type": "@id"
     },
     "modified": {
@@ -218,6 +293,11 @@
     "usedProcedure": {
       "@container": "@set",
       "@id": "http://www.w3.org/ns/sosa/usedProcedure",
+      "@type": "@id"
+    },
+    "wasActedOnBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/wasActedOnBy",
       "@type": "@id"
     },
     "wasInfluencedBy": {

@@ -10,7 +10,8 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse Observation)",
-      "pattern": "^Observation$"
+      "pattern": "^Observation$",
+      "default": "Observation"
     },
     "created": {
       "type": "array",
@@ -59,7 +60,25 @@
       "type": "array",
       "description": "undefined Lijst van Execution items.",
       "items": {
-        "$ref": "#/components/schemas/Observation"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "$ref": "#/components/schemas/Actuation"
+          },
+          {
+            "$ref": "#/components/schemas/Sampling"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Observation": "#/components/schemas/Observation",
+            "Actuation": "#/components/schemas/Actuation",
+            "Sampling": "#/components/schemas/Sampling"
+          }
+        }
       },
       "minItems": 1
     },
@@ -79,10 +98,38 @@
       "$ref": "#/components/schemas/TemporalEntity"
     },
     "hasFeatureOfInterest": {
-      "$ref": "#/components/schemas/FeatureOfInterest"
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/FeatureOfInterest"
+        },
+        {
+          "$ref": "#/components/schemas/Sample"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+          "Sample": "#/components/schemas/Sample"
+        }
+      }
     },
     "hasUltimateFeatureOfInterest": {
-      "$ref": "#/components/schemas/FeatureOfInterest"
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/FeatureOfInterest"
+        },
+        {
+          "$ref": "#/components/schemas/Sample"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+          "Sample": "#/components/schemas/Sample"
+        }
+      }
     },
     "madeBySystem": {
       "type": "array",
@@ -94,13 +141,21 @@
           },
           {
             "$ref": "#/components/schemas/Sensor"
+          },
+          {
+            "$ref": "#/components/schemas/Actuator"
+          },
+          {
+            "$ref": "#/components/schemas/Sampler"
           }
         ],
         "discriminator": {
           "propertyName": "@type",
           "mapping": {
             "Systeem": "#/components/schemas/Systeem",
-            "Sensor": "#/components/schemas/Sensor"
+            "Sensor": "#/components/schemas/Sensor",
+            "Actuator": "#/components/schemas/Actuator",
+            "Sampler": "#/components/schemas/Sampler"
           }
         }
       },
@@ -124,13 +179,21 @@
           },
           {
             "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
           }
         ],
         "discriminator": {
           "propertyName": "@type",
           "mapping": {
             "Procedure": "#/components/schemas/Procedure",
-            "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
           }
         }
       },

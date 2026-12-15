@@ -10,7 +10,8 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse Systeem)",
-      "pattern": "^Systeem$"
+      "pattern": "^Systeem$",
+      "default": "Systeem"
     },
     "creator": {
       "type": "array",
@@ -46,13 +47,21 @@
           },
           {
             "$ref": "#/components/schemas/Sensor"
+          },
+          {
+            "$ref": "#/components/schemas/Actuator"
+          },
+          {
+            "$ref": "#/components/schemas/Sampler"
           }
         ],
         "discriminator": {
           "propertyName": "@type",
           "mapping": {
             "Systeem": "#/components/schemas/Systeem",
-            "Sensor": "#/components/schemas/Sensor"
+            "Sensor": "#/components/schemas/Sensor",
+            "Actuator": "#/components/schemas/Actuator",
+            "Sampler": "#/components/schemas/Sampler"
           }
         }
       },
@@ -68,13 +77,21 @@
           },
           {
             "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
           }
         ],
         "discriminator": {
           "propertyName": "@type",
           "mapping": {
             "Procedure": "#/components/schemas/Procedure",
-            "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
           }
         }
       },
@@ -90,13 +107,21 @@
           },
           {
             "$ref": "#/components/schemas/Sensor"
+          },
+          {
+            "$ref": "#/components/schemas/Actuator"
+          },
+          {
+            "$ref": "#/components/schemas/Sampler"
           }
         ],
         "discriminator": {
           "propertyName": "@type",
           "mapping": {
             "Systeem": "#/components/schemas/Systeem",
-            "Sensor": "#/components/schemas/Sensor"
+            "Sensor": "#/components/schemas/Sensor",
+            "Actuator": "#/components/schemas/Actuator",
+            "Sampler": "#/components/schemas/Sampler"
           }
         }
       },
@@ -106,7 +131,25 @@
       "type": "array",
       "description": "Inverse: sosa:madeBySystem Lijst van Execution items.",
       "items": {
-        "$ref": "#/components/schemas/Observation"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "$ref": "#/components/schemas/Actuation"
+          },
+          {
+            "$ref": "#/components/schemas/Sampling"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Observation": "#/components/schemas/Observation",
+            "Actuation": "#/components/schemas/Actuation",
+            "Sampling": "#/components/schemas/Sampling"
+          }
+        }
       },
       "minItems": 1
     }

@@ -10,7 +10,8 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse Property)",
-      "pattern": "^Property$"
+      "pattern": "^Property$",
+      "default": "Property"
     },
     "definition": {
       "type": "array",
@@ -70,13 +71,21 @@
           },
           {
             "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
           }
         ],
         "discriminator": {
           "propertyName": "@type",
           "mapping": {
             "Procedure": "#/components/schemas/Procedure",
-            "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
           }
         }
       },
@@ -94,7 +103,37 @@
       "type": "array",
       "description": "undefined Lijst van FeatureOfInterest items.",
       "items": {
-        "$ref": "#/components/schemas/FeatureOfInterest"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Sample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Sample": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "wasActedOnBy": {
+      "type": "array",
+      "description": "undefined Lijst van Actuation items.",
+      "items": {
+        "$ref": "#/components/schemas/Actuation"
+      },
+      "minItems": 1
+    },
+    "isActedOnBy": {
+      "type": "array",
+      "description": "undefined Lijst van Actuator items.",
+      "items": {
+        "$ref": "#/components/schemas/Actuator"
       },
       "minItems": 1
     }

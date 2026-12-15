@@ -37,7 +37,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Procedure)",
-            "pattern": "^Procedure$"
+            "pattern": "^Procedure$",
+            "default": "Procedure"
           },
           "created": {
             "type": "array",
@@ -89,13 +90,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Systeem": "#/components/schemas/Systeem",
-                  "Sensor": "#/components/schemas/Sensor"
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
                 }
               }
             },
@@ -113,7 +122,25 @@
             "type": "array",
             "description": "Inverse van sosa:usedProcedure Lijst van Execution items.",
             "items": {
-              "$ref": "#/components/schemas/Observation"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
             },
             "minItems": 1
           }
@@ -125,7 +152,20 @@
       "ObservingProcedure.description": {
         "title": "ObservingProcedure.description",
         "description": "undefined",
-        "type": "string"
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@language": {
+            "type": "string",
+            "pattern": "^nl$"
+          }
+        },
+        "required": [
+          "@value",
+          "@language"
+        ]
       },
       "ObservingProcedure.created": {
         "title": "ObservingProcedure.created",
@@ -157,7 +197,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse ObservingProcedure)",
-            "pattern": "^ObservingProcedure$"
+            "pattern": "^ObservingProcedure$",
+            "default": "ObservingProcedure"
           },
           "description": {
             "type": "array",
@@ -217,13 +258,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Systeem": "#/components/schemas/Systeem",
-                  "Sensor": "#/components/schemas/Sensor"
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
                 }
               }
             },
@@ -241,7 +290,317 @@
             "type": "array",
             "description": "Inverse van sosa:usedProcedure Lijst van Execution items.",
             "items": {
-              "$ref": "#/components/schemas/Observation"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "ActuatingProcedure.created": {
+        "title": "ActuatingProcedure.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "ActuatingProcedure.modified": {
+        "title": "ActuatingProcedure.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "ActuatingProcedure.source": {
+        "title": "ActuatingProcedure.source",
+        "description": "undefined",
+        "type": "string",
+        "format": "uri"
+      },
+      "ActuatingProcedure": {
+        "title": "ActuatingProcedure",
+        "type": "object",
+        "description": "Specialisatie van Procedure specifiek voor Actuations",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse ActuatingProcedure)",
+            "pattern": "^ActuatingProcedure$",
+            "default": "ActuatingProcedure"
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/ActuatingProcedure.created"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/ActuatingProcedure.modified"
+            },
+            "minItems": 1
+          },
+          "source": {
+            "type": "array",
+            "description": "undefined Lijst van Uri items.",
+            "items": {
+              "$ref": "#/components/schemas/ActuatingProcedure.source"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "forProperty": {
+            "type": "array",
+            "description": "Property waarop de procedure werkt/observeert Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "geïMplementeerdDoor": {
+            "type": "array",
+            "description": "Inverse van sosa:implements Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isProcedureFor": {
+            "type": "array",
+            "description": "undefined Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "gebruiktVoor": {
+            "type": "array",
+            "description": "Inverse van sosa:usedProcedure Lijst van Execution items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "SamplingProcedure.created": {
+        "title": "SamplingProcedure.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "SamplingProcedure.modified": {
+        "title": "SamplingProcedure.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "SamplingProcedure.source": {
+        "title": "SamplingProcedure.source",
+        "description": "undefined",
+        "type": "string",
+        "format": "uri"
+      },
+      "SamplingProcedure": {
+        "title": "SamplingProcedure",
+        "type": "object",
+        "description": "Specialisatie van Procedure specifiek voor Samplings",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse SamplingProcedure)",
+            "pattern": "^SamplingProcedure$",
+            "default": "SamplingProcedure"
+          },
+          "isVersionOf": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/SamplingProcedure.created"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/SamplingProcedure.modified"
+            },
+            "minItems": 1
+          },
+          "source": {
+            "type": "array",
+            "description": "undefined Lijst van Uri items.",
+            "items": {
+              "$ref": "#/components/schemas/SamplingProcedure.source"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "forProperty": {
+            "type": "array",
+            "description": "Property waarop de procedure werkt/observeert Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "geïMplementeerdDoor": {
+            "type": "array",
+            "description": "Inverse van sosa:implements Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isProcedureFor": {
+            "type": "array",
+            "description": "undefined Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "gebruiktVoor": {
+            "type": "array",
+            "description": "Inverse van sosa:usedProcedure Lijst van Execution items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
             },
             "minItems": 1
           }
@@ -267,7 +626,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Systeem)",
-            "pattern": "^Systeem$"
+            "pattern": "^Systeem$",
+            "default": "Systeem"
           },
           "creator": {
             "type": "array",
@@ -303,13 +663,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Systeem": "#/components/schemas/Systeem",
-                  "Sensor": "#/components/schemas/Sensor"
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
                 }
               }
             },
@@ -325,13 +693,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/ObservingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ActuatingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/SamplingProcedure"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Procedure": "#/components/schemas/Procedure",
-                  "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+                  "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+                  "SamplingProcedure": "#/components/schemas/SamplingProcedure"
                 }
               }
             },
@@ -347,13 +723,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Systeem": "#/components/schemas/Systeem",
-                  "Sensor": "#/components/schemas/Sensor"
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
                 }
               }
             },
@@ -363,7 +747,25 @@
             "type": "array",
             "description": "Inverse: sosa:madeBySystem Lijst van Execution items.",
             "items": {
-              "$ref": "#/components/schemas/Observation"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
             },
             "minItems": 1
           }
@@ -394,7 +796,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Sensor)",
-            "pattern": "^Sensor$"
+            "pattern": "^Sensor$",
+            "default": "Sensor"
           },
           "description": {
             "type": "array",
@@ -462,13 +865,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Systeem": "#/components/schemas/Systeem",
-                  "Sensor": "#/components/schemas/Sensor"
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
                 }
               }
             },
@@ -484,13 +895,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/ObservingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ActuatingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/SamplingProcedure"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Procedure": "#/components/schemas/Procedure",
-                  "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+                  "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+                  "SamplingProcedure": "#/components/schemas/SamplingProcedure"
                 }
               }
             },
@@ -506,13 +925,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Systeem": "#/components/schemas/Systeem",
-                  "Sensor": "#/components/schemas/Sensor"
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
                 }
               }
             },
@@ -522,7 +949,379 @@
             "type": "array",
             "description": "Inverse: sosa:madeBySystem Lijst van Execution items.",
             "items": {
-              "$ref": "#/components/schemas/Observation"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Actuator.creator": {
+        "title": "Actuator.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Actuator": {
+        "title": "Actuator",
+        "type": "object",
+        "description": "Toestel dat een Actuation uitvoert om de staat van de wereld te veranderen",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Actuator)",
+            "pattern": "^Actuator$",
+            "default": "Actuator"
+          },
+          "actsOn": {
+            "type": "array",
+            "description": "Relatie van een Actuator naar een Property waarvan de toestand veranderd kan worden door de actuator te gebruiken (analoog aan sosa:observes bij Sensor). Inverse: sosa:isActedOnBy Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "madeActuation": {
+            "type": "array",
+            "description": "Inverse: sosa:madeByActuator Lijst van Actuation items.",
+            "items": {
+              "$ref": "#/components/schemas/Actuation"
+            },
+            "minItems": 1
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/Actuator.creator"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "forProperty": {
+            "type": "array",
+            "description": "undefined Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "heeftSubsysteem": {
+            "type": "array",
+            "description": "Inverse: sosa:isSubSystemOf Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "implements": {
+            "type": "array",
+            "description": "Geeft aan welke Procedure het Systeem uitvoert Lijst van Procedure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Procedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ObservingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ActuatingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/SamplingProcedure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Procedure": "#/components/schemas/Procedure",
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+                  "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+                  "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSubSystemOf": {
+            "type": "array",
+            "description": "undefined Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "maaktUitvoering": {
+            "type": "array",
+            "description": "Inverse: sosa:madeBySystem Lijst van Execution items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Sampler.creator": {
+        "title": "Sampler.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Sampler": {
+        "title": "Sampler",
+        "type": "object",
+        "description": "Toestel/agent dat een Sampling uitvoert om een Sample te creëren",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Sampler)",
+            "pattern": "^Sampler$",
+            "default": "Sampler"
+          },
+          "madeSampling": {
+            "type": "array",
+            "description": "Inverse: sosa:madeBySampler Lijst van Sampling items.",
+            "items": {
+              "$ref": "#/components/schemas/Sampling"
+            },
+            "minItems": 1
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/Sampler.creator"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "forProperty": {
+            "type": "array",
+            "description": "undefined Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "heeftSubsysteem": {
+            "type": "array",
+            "description": "Inverse: sosa:isSubSystemOf Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "implements": {
+            "type": "array",
+            "description": "Geeft aan welke Procedure het Systeem uitvoert Lijst van Procedure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Procedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ObservingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ActuatingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/SamplingProcedure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Procedure": "#/components/schemas/Procedure",
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+                  "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+                  "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSubSystemOf": {
+            "type": "array",
+            "description": "undefined Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "maaktUitvoering": {
+            "type": "array",
+            "description": "Inverse: sosa:madeBySystem Lijst van Execution items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
             },
             "minItems": 1
           }
@@ -552,7 +1351,18 @@
       "Observation.hasSimpleResult": {
         "title": "Observation.hasSimpleResult",
         "description": "Eenvoudig resultaat als literal Voor een kale waarde zonder eenheid (kit R16).",
-        "type": "string"
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
       },
       "Observation.resultTime": {
         "title": "Observation.resultTime",
@@ -578,7 +1388,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Observation)",
-            "pattern": "^Observation$"
+            "pattern": "^Observation$",
+            "default": "Observation"
           },
           "created": {
             "type": "array",
@@ -627,7 +1438,25 @@
             "type": "array",
             "description": "undefined Lijst van Execution items.",
             "items": {
-              "$ref": "#/components/schemas/Observation"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
             },
             "minItems": 1
           },
@@ -647,10 +1476,38 @@
             "$ref": "#/components/schemas/TemporalEntity"
           },
           "hasFeatureOfInterest": {
-            "$ref": "#/components/schemas/FeatureOfInterest"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FeatureOfInterest"
+              },
+              {
+                "$ref": "#/components/schemas/Sample"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                "Sample": "#/components/schemas/Sample"
+              }
+            }
           },
           "hasUltimateFeatureOfInterest": {
-            "$ref": "#/components/schemas/FeatureOfInterest"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FeatureOfInterest"
+              },
+              {
+                "$ref": "#/components/schemas/Sample"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                "Sample": "#/components/schemas/Sample"
+              }
+            }
           },
           "madeBySystem": {
             "type": "array",
@@ -662,13 +1519,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Systeem": "#/components/schemas/Systeem",
-                  "Sensor": "#/components/schemas/Sensor"
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
                 }
               }
             },
@@ -692,13 +1557,389 @@
                 },
                 {
                   "$ref": "#/components/schemas/ObservingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ActuatingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/SamplingProcedure"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Procedure": "#/components/schemas/Procedure",
-                  "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+                  "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+                  "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "resultTime"
+        ]
+      },
+      "Actuation.endTime": {
+        "title": "Actuation.endTime",
+        "description": "Start-/eindtijd van de Execution",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Actuation.hasSimpleResult": {
+        "title": "Actuation.hasSimpleResult",
+        "description": "Eenvoudig resultaat als literal Voor een kale waarde zonder eenheid (kit R16).",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
+      "Actuation.resultTime": {
+        "title": "Actuation.resultTime",
+        "description": "Tijdstip waarop de Execution voltooid werd",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Actuation.startTime": {
+        "title": "Actuation.startTime",
+        "description": "Start-/eindtijd van de Execution",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Actuation": {
+        "title": "Actuation",
+        "type": "object",
+        "description": "Handeling die de staat van de wereld verandert via een Actuator",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Actuation)",
+            "pattern": "^Actuation$",
+            "default": "Actuation"
+          },
+          "actsOnProperty": {
+            "type": "array",
+            "description": "Inverse: sosa:wasActedOnBy Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "madeByActuator": {
+            "type": "array",
+            "description": "Inverse: sosa:madeActuation Lijst van Actuator items.",
+            "items": {
+              "$ref": "#/components/schemas/Actuator"
+            },
+            "minItems": 1
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Actuation.endTime"
+          },
+          "hasSimpleResult": {
+            "$ref": "#/components/schemas/Actuation.hasSimpleResult"
+          },
+          "resultTime": {
+            "$ref": "#/components/schemas/Actuation.resultTime"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Actuation.startTime"
+          },
+          "phenomenonTime": {
+            "$ref": "#/components/schemas/TemporalEntity"
+          },
+          "hasFeatureOfInterest": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FeatureOfInterest"
+              },
+              {
+                "$ref": "#/components/schemas/Sample"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                "Sample": "#/components/schemas/Sample"
+              }
+            }
+          },
+          "hasUltimateFeatureOfInterest": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FeatureOfInterest"
+              },
+              {
+                "$ref": "#/components/schemas/Sample"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                "Sample": "#/components/schemas/Sample"
+              }
+            }
+          },
+          "madeBySystem": {
+            "type": "array",
+            "description": "Inverse: sosa:madeExecution Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "relatedObservation": {
+            "type": "array",
+            "description": "undefined Naar de bronobservaties van een afgeleide observatie (kit R7, R13). Lijst van Observation items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          },
+          "usedProcedure": {
+            "type": "array",
+            "description": "Geeft de gebruikte Procedure aan Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2). Geen maximum: property chains (sosa-prov, pplan-sosa.ttl) maken de eigenschap niet simple (pplan-sosa-bespreking §5.2). Lijst van Procedure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Procedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ObservingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ActuatingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/SamplingProcedure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Procedure": "#/components/schemas/Procedure",
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+                  "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+                  "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "resultTime"
+        ]
+      },
+      "Sampling.endTime": {
+        "title": "Sampling.endTime",
+        "description": "Start-/eindtijd van de Execution",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Sampling.hasSimpleResult": {
+        "title": "Sampling.hasSimpleResult",
+        "description": "Eenvoudig resultaat als literal Voor een kale waarde zonder eenheid (kit R16).",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
+      "Sampling.resultTime": {
+        "title": "Sampling.resultTime",
+        "description": "Tijdstip waarop de Execution voltooid werd",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Sampling.startTime": {
+        "title": "Sampling.startTime",
+        "description": "Start-/eindtijd van de Execution",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Sampling": {
+        "title": "Sampling",
+        "type": "object",
+        "description": "Handeling die een Sample creëert of transformeert",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Sampling)",
+            "pattern": "^Sampling$",
+            "default": "Sampling"
+          },
+          "madeBySampler": {
+            "type": "array",
+            "description": "Inverse: sosa:madeSampling Lijst van Sampler items.",
+            "items": {
+              "$ref": "#/components/schemas/Sampler"
+            },
+            "minItems": 1
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Sampling.endTime"
+          },
+          "hasSimpleResult": {
+            "$ref": "#/components/schemas/Sampling.hasSimpleResult"
+          },
+          "resultTime": {
+            "$ref": "#/components/schemas/Sampling.resultTime"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Sampling.startTime"
+          },
+          "phenomenonTime": {
+            "$ref": "#/components/schemas/TemporalEntity"
+          },
+          "hasFeatureOfInterest": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FeatureOfInterest"
+              },
+              {
+                "$ref": "#/components/schemas/Sample"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                "Sample": "#/components/schemas/Sample"
+              }
+            }
+          },
+          "hasUltimateFeatureOfInterest": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FeatureOfInterest"
+              },
+              {
+                "$ref": "#/components/schemas/Sample"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "@type",
+              "mapping": {
+                "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                "Sample": "#/components/schemas/Sample"
+              }
+            }
+          },
+          "madeBySystem": {
+            "type": "array",
+            "description": "Inverse: sosa:madeExecution Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuator"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampler"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor",
+                  "Actuator": "#/components/schemas/Actuator",
+                  "Sampler": "#/components/schemas/Sampler"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "relatedObservation": {
+            "type": "array",
+            "description": "undefined Naar de bronobservaties van een afgeleide observatie (kit R7, R13). Lijst van Observation items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          },
+          "usedProcedure": {
+            "type": "array",
+            "description": "Geeft de gebruikte Procedure aan Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2). Geen maximum: property chains (sosa-prov, pplan-sosa.ttl) maken de eigenschap niet simple (pplan-sosa-bespreking §5.2). Lijst van Procedure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Procedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ObservingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ActuatingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/SamplingProcedure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Procedure": "#/components/schemas/Procedure",
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+                  "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+                  "SamplingProcedure": "#/components/schemas/SamplingProcedure"
                 }
               }
             },
@@ -730,7 +1971,18 @@
       "FeatureOfInterest.notation": {
         "title": "FeatureOfInterest.notation",
         "description": "undefined",
-        "type": "string"
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
       },
       "FeatureOfInterest": {
         "title": "FeatureOfInterest",
@@ -744,7 +1996,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse FeatureOfInterest)",
-            "pattern": "^FeatureOfInterest$"
+            "pattern": "^FeatureOfInterest$",
+            "default": "FeatureOfInterest"
           },
           "created": {
             "type": "array",
@@ -798,7 +2051,51 @@
             "type": "array",
             "description": "undefined Lijst van FeatureOfInterest items.",
             "items": {
-              "$ref": "#/components/schemas/FeatureOfInterest"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "featureHasUltimateSample": {
+            "type": "array",
+            "description": "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten). Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
             },
             "minItems": 1
           },
@@ -810,11 +2107,59 @@
             },
             "minItems": 1
           },
+          "hasSample": {
+            "type": "array",
+            "description": "Inverse: sosa:isSampleOf Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
           "isFeatureOfInterestOf": {
             "type": "array",
             "description": "Inverse: sosa:hasFeatureOfInterest Lijst van Execution items.",
             "items": {
-              "$ref": "#/components/schemas/Observation"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
             },
             "minItems": 1
           },
@@ -822,7 +2167,21 @@
             "type": "array",
             "description": "undefined Lijst van FeatureOfInterest items.",
             "items": {
-              "$ref": "#/components/schemas/FeatureOfInterest"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
             },
             "minItems": 1
           }
@@ -831,10 +2190,1399 @@
           "@type"
         ]
       },
+      "Sample.created": {
+        "title": "Sample.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Sample.creator": {
+        "title": "Sample.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Sample.modified": {
+        "title": "Sample.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Sample.notation": {
+        "title": "Sample.notation",
+        "description": "undefined",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
+      "Sample": {
+        "title": "Sample",
+        "type": "object",
+        "description": "Deel of deelverzameling dat bedoeld is als representatief voor een FeatureOfInterest.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Sample)",
+            "pattern": "^Sample$",
+            "default": "Sample"
+          },
+          "hasOriginalSample": {
+            "type": "array",
+            "description": "Relatie tussen samples onderling (bv. subsample van een groter sample); van een (Sample)Collection naar het initiële Sample verzameld uit de ultimate FeatureOfInterest. Inverse: sosa:isOriginalSampleOf. Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isOriginalSampleOf": {
+            "type": "array",
+            "description": "Inverse van sosa:hasOriginalSample. Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSampleOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasSample. Ook rdfs:subPropertyOf prov:wasDerivedFrom. Een monster is altijd een monster van iets (kit R11); ketens lopen omhoog (kit R8). Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSampleOfUltimateFOI": {
+            "type": "array",
+            "description": "Relatie van een Sample of SampleCollection naar de ultimate FeatureOfInterest waarvan het representatief is (het einde van een isSampleOf-keten). Inverse: sosa:featureHasUltimateSample (zie B080). Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/Sample.created"
+            },
+            "minItems": 1
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/Sample.creator"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/Sample.modified"
+            },
+            "minItems": 1
+          },
+          "notation": {
+            "type": "array",
+            "description": "undefined Lijst van Literal items.",
+            "items": {
+              "$ref": "#/components/schemas/Sample.notation"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "isUltimateFeatureOfInterestOf": {
+            "type": "array",
+            "description": "undefined Lijst van Resource items.",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "minItems": 1
+          },
+          "wasInfluencedBy": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "featureHasUltimateSample": {
+            "type": "array",
+            "description": "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten). Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "hasProperty": {
+            "type": "array",
+            "description": "Inverse: sosa:isPropertyOf Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "hasSample": {
+            "type": "array",
+            "description": "Inverse: sosa:isSampleOf Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isFeatureOfInterestOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasFeatureOfInterest Lijst van Execution items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "influenced": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "isSampleOf"
+        ]
+      },
+      "MaterialSample.created": {
+        "title": "MaterialSample.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "MaterialSample.creator": {
+        "title": "MaterialSample.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "MaterialSample.modified": {
+        "title": "MaterialSample.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "MaterialSample.notation": {
+        "title": "MaterialSample.notation",
+        "description": "undefined",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
+      "MaterialSample": {
+        "title": "MaterialSample",
+        "type": "object",
+        "description": "Subklasse van Sample: fysiek/materieel staal.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse MaterialSample)",
+            "pattern": "^MaterialSample$",
+            "default": "MaterialSample"
+          },
+          "hasOriginalSample": {
+            "type": "array",
+            "description": "Relatie tussen samples onderling (bv. subsample van een groter sample); van een (Sample)Collection naar het initiële Sample verzameld uit de ultimate FeatureOfInterest. Inverse: sosa:isOriginalSampleOf. Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isOriginalSampleOf": {
+            "type": "array",
+            "description": "Inverse van sosa:hasOriginalSample. Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSampleOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasSample. Ook rdfs:subPropertyOf prov:wasDerivedFrom. Een monster is altijd een monster van iets (kit R11); ketens lopen omhoog (kit R8). Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSampleOfUltimateFOI": {
+            "type": "array",
+            "description": "Relatie van een Sample of SampleCollection naar de ultimate FeatureOfInterest waarvan het representatief is (het einde van een isSampleOf-keten). Inverse: sosa:featureHasUltimateSample (zie B080). Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/MaterialSample.created"
+            },
+            "minItems": 1
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/MaterialSample.creator"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/MaterialSample.modified"
+            },
+            "minItems": 1
+          },
+          "notation": {
+            "type": "array",
+            "description": "undefined Lijst van Literal items.",
+            "items": {
+              "$ref": "#/components/schemas/MaterialSample.notation"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "isUltimateFeatureOfInterestOf": {
+            "type": "array",
+            "description": "undefined Lijst van Resource items.",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "minItems": 1
+          },
+          "wasInfluencedBy": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "featureHasUltimateSample": {
+            "type": "array",
+            "description": "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten). Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "hasProperty": {
+            "type": "array",
+            "description": "Inverse: sosa:isPropertyOf Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "hasSample": {
+            "type": "array",
+            "description": "Inverse: sosa:isSampleOf Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isFeatureOfInterestOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasFeatureOfInterest Lijst van Execution items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "influenced": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "isSampleOf"
+        ]
+      },
+      "SpatialSample.created": {
+        "title": "SpatialSample.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "SpatialSample.creator": {
+        "title": "SpatialSample.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "SpatialSample.modified": {
+        "title": "SpatialSample.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "SpatialSample.notation": {
+        "title": "SpatialSample.notation",
+        "description": "undefined",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
+      "SpatialSample": {
+        "title": "SpatialSample",
+        "type": "object",
+        "description": "Subklasse van Sample: ruimtelijk gedefinieerd staal. Gebruik wanneer het meetpunt een punt- of vlakmonster is van een grotere zone (route, regio, waterlichaam).",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse SpatialSample)",
+            "pattern": "^SpatialSample$",
+            "default": "SpatialSample"
+          },
+          "hasOriginalSample": {
+            "type": "array",
+            "description": "Relatie tussen samples onderling (bv. subsample van een groter sample); van een (Sample)Collection naar het initiële Sample verzameld uit de ultimate FeatureOfInterest. Inverse: sosa:isOriginalSampleOf. Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isOriginalSampleOf": {
+            "type": "array",
+            "description": "Inverse van sosa:hasOriginalSample. Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSampleOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasSample. Ook rdfs:subPropertyOf prov:wasDerivedFrom. Een monster is altijd een monster van iets (kit R11); ketens lopen omhoog (kit R8). Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSampleOfUltimateFOI": {
+            "type": "array",
+            "description": "Relatie van een Sample of SampleCollection naar de ultimate FeatureOfInterest waarvan het representatief is (het einde van een isSampleOf-keten). Inverse: sosa:featureHasUltimateSample (zie B080). Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/SpatialSample.created"
+            },
+            "minItems": 1
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/SpatialSample.creator"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/SpatialSample.modified"
+            },
+            "minItems": 1
+          },
+          "notation": {
+            "type": "array",
+            "description": "undefined Lijst van Literal items.",
+            "items": {
+              "$ref": "#/components/schemas/SpatialSample.notation"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "isUltimateFeatureOfInterestOf": {
+            "type": "array",
+            "description": "undefined Lijst van Resource items.",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "minItems": 1
+          },
+          "wasInfluencedBy": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "featureHasUltimateSample": {
+            "type": "array",
+            "description": "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten). Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "hasProperty": {
+            "type": "array",
+            "description": "Inverse: sosa:isPropertyOf Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "hasSample": {
+            "type": "array",
+            "description": "Inverse: sosa:isSampleOf Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isFeatureOfInterestOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasFeatureOfInterest Lijst van Execution items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "influenced": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "isSampleOf"
+        ]
+      },
+      "StatisticalSample.created": {
+        "title": "StatisticalSample.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "StatisticalSample.creator": {
+        "title": "StatisticalSample.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "StatisticalSample.modified": {
+        "title": "StatisticalSample.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "StatisticalSample.notation": {
+        "title": "StatisticalSample.notation",
+        "description": "undefined",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
+      "StatisticalSample": {
+        "title": "StatisticalSample",
+        "type": "object",
+        "description": "Subklasse van Sample: statistisch representatief staal.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse StatisticalSample)",
+            "pattern": "^StatisticalSample$",
+            "default": "StatisticalSample"
+          },
+          "hasOriginalSample": {
+            "type": "array",
+            "description": "Relatie tussen samples onderling (bv. subsample van een groter sample); van een (Sample)Collection naar het initiële Sample verzameld uit de ultimate FeatureOfInterest. Inverse: sosa:isOriginalSampleOf. Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isOriginalSampleOf": {
+            "type": "array",
+            "description": "Inverse van sosa:hasOriginalSample. Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSampleOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasSample. Ook rdfs:subPropertyOf prov:wasDerivedFrom. Een monster is altijd een monster van iets (kit R11); ketens lopen omhoog (kit R8). Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSampleOfUltimateFOI": {
+            "type": "array",
+            "description": "Relatie van een Sample of SampleCollection naar de ultimate FeatureOfInterest waarvan het representatief is (het einde van een isSampleOf-keten). Inverse: sosa:featureHasUltimateSample (zie B080). Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/StatisticalSample.created"
+            },
+            "minItems": 1
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/StatisticalSample.creator"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/StatisticalSample.modified"
+            },
+            "minItems": 1
+          },
+          "notation": {
+            "type": "array",
+            "description": "undefined Lijst van Literal items.",
+            "items": {
+              "$ref": "#/components/schemas/StatisticalSample.notation"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "isUltimateFeatureOfInterestOf": {
+            "type": "array",
+            "description": "undefined Lijst van Resource items.",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "minItems": 1
+          },
+          "wasInfluencedBy": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "featureHasUltimateSample": {
+            "type": "array",
+            "description": "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten). Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "hasProperty": {
+            "type": "array",
+            "description": "Inverse: sosa:isPropertyOf Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "hasSample": {
+            "type": "array",
+            "description": "Inverse: sosa:isSampleOf Lijst van Sample items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                {
+                  "$ref": "#/components/schemas/MaterialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/SpatialSample"
+                },
+                {
+                  "$ref": "#/components/schemas/StatisticalSample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Sample": "#/components/schemas/Sample",
+                  "MaterialSample": "#/components/schemas/MaterialSample",
+                  "SpatialSample": "#/components/schemas/SpatialSample",
+                  "StatisticalSample": "#/components/schemas/StatisticalSample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isFeatureOfInterestOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasFeatureOfInterest Lijst van Execution items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                {
+                  "$ref": "#/components/schemas/Actuation"
+                },
+                {
+                  "$ref": "#/components/schemas/Sampling"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Observation": "#/components/schemas/Observation",
+                  "Actuation": "#/components/schemas/Actuation",
+                  "Sampling": "#/components/schemas/Sampling"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "influenced": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "isSampleOf"
+        ]
+      },
       "Property.definition": {
         "title": "Property.definition",
         "description": "undefined",
-        "type": "string"
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@language": {
+            "type": "string",
+            "pattern": "^nl$"
+          }
+        },
+        "required": [
+          "@value",
+          "@language"
+        ]
       },
       "Property.notation": {
         "title": "Property.notation",
@@ -844,12 +3592,38 @@
       "Property.prefLabel": {
         "title": "Property.prefLabel",
         "description": "undefined",
-        "type": "string"
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@language": {
+            "type": "string",
+            "pattern": "^nl$"
+          }
+        },
+        "required": [
+          "@value",
+          "@language"
+        ]
       },
       "Property.scopeNote": {
         "title": "Property.scopeNote",
         "description": "undefined",
-        "type": "string"
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@language": {
+            "type": "string",
+            "pattern": "^nl$"
+          }
+        },
+        "required": [
+          "@value",
+          "@language"
+        ]
       },
       "Property": {
         "title": "Property",
@@ -863,7 +3637,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Property)",
-            "pattern": "^Property$"
+            "pattern": "^Property$",
+            "default": "Property"
           },
           "definition": {
             "type": "array",
@@ -923,13 +3698,21 @@
                 },
                 {
                   "$ref": "#/components/schemas/ObservingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ActuatingProcedure"
+                },
+                {
+                  "$ref": "#/components/schemas/SamplingProcedure"
                 }
               ],
               "discriminator": {
                 "propertyName": "@type",
                 "mapping": {
                   "Procedure": "#/components/schemas/Procedure",
-                  "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+                  "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+                  "SamplingProcedure": "#/components/schemas/SamplingProcedure"
                 }
               }
             },
@@ -947,7 +3730,37 @@
             "type": "array",
             "description": "undefined Lijst van FeatureOfInterest items.",
             "items": {
-              "$ref": "#/components/schemas/FeatureOfInterest"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeatureOfInterest"
+                },
+                {
+                  "$ref": "#/components/schemas/Sample"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+                  "Sample": "#/components/schemas/Sample"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "wasActedOnBy": {
+            "type": "array",
+            "description": "undefined Lijst van Actuation items.",
+            "items": {
+              "$ref": "#/components/schemas/Actuation"
+            },
+            "minItems": 1
+          },
+          "isActedOnBy": {
+            "type": "array",
+            "description": "undefined Lijst van Actuator items.",
+            "items": {
+              "$ref": "#/components/schemas/Actuator"
             },
             "minItems": 1
           }
@@ -1025,6 +3838,83 @@
         "operationId": "ObservingProcedureGET",
         "parameters": {
           "id": "$response.body#/ObservingProcedure.gebruiktVoor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "ActuatingProcedure.status": {
+        "operationId": "ActuatingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ActuatingProcedure.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "ActuatingProcedure.forProperty": {
+        "operationId": "ActuatingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ActuatingProcedure.forProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "ActuatingProcedure.geïMplementeerdDoor": {
+        "operationId": "ActuatingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ActuatingProcedure.geïMplementeerdDoor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "ActuatingProcedure.isProcedureFor": {
+        "operationId": "ActuatingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ActuatingProcedure.isProcedureFor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "ActuatingProcedure.gebruiktVoor": {
+        "operationId": "ActuatingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ActuatingProcedure.gebruiktVoor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "SamplingProcedure.isVersionOf": {
+        "operationId": "SamplingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/SamplingProcedure.isVersionOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "SamplingProcedure.status": {
+        "operationId": "SamplingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/SamplingProcedure.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "SamplingProcedure.forProperty": {
+        "operationId": "SamplingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/SamplingProcedure.forProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "SamplingProcedure.geïMplementeerdDoor": {
+        "operationId": "SamplingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/SamplingProcedure.geïMplementeerdDoor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "SamplingProcedure.isProcedureFor": {
+        "operationId": "SamplingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/SamplingProcedure.isProcedureFor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "SamplingProcedure.gebruiktVoor": {
+        "operationId": "SamplingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/SamplingProcedure.gebruiktVoor/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
       },
@@ -1133,6 +4023,111 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
       },
+      "Actuator.actsOn": {
+        "operationId": "ActuatorGET",
+        "parameters": {
+          "id": "$response.body#/Actuator.actsOn/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Actuator.madeActuation": {
+        "operationId": "ActuatorGET",
+        "parameters": {
+          "id": "$response.body#/Actuator.madeActuation/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Actuation` op te halen."
+      },
+      "Actuator.status": {
+        "operationId": "ActuatorGET",
+        "parameters": {
+          "id": "$response.body#/Actuator.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "Actuator.forProperty": {
+        "operationId": "ActuatorGET",
+        "parameters": {
+          "id": "$response.body#/Actuator.forProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Actuator.heeftSubsysteem": {
+        "operationId": "ActuatorGET",
+        "parameters": {
+          "id": "$response.body#/Actuator.heeftSubsysteem/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Actuator.implements": {
+        "operationId": "ActuatorGET",
+        "parameters": {
+          "id": "$response.body#/Actuator.implements/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
+      },
+      "Actuator.isSubSystemOf": {
+        "operationId": "ActuatorGET",
+        "parameters": {
+          "id": "$response.body#/Actuator.isSubSystemOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Actuator.maaktUitvoering": {
+        "operationId": "ActuatorGET",
+        "parameters": {
+          "id": "$response.body#/Actuator.maaktUitvoering/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "Sampler.madeSampling": {
+        "operationId": "SamplerGET",
+        "parameters": {
+          "id": "$response.body#/Sampler.madeSampling/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sampling` op te halen."
+      },
+      "Sampler.status": {
+        "operationId": "SamplerGET",
+        "parameters": {
+          "id": "$response.body#/Sampler.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "Sampler.forProperty": {
+        "operationId": "SamplerGET",
+        "parameters": {
+          "id": "$response.body#/Sampler.forProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Sampler.heeftSubsysteem": {
+        "operationId": "SamplerGET",
+        "parameters": {
+          "id": "$response.body#/Sampler.heeftSubsysteem/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Sampler.implements": {
+        "operationId": "SamplerGET",
+        "parameters": {
+          "id": "$response.body#/Sampler.implements/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
+      },
+      "Sampler.isSubSystemOf": {
+        "operationId": "SamplerGET",
+        "parameters": {
+          "id": "$response.body#/Sampler.isSubSystemOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Sampler.maaktUitvoering": {
+        "operationId": "SamplerGET",
+        "parameters": {
+          "id": "$response.body#/Sampler.maaktUitvoering/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
       "Observation.type": {
         "operationId": "ObservationGET",
         "parameters": {
@@ -1210,6 +4205,111 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
       },
+      "Actuation.actsOnProperty": {
+        "operationId": "ActuationGET",
+        "parameters": {
+          "id": "$response.body#/Actuation.actsOnProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Actuation.madeByActuator": {
+        "operationId": "ActuationGET",
+        "parameters": {
+          "id": "$response.body#/Actuation.madeByActuator/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Actuator` op te halen."
+      },
+      "Actuation.phenomenonTime": {
+        "operationId": "ActuationGET",
+        "parameters": {
+          "id": "$response.body#/Actuation.phenomenonTime/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `TemporalEntity` op te halen."
+      },
+      "Actuation.hasFeatureOfInterest": {
+        "operationId": "ActuationGET",
+        "parameters": {
+          "id": "$response.body#/Actuation.hasFeatureOfInterest/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Actuation.hasUltimateFeatureOfInterest": {
+        "operationId": "ActuationGET",
+        "parameters": {
+          "id": "$response.body#/Actuation.hasUltimateFeatureOfInterest/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Actuation.madeBySystem": {
+        "operationId": "ActuationGET",
+        "parameters": {
+          "id": "$response.body#/Actuation.madeBySystem/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Actuation.relatedObservation": {
+        "operationId": "ActuationGET",
+        "parameters": {
+          "id": "$response.body#/Actuation.relatedObservation/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Observation` op te halen."
+      },
+      "Actuation.usedProcedure": {
+        "operationId": "ActuationGET",
+        "parameters": {
+          "id": "$response.body#/Actuation.usedProcedure/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
+      },
+      "Sampling.madeBySampler": {
+        "operationId": "SamplingGET",
+        "parameters": {
+          "id": "$response.body#/Sampling.madeBySampler/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sampler` op te halen."
+      },
+      "Sampling.phenomenonTime": {
+        "operationId": "SamplingGET",
+        "parameters": {
+          "id": "$response.body#/Sampling.phenomenonTime/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `TemporalEntity` op te halen."
+      },
+      "Sampling.hasFeatureOfInterest": {
+        "operationId": "SamplingGET",
+        "parameters": {
+          "id": "$response.body#/Sampling.hasFeatureOfInterest/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Sampling.hasUltimateFeatureOfInterest": {
+        "operationId": "SamplingGET",
+        "parameters": {
+          "id": "$response.body#/Sampling.hasUltimateFeatureOfInterest/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Sampling.madeBySystem": {
+        "operationId": "SamplingGET",
+        "parameters": {
+          "id": "$response.body#/Sampling.madeBySystem/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Sampling.relatedObservation": {
+        "operationId": "SamplingGET",
+        "parameters": {
+          "id": "$response.body#/Sampling.relatedObservation/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Observation` op te halen."
+      },
+      "Sampling.usedProcedure": {
+        "operationId": "SamplingGET",
+        "parameters": {
+          "id": "$response.body#/Sampling.usedProcedure/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
+      },
       "FeatureOfInterest.status": {
         "operationId": "FeatureOfInterestGET",
         "parameters": {
@@ -1231,12 +4331,26 @@
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
       },
+      "FeatureOfInterest.featureHasUltimateSample": {
+        "operationId": "FeatureOfInterestGET",
+        "parameters": {
+          "id": "$response.body#/FeatureOfInterest.featureHasUltimateSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
       "FeatureOfInterest.hasProperty": {
         "operationId": "FeatureOfInterestGET",
         "parameters": {
           "id": "$response.body#/FeatureOfInterest.hasProperty/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "FeatureOfInterest.hasSample": {
+        "operationId": "FeatureOfInterestGET",
+        "parameters": {
+          "id": "$response.body#/FeatureOfInterest.hasSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
       },
       "FeatureOfInterest.isFeatureOfInterestOf": {
         "operationId": "FeatureOfInterestGET",
@@ -1249,6 +4363,342 @@
         "operationId": "FeatureOfInterestGET",
         "parameters": {
           "id": "$response.body#/FeatureOfInterest.influenced/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Sample.hasOriginalSample": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.hasOriginalSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "Sample.isOriginalSampleOf": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.isOriginalSampleOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "Sample.isSampleOf": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.isSampleOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Sample.isSampleOfUltimateFOI": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.isSampleOfUltimateFOI/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Sample.status": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "Sample.isUltimateFeatureOfInterestOf": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.isUltimateFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Resource` op te halen."
+      },
+      "Sample.wasInfluencedBy": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.wasInfluencedBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Sample.featureHasUltimateSample": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.featureHasUltimateSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "Sample.hasProperty": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.hasProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Sample.hasSample": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.hasSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "Sample.isFeatureOfInterestOf": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.isFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "Sample.influenced": {
+        "operationId": "SampleGET",
+        "parameters": {
+          "id": "$response.body#/Sample.influenced/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "MaterialSample.hasOriginalSample": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.hasOriginalSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "MaterialSample.isOriginalSampleOf": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.isOriginalSampleOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "MaterialSample.isSampleOf": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.isSampleOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "MaterialSample.isSampleOfUltimateFOI": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.isSampleOfUltimateFOI/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "MaterialSample.status": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "MaterialSample.isUltimateFeatureOfInterestOf": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.isUltimateFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Resource` op te halen."
+      },
+      "MaterialSample.wasInfluencedBy": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.wasInfluencedBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "MaterialSample.featureHasUltimateSample": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.featureHasUltimateSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "MaterialSample.hasProperty": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.hasProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "MaterialSample.hasSample": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.hasSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "MaterialSample.isFeatureOfInterestOf": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.isFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "MaterialSample.influenced": {
+        "operationId": "MaterialSampleGET",
+        "parameters": {
+          "id": "$response.body#/MaterialSample.influenced/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "SpatialSample.hasOriginalSample": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.hasOriginalSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "SpatialSample.isOriginalSampleOf": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.isOriginalSampleOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "SpatialSample.isSampleOf": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.isSampleOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "SpatialSample.isSampleOfUltimateFOI": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.isSampleOfUltimateFOI/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "SpatialSample.status": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "SpatialSample.isUltimateFeatureOfInterestOf": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.isUltimateFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Resource` op te halen."
+      },
+      "SpatialSample.wasInfluencedBy": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.wasInfluencedBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "SpatialSample.featureHasUltimateSample": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.featureHasUltimateSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "SpatialSample.hasProperty": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.hasProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "SpatialSample.hasSample": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.hasSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "SpatialSample.isFeatureOfInterestOf": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.isFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "SpatialSample.influenced": {
+        "operationId": "SpatialSampleGET",
+        "parameters": {
+          "id": "$response.body#/SpatialSample.influenced/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "StatisticalSample.hasOriginalSample": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.hasOriginalSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "StatisticalSample.isOriginalSampleOf": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.isOriginalSampleOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "StatisticalSample.isSampleOf": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.isSampleOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "StatisticalSample.isSampleOfUltimateFOI": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.isSampleOfUltimateFOI/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "StatisticalSample.status": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "StatisticalSample.isUltimateFeatureOfInterestOf": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.isUltimateFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Resource` op te halen."
+      },
+      "StatisticalSample.wasInfluencedBy": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.wasInfluencedBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "StatisticalSample.featureHasUltimateSample": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.featureHasUltimateSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "StatisticalSample.hasProperty": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.hasProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "StatisticalSample.hasSample": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.hasSample/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sample` op te halen."
+      },
+      "StatisticalSample.isFeatureOfInterestOf": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.isFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "StatisticalSample.influenced": {
+        "operationId": "StatisticalSampleGET",
+        "parameters": {
+          "id": "$response.body#/StatisticalSample.influenced/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
       },
@@ -1286,6 +4736,20 @@
           "id": "$response.body#/Property.isPropertyOf/@id"
         },
         "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Property.wasActedOnBy": {
+        "operationId": "PropertyGET",
+        "parameters": {
+          "id": "$response.body#/Property.wasActedOnBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Actuation` op te halen."
+      },
+      "Property.isActedOnBy": {
+        "operationId": "PropertyGET",
+        "parameters": {
+          "id": "$response.body#/Property.isActedOnBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Actuator` op te halen."
       }
     }
   }

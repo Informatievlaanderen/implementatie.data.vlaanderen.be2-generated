@@ -2,6 +2,202 @@
   "baseURI": "https://data.vlaanderen.be/ns/ssn-sosa-vl#",
   "classes": [
     {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#ActuatingProcedure",
+      "vocabularyLabel": {
+        "nl": "ActuatingProcedure"
+      },
+      "applicationProfileLabel": {
+        "nl": "ActuatingProcedure"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Specialisatie van Procedure specifiek voor Actuations"
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/ActuatingProcedure"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Procedure",
+          "vocabularyLabel": {
+            "nl": "Procedure"
+          },
+          "applicationProfileLabel": {
+            "nl": "Procedure"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus"
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation",
+      "vocabularyLabel": {
+        "nl": "Actuation"
+      },
+      "applicationProfileLabel": {
+        "nl": "Actuation"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Handeling die de staat van de wereld verandert via een Actuator"
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/Actuation"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution",
+          "vocabularyLabel": {
+            "nl": "Execution"
+          },
+          "applicationProfileLabel": {
+            "nl": "Execution"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "properties": [
+        {
+          "id": "http://www.w3.org/ns/sosa/actsOnProperty",
+          "vocabularyLabel": {
+            "nl": "actsOnProperty"
+          },
+          "applicationProfileLabel": {
+            "nl": "actsOnProperty"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Inverse: sosa:wasActedOnBy"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Property",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Property"
+            },
+            "applicationProfileLabel": {
+              "nl": "Property"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        },
+        {
+          "id": "http://www.w3.org/ns/sosa/madeByActuator",
+          "vocabularyLabel": {
+            "nl": "madeByActuator"
+          },
+          "applicationProfileLabel": {
+            "nl": "madeByActuator"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Inverse: sosa:madeActuation"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Actuator"
+            },
+            "applicationProfileLabel": {
+              "nl": "Actuator"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        }
+      ]
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator",
+      "vocabularyLabel": {
+        "nl": "Actuator"
+      },
+      "applicationProfileLabel": {
+        "nl": "Actuator"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Toestel dat een Actuation uitvoert om de staat van de wereld te veranderen"
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/Actuator"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem",
+          "vocabularyLabel": {
+            "nl": "Systeem"
+          },
+          "applicationProfileLabel": {
+            "nl": "Systeem"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "properties": [
+        {
+          "id": "http://www.w3.org/ns/sosa/actsOn",
+          "vocabularyLabel": {
+            "nl": "actsOn"
+          },
+          "applicationProfileLabel": {
+            "nl": "actsOn"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Relatie van een Actuator naar een Property waarvan de toestand veranderd kan worden door de actuator te gebruiken (analoog aan sosa:observes bij Sensor). Inverse: sosa:isActedOnBy"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Property",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Property"
+            },
+            "applicationProfileLabel": {
+              "nl": "Property"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        },
+        {
+          "id": "http://www.w3.org/ns/sosa/madeActuation",
+          "vocabularyLabel": {
+            "nl": "madeActuation"
+          },
+          "applicationProfileLabel": {
+            "nl": "madeActuation"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Inverse: sosa:madeByActuator"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Actuation"
+            },
+            "applicationProfileLabel": {
+              "nl": "Actuation"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        }
+      ]
+    },
+    {
       "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution",
       "vocabularyLabel": {
         "nl": "Execution"
@@ -390,6 +586,33 @@
           "maxCount": "*"
         },
         {
+          "id": "http://www.w3.org/ns/sosa/featureHasUltimateSample",
+          "vocabularyLabel": {
+            "nl": "featureHasUltimateSample"
+          },
+          "applicationProfileLabel": {
+            "nl": "featureHasUltimateSample"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten)."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Sample"
+            },
+            "applicationProfileLabel": {
+              "nl": "Sample"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        },
+        {
           "id": "http://www.w3.org/ns/sosa/hasProperty",
           "vocabularyLabel": {
             "nl": "hasProperty"
@@ -411,6 +634,33 @@
             },
             "applicationProfileLabel": {
               "nl": "Property"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        },
+        {
+          "id": "http://www.w3.org/ns/sosa/hasSample",
+          "vocabularyLabel": {
+            "nl": "hasSample"
+          },
+          "applicationProfileLabel": {
+            "nl": "hasSample"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Inverse: sosa:isSampleOf"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Sample"
+            },
+            "applicationProfileLabel": {
+              "nl": "Sample"
             }
           },
           "minCount": "0",
@@ -588,6 +838,34 @@
           "maxCount": "*"
         }
       ]
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample",
+      "vocabularyLabel": {
+        "nl": "MaterialSample"
+      },
+      "applicationProfileLabel": {
+        "nl": "MaterialSample"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Subklasse van Sample: fysiek/materieel staal."
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/MaterialSample"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+          "vocabularyLabel": {
+            "nl": "Sample"
+          },
+          "applicationProfileLabel": {
+            "nl": "Sample"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus"
     },
     {
       "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation",
@@ -1191,6 +1469,30 @@
           "maxCount": "*"
         },
         {
+          "id": "http://www.w3.org/ns/sosa/isActedOnBy",
+          "vocabularyLabel": {
+            "nl": "isActedOnBy"
+          },
+          "applicationProfileLabel": {
+            "nl": "isActedOnBy"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Property",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Actuator"
+            },
+            "applicationProfileLabel": {
+              "nl": "Actuator"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        },
+        {
           "id": "http://www.w3.org/ns/sosa/isObservedBy",
           "vocabularyLabel": {
             "nl": "isObservedBy"
@@ -1311,6 +1613,30 @@
           "maxCount": "*"
         },
         {
+          "id": "http://www.w3.org/ns/sosa/wasActedOnBy",
+          "vocabularyLabel": {
+            "nl": "wasActedOnBy"
+          },
+          "applicationProfileLabel": {
+            "nl": "wasActedOnBy"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Property",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Actuation"
+            },
+            "applicationProfileLabel": {
+              "nl": "Actuation"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        },
+        {
           "id": "http://www.w3.org/ns/sosa/wasObservedBy",
           "vocabularyLabel": {
             "nl": "wasObservedBy"
@@ -1329,6 +1655,315 @@
             },
             "applicationProfileLabel": {
               "nl": "Resource"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        }
+      ]
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+      "vocabularyLabel": {
+        "nl": "Sample"
+      },
+      "applicationProfileLabel": {
+        "nl": "Sample"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Deel of deelverzameling dat bedoeld is als representatief voor een FeatureOfInterest."
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/Sample"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest",
+          "vocabularyLabel": {
+            "nl": "FeatureOfInterest"
+          },
+          "applicationProfileLabel": {
+            "nl": "FeatureOfInterest"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "properties": [
+        {
+          "id": "http://www.w3.org/ns/sosa/hasOriginalSample",
+          "vocabularyLabel": {
+            "nl": "hasOriginalSample"
+          },
+          "applicationProfileLabel": {
+            "nl": "hasOriginalSample"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Relatie tussen samples onderling (bv. subsample van een groter sample); van een (Sample)Collection naar het initiële Sample verzameld uit de ultimate FeatureOfInterest. Inverse: sosa:isOriginalSampleOf."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Sample"
+            },
+            "applicationProfileLabel": {
+              "nl": "Sample"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        },
+        {
+          "id": "http://www.w3.org/ns/sosa/isOriginalSampleOf",
+          "vocabularyLabel": {
+            "nl": "isOriginalSampleOf"
+          },
+          "applicationProfileLabel": {
+            "nl": "isOriginalSampleOf"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Inverse van sosa:hasOriginalSample."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Sample"
+            },
+            "applicationProfileLabel": {
+              "nl": "Sample"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        },
+        {
+          "id": "http://www.w3.org/ns/sosa/isSampleOf",
+          "vocabularyLabel": {
+            "nl": "isSampleOf"
+          },
+          "applicationProfileLabel": {
+            "nl": "isSampleOf"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Inverse: sosa:hasSample. Ook rdfs:subPropertyOf prov:wasDerivedFrom."
+          },
+          "applicationProfileUsageNote": {
+            "nl": "Een monster is altijd een monster van iets (kit R11); ketens lopen omhoog (kit R8)."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "FeatureOfInterest"
+            },
+            "applicationProfileLabel": {
+              "nl": "FeatureOfInterest"
+            }
+          },
+          "minCount": "1",
+          "maxCount": "*"
+        },
+        {
+          "id": "http://www.w3.org/ns/sosa/isSampleOfUltimateFOI",
+          "vocabularyLabel": {
+            "nl": "isSampleOfUltimateFOI"
+          },
+          "applicationProfileLabel": {
+            "nl": "isSampleOfUltimateFOI"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Relatie van een Sample of SampleCollection naar de ultimate FeatureOfInterest waarvan het representatief is (het einde van een isSampleOf-keten). Inverse: sosa:featureHasUltimateSample (zie B080)."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "FeatureOfInterest"
+            },
+            "applicationProfileLabel": {
+              "nl": "FeatureOfInterest"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        }
+      ]
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler",
+      "vocabularyLabel": {
+        "nl": "Sampler"
+      },
+      "applicationProfileLabel": {
+        "nl": "Sampler"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Toestel/agent dat een Sampling uitvoert om een Sample te creëren"
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/Sampler"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem",
+          "vocabularyLabel": {
+            "nl": "Systeem"
+          },
+          "applicationProfileLabel": {
+            "nl": "Systeem"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "properties": [
+        {
+          "id": "http://www.w3.org/ns/sosa/madeSampling",
+          "vocabularyLabel": {
+            "nl": "madeSampling"
+          },
+          "applicationProfileLabel": {
+            "nl": "madeSampling"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Inverse: sosa:madeBySampler"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Sampling"
+            },
+            "applicationProfileLabel": {
+              "nl": "Sampling"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        }
+      ]
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling",
+      "vocabularyLabel": {
+        "nl": "Sampling"
+      },
+      "applicationProfileLabel": {
+        "nl": "Sampling"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Handeling die een Sample creëert of transformeert"
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/Sampling"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution",
+          "vocabularyLabel": {
+            "nl": "Execution"
+          },
+          "applicationProfileLabel": {
+            "nl": "Execution"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "properties": [
+        {
+          "id": "http://www.w3.org/ns/sosa/madeBySampler",
+          "vocabularyLabel": {
+            "nl": "madeBySampler"
+          },
+          "applicationProfileLabel": {
+            "nl": "madeBySampler"
+          },
+          "applicationProfileDefinition": {
+            "nl": "Inverse: sosa:madeSampling"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling",
+          "range": {
+            "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Sampler"
+            },
+            "applicationProfileLabel": {
+              "nl": "Sampler"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "*"
+        }
+      ]
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#SamplingProcedure",
+      "vocabularyLabel": {
+        "nl": "SamplingProcedure"
+      },
+      "applicationProfileLabel": {
+        "nl": "SamplingProcedure"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Specialisatie van Procedure specifiek voor Samplings"
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/SamplingProcedure"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Procedure",
+          "vocabularyLabel": {
+            "nl": "Procedure"
+          },
+          "applicationProfileLabel": {
+            "nl": "Procedure"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "properties": [
+        {
+          "id": "http://purl.org/dc/terms/isVersionOf",
+          "vocabularyLabel": {
+            "nl": "isVersionOf"
+          },
+          "applicationProfileLabel": {
+            "nl": "isVersionOf"
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://data.vlaanderen.be/ns/ssn-sosa-vl#SamplingProcedure",
+          "range": {
+            "id": "http://www.w3.org/2004/02/skos/core#Concept",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "Concept"
+            },
+            "applicationProfileLabel": {
+              "nl": "Concept"
             }
           },
           "minCount": "0",
@@ -1467,6 +2102,62 @@
           "maxCount": "*"
         }
       ]
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample",
+      "vocabularyLabel": {
+        "nl": "SpatialSample"
+      },
+      "applicationProfileLabel": {
+        "nl": "SpatialSample"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Subklasse van Sample: ruimtelijk gedefinieerd staal. Gebruik wanneer het meetpunt een punt- of vlakmonster is van een grotere zone (route, regio, waterlichaam)."
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/SpatialSample"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+          "vocabularyLabel": {
+            "nl": "Sample"
+          },
+          "applicationProfileLabel": {
+            "nl": "Sample"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus"
+    },
+    {
+      "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample",
+      "vocabularyLabel": {
+        "nl": "StatisticalSample"
+      },
+      "applicationProfileLabel": {
+        "nl": "StatisticalSample"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Subklasse van Sample: statistisch representatief staal."
+      },
+      "parents": [
+        {
+          "id": "http://www.w3.org/ns/sosa/StatisticalSample"
+        },
+        {
+          "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample",
+          "vocabularyLabel": {
+            "nl": "Sample"
+          },
+          "applicationProfileLabel": {
+            "nl": "Sample"
+          }
+        }
+      ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus"
     },
     {
       "id": "https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem",

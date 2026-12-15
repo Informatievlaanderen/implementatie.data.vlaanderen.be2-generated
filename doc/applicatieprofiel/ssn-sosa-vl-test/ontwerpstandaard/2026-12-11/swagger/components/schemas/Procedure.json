@@ -10,7 +10,8 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse Procedure)",
-      "pattern": "^Procedure$"
+      "pattern": "^Procedure$",
+      "default": "Procedure"
     },
     "created": {
       "type": "array",
@@ -62,13 +63,21 @@
           },
           {
             "$ref": "#/components/schemas/Sensor"
+          },
+          {
+            "$ref": "#/components/schemas/Actuator"
+          },
+          {
+            "$ref": "#/components/schemas/Sampler"
           }
         ],
         "discriminator": {
           "propertyName": "@type",
           "mapping": {
             "Systeem": "#/components/schemas/Systeem",
-            "Sensor": "#/components/schemas/Sensor"
+            "Sensor": "#/components/schemas/Sensor",
+            "Actuator": "#/components/schemas/Actuator",
+            "Sampler": "#/components/schemas/Sampler"
           }
         }
       },
@@ -86,7 +95,25 @@
       "type": "array",
       "description": "Inverse van sosa:usedProcedure Lijst van Execution items.",
       "items": {
-        "$ref": "#/components/schemas/Observation"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "$ref": "#/components/schemas/Actuation"
+          },
+          {
+            "$ref": "#/components/schemas/Sampling"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Observation": "#/components/schemas/Observation",
+            "Actuation": "#/components/schemas/Actuation",
+            "Sampling": "#/components/schemas/Sampling"
+          }
+        }
       },
       "minItems": 1
     }
