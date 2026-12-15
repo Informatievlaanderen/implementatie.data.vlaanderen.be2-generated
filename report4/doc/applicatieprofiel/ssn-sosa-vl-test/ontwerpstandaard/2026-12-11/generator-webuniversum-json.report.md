@@ -4,41 +4,41 @@
 
 #||# command: oslo-webuniversum-json-generator --input /tmp/workspace/report4/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11/merged/merged_ssn-sosa-vl-test_nl.jsonld --output /tmp/workspace/report4/html/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11/html/int_ssn-sosa-vl-test_nl.json --specificationType ApplicationProfile --language nl --publicationEnvironment https://implementatie.data.dev-vlaanderen.be  
 
-2026-12-15T12:46:42.722Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Procedure which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.370Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Procedure which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.726Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/ObservingProcedure which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.374Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/ObservingProcedure which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.727Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/ActuatingProcedure which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.374Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/ActuatingProcedure which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.727Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/SamplingProcedure which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.375Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/SamplingProcedure which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.728Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/System which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.375Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/System which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.730Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Sensor which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.377Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Sensor which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.731Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Actuator which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.378Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Actuator which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.732Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Sampler which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.379Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Sampler which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.733Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Execution which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.379Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Execution which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.737Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Observation which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.382Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Observation which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.738Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Actuation which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.384Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Actuation which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.738Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Sampling which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.385Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Sampling which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.739Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/FeatureOfInterest which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.386Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/FeatureOfInterest which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.740Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Sample which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.389Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Sample which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.741Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/MaterialSample which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.390Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/MaterialSample which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.741Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/SpatialSample which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.391Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/SpatialSample which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.742Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/StatisticalSample which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.391Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/StatisticalSample which acts as a parent. Using original URI as fallback.
 
-2026-12-15T12:46:42.742Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Property which acts as a parent. Using original URI as fallback.
+2026-12-15T13:39:08.391Z info: Unable to find the assigned URI for external class http://www.w3.org/ns/sosa/Property which acts as a parent. Using original URI as fallback.
 
 #||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11/all-ssn-sosa-vl-test.jsonld -o /tmp/reportlines  
 

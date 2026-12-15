@@ -1,3 +1,3 @@
 | Execution | Existence | Support |
 | --- | --- | --- |
-| [commit a5a9f8a91516a5a9ab6dcb70bd6510db75548f02](https://github.com/Informatievlaanderen/implementatie.data.vlaanderen.be2/commit/a5a9f8a91516a5a9ab6dcb70bd6510db75548f02) | [&#9729;](/report4/existence_publicationpoints.report.md)| [&#9736;](/report4/support_publicationpoints.report.md)|
+| [commit 041a4a64a6208d3ffef2ae233e1a75d58cb5074f](https://github.com/Informatievlaanderen/implementatie.data.vlaanderen.be2/commit/041a4a64a6208d3ffef2ae233e1a75d58cb5074f) | [&#9729;](/report4/existence_publicationpoints.report.md)| [&#9736;](/report4/support_publicationpoints.report.md)|
