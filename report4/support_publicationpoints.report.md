@@ -10,5 +10,6 @@
 #||#  
 Error: the following directories are unsupported
 [
+  "/tmp/generated/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11",
   "/tmp/generated/doc/implementatiemodel/magda/persoon/v0.0.1"
 ]

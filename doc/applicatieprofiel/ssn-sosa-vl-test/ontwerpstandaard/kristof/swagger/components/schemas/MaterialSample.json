@@ -1,0 +1,311 @@
+{
+  "title": "MaterialSample",
+  "type": "object",
+  "description": "Subklasse van Sample: fysiek/materieel staal.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse MaterialSample)",
+      "pattern": "^MaterialSample$",
+      "default": "MaterialSample"
+    },
+    "hasOriginalSample": {
+      "type": "array",
+      "description": "Relatie tussen samples onderling (bv. subsample van een groter sample); van een (Sample)Collection naar het initiële Sample verzameld uit de ultimate FeatureOfInterest. Inverse: sosa:isOriginalSampleOf. Lijst van Sample items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Sample"
+          },
+          {
+            "$ref": "#/components/schemas/MaterialSample"
+          },
+          {
+            "$ref": "#/components/schemas/SpatialSample"
+          },
+          {
+            "$ref": "#/components/schemas/StatisticalSample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Sample": "#/components/schemas/Sample",
+            "MaterialSample": "#/components/schemas/MaterialSample",
+            "SpatialSample": "#/components/schemas/SpatialSample",
+            "StatisticalSample": "#/components/schemas/StatisticalSample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isOriginalSampleOf": {
+      "type": "array",
+      "description": "Inverse van sosa:hasOriginalSample. Lijst van Sample items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Sample"
+          },
+          {
+            "$ref": "#/components/schemas/MaterialSample"
+          },
+          {
+            "$ref": "#/components/schemas/SpatialSample"
+          },
+          {
+            "$ref": "#/components/schemas/StatisticalSample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Sample": "#/components/schemas/Sample",
+            "MaterialSample": "#/components/schemas/MaterialSample",
+            "SpatialSample": "#/components/schemas/SpatialSample",
+            "StatisticalSample": "#/components/schemas/StatisticalSample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isSampleOf": {
+      "type": "array",
+      "description": "Inverse: sosa:hasSample. Ook rdfs:subPropertyOf prov:wasDerivedFrom. Een monster is altijd een monster van iets (kit R11); ketens lopen omhoog (kit R8). Lijst van FeatureOfInterest items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Sample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Sample": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isSampleOfUltimateFOI": {
+      "type": "array",
+      "description": "Relatie van een Sample of SampleCollection naar de ultimate FeatureOfInterest waarvan het representatief is (het einde van een isSampleOf-keten). Inverse: sosa:featureHasUltimateSample (zie B080). Lijst van FeatureOfInterest items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Sample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Sample": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "created": {
+      "type": "array",
+      "description": "undefined Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/MaterialSample.created"
+      },
+      "minItems": 1
+    },
+    "creator": {
+      "type": "array",
+      "description": "undefined Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/MaterialSample.creator"
+      },
+      "minItems": 1
+    },
+    "modified": {
+      "type": "array",
+      "description": "undefined Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/MaterialSample.modified"
+      },
+      "minItems": 1
+    },
+    "notation": {
+      "type": "array",
+      "description": "undefined Lijst van Literal items.",
+      "items": {
+        "$ref": "#/components/schemas/MaterialSample.notation"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "type": "array",
+      "description": "undefined Lijst van Concept items.",
+      "items": {
+        "$ref": "#/components/schemas/Concept"
+      },
+      "minItems": 1
+    },
+    "isUltimateFeatureOfInterestOf": {
+      "type": "array",
+      "description": "undefined Lijst van Resource items.",
+      "items": {
+        "$ref": "#/components/schemas/Resource"
+      },
+      "minItems": 1
+    },
+    "wasInfluencedBy": {
+      "type": "array",
+      "description": "undefined Lijst van FeatureOfInterest items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Sample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Sample": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "featureHasUltimateSample": {
+      "type": "array",
+      "description": "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten). Lijst van Sample items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Sample"
+          },
+          {
+            "$ref": "#/components/schemas/MaterialSample"
+          },
+          {
+            "$ref": "#/components/schemas/SpatialSample"
+          },
+          {
+            "$ref": "#/components/schemas/StatisticalSample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Sample": "#/components/schemas/Sample",
+            "MaterialSample": "#/components/schemas/MaterialSample",
+            "SpatialSample": "#/components/schemas/SpatialSample",
+            "StatisticalSample": "#/components/schemas/StatisticalSample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasProperty": {
+      "type": "array",
+      "description": "Inverse: sosa:isPropertyOf Lijst van Property items.",
+      "items": {
+        "$ref": "#/components/schemas/Property"
+      },
+      "minItems": 1
+    },
+    "hasSample": {
+      "type": "array",
+      "description": "Inverse: sosa:isSampleOf Lijst van Sample items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Sample"
+          },
+          {
+            "$ref": "#/components/schemas/MaterialSample"
+          },
+          {
+            "$ref": "#/components/schemas/SpatialSample"
+          },
+          {
+            "$ref": "#/components/schemas/StatisticalSample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Sample": "#/components/schemas/Sample",
+            "MaterialSample": "#/components/schemas/MaterialSample",
+            "SpatialSample": "#/components/schemas/SpatialSample",
+            "StatisticalSample": "#/components/schemas/StatisticalSample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isFeatureOfInterestOf": {
+      "type": "array",
+      "description": "Inverse: sosa:hasFeatureOfInterest Lijst van Execution items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "$ref": "#/components/schemas/Actuation"
+          },
+          {
+            "$ref": "#/components/schemas/Sampling"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Observation": "#/components/schemas/Observation",
+            "Actuation": "#/components/schemas/Actuation",
+            "Sampling": "#/components/schemas/Sampling"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "influenced": {
+      "type": "array",
+      "description": "undefined Lijst van FeatureOfInterest items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Sample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Sample": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "isSampleOf"
+  ]
+}

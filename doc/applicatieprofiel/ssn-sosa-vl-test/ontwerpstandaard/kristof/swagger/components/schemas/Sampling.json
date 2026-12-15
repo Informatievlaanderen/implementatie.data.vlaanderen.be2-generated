@@ -1,0 +1,146 @@
+{
+  "title": "Sampling",
+  "type": "object",
+  "description": "Handeling die een Sample creëert of transformeert",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Sampling)",
+      "pattern": "^Sampling$",
+      "default": "Sampling"
+    },
+    "madeBySampler": {
+      "type": "array",
+      "description": "Inverse: sosa:madeSampling Lijst van Sampler items.",
+      "items": {
+        "$ref": "#/components/schemas/Sampler"
+      },
+      "minItems": 1
+    },
+    "endTime": {
+      "$ref": "#/components/schemas/Sampling.endTime"
+    },
+    "hasSimpleResult": {
+      "$ref": "#/components/schemas/Sampling.hasSimpleResult"
+    },
+    "resultTime": {
+      "$ref": "#/components/schemas/Sampling.resultTime"
+    },
+    "startTime": {
+      "$ref": "#/components/schemas/Sampling.startTime"
+    },
+    "phenomenonTime": {
+      "$ref": "#/components/schemas/TemporalEntity"
+    },
+    "hasFeatureOfInterest": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/FeatureOfInterest"
+        },
+        {
+          "$ref": "#/components/schemas/Sample"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+          "Sample": "#/components/schemas/Sample"
+        }
+      }
+    },
+    "hasUltimateFeatureOfInterest": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/FeatureOfInterest"
+        },
+        {
+          "$ref": "#/components/schemas/Sample"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+          "Sample": "#/components/schemas/Sample"
+        }
+      }
+    },
+    "madeBySystem": {
+      "type": "array",
+      "description": "Inverse: sosa:madeExecution Lijst van Systeem items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Sensor"
+          },
+          {
+            "$ref": "#/components/schemas/Actuator"
+          },
+          {
+            "$ref": "#/components/schemas/Sampler"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Systeem": "#/components/schemas/Systeem",
+            "Sensor": "#/components/schemas/Sensor",
+            "Actuator": "#/components/schemas/Actuator",
+            "Sampler": "#/components/schemas/Sampler"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "relatedObservation": {
+      "type": "array",
+      "description": "undefined Naar de bronobservaties van een afgeleide observatie (kit R7, R13). Lijst van Observation items.",
+      "items": {
+        "$ref": "#/components/schemas/Observation"
+      },
+      "minItems": 1
+    },
+    "usedProcedure": {
+      "type": "array",
+      "description": "Geeft de gebruikte Procedure aan Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2). Geen maximum: property chains (sosa-prov, pplan-sosa.ttl) maken de eigenschap niet simple (pplan-sosa-bespreking §5.2). Lijst van Procedure items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Procedure": "#/components/schemas/Procedure",
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type",
+    "resultTime"
+  ]
+}
