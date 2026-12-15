@@ -1,0 +1,99 @@
+{
+  "title": "FeatureOfInterest",
+  "type": "object",
+  "description": "Entiteit die doelwit is van een Execution of Deployment",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse FeatureOfInterest)",
+      "pattern": "^FeatureOfInterest$"
+    },
+    "created": {
+      "type": "array",
+      "description": "undefined Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/FeatureOfInterest.created"
+      },
+      "minItems": 1
+    },
+    "creator": {
+      "type": "array",
+      "description": "undefined Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/FeatureOfInterest.creator"
+      },
+      "minItems": 1
+    },
+    "modified": {
+      "type": "array",
+      "description": "undefined Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/FeatureOfInterest.modified"
+      },
+      "minItems": 1
+    },
+    "notation": {
+      "type": "array",
+      "description": "undefined Lijst van Literal items.",
+      "items": {
+        "$ref": "#/components/schemas/FeatureOfInterest.notation"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "type": "array",
+      "description": "undefined Lijst van Concept items.",
+      "items": {
+        "$ref": "#/components/schemas/Concept"
+      },
+      "minItems": 1
+    },
+    "isUltimateFeatureOfInterestOf": {
+      "type": "array",
+      "description": "undefined Lijst van Resource items.",
+      "items": {
+        "$ref": "#/components/schemas/Resource"
+      },
+      "minItems": 1
+    },
+    "wasInfluencedBy": {
+      "type": "array",
+      "description": "undefined Lijst van FeatureOfInterest items.",
+      "items": {
+        "$ref": "#/components/schemas/FeatureOfInterest"
+      },
+      "minItems": 1
+    },
+    "hasProperty": {
+      "type": "array",
+      "description": "Inverse: sosa:isPropertyOf Lijst van Property items.",
+      "items": {
+        "$ref": "#/components/schemas/Property"
+      },
+      "minItems": 1
+    },
+    "isFeatureOfInterestOf": {
+      "type": "array",
+      "description": "Inverse: sosa:hasFeatureOfInterest Lijst van Execution items.",
+      "items": {
+        "$ref": "#/components/schemas/Observation"
+      },
+      "minItems": 1
+    },
+    "influenced": {
+      "type": "array",
+      "description": "undefined Lijst van FeatureOfInterest items.",
+      "items": {
+        "$ref": "#/components/schemas/FeatureOfInterest"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

@@ -12,6 +12,12 @@ Directory check
 
 index.html check
 
+#||#    + checking /home/circleci/project/config/dev/ssn-sosa-vl-test-ap.publication.json
+#||# 
+Directory check
+
+index.html check
+
 #||#    + checking /home/circleci/project/config/dev/wegenvignetregistratie-im.publication.json
 #||# 
 Directory check

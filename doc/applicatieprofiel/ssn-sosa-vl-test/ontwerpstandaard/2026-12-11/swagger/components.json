@@ -1,0 +1,1292 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Components of OpenAPI",
+    "description": "This",
+    "version": "1.0.0"
+  },
+  "components": {
+    "schemas": {
+      "Procedure.created": {
+        "title": "Procedure.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Procedure.modified": {
+        "title": "Procedure.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Procedure.source": {
+        "title": "Procedure.source",
+        "description": "undefined",
+        "type": "string",
+        "format": "uri"
+      },
+      "Procedure": {
+        "title": "Procedure",
+        "type": "object",
+        "description": "Herbruikbare workflow/protocol/algoritme die beschrijft hoe een Execution moet gebeuren",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Procedure)",
+            "pattern": "^Procedure$"
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/Procedure.created"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/Procedure.modified"
+            },
+            "minItems": 1
+          },
+          "source": {
+            "type": "array",
+            "description": "undefined Lijst van Uri items.",
+            "items": {
+              "$ref": "#/components/schemas/Procedure.source"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "forProperty": {
+            "type": "array",
+            "description": "Property waarop de procedure werkt/observeert Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "geïMplementeerdDoor": {
+            "type": "array",
+            "description": "Inverse van sosa:implements Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isProcedureFor": {
+            "type": "array",
+            "description": "undefined Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "gebruiktVoor": {
+            "type": "array",
+            "description": "Inverse van sosa:usedProcedure Lijst van Execution items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "ObservingProcedure.description": {
+        "title": "ObservingProcedure.description",
+        "description": "undefined",
+        "type": "string"
+      },
+      "ObservingProcedure.created": {
+        "title": "ObservingProcedure.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "ObservingProcedure.modified": {
+        "title": "ObservingProcedure.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "ObservingProcedure.source": {
+        "title": "ObservingProcedure.source",
+        "description": "undefined",
+        "type": "string",
+        "format": "uri"
+      },
+      "ObservingProcedure": {
+        "title": "ObservingProcedure",
+        "type": "object",
+        "description": "Specialisatie van Procedure specifiek voor Observations",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse ObservingProcedure)",
+            "pattern": "^ObservingProcedure$"
+          },
+          "description": {
+            "type": "array",
+            "description": "undefined Lijst van LangString items.",
+            "items": {
+              "$ref": "#/components/schemas/ObservingProcedure.description"
+            },
+            "minItems": 1
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/ObservingProcedure.created"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/ObservingProcedure.modified"
+            },
+            "minItems": 1
+          },
+          "source": {
+            "type": "array",
+            "description": "undefined Lijst van Uri items.",
+            "items": {
+              "$ref": "#/components/schemas/ObservingProcedure.source"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "forProperty": {
+            "type": "array",
+            "description": "Property waarop de procedure werkt/observeert Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "geïMplementeerdDoor": {
+            "type": "array",
+            "description": "Inverse van sosa:implements Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isProcedureFor": {
+            "type": "array",
+            "description": "undefined Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "gebruiktVoor": {
+            "type": "array",
+            "description": "Inverse van sosa:usedProcedure Lijst van Execution items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Systeem.creator": {
+        "title": "Systeem.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Systeem": {
+        "title": "Systeem",
+        "type": "object",
+        "description": "Generiek technisch/organisatorisch geheel dat een Procedure implementeert",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Systeem)",
+            "pattern": "^Systeem$"
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/Systeem.creator"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "forProperty": {
+            "type": "array",
+            "description": "undefined Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "heeftSubsysteem": {
+            "type": "array",
+            "description": "Inverse: sosa:isSubSystemOf Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "implements": {
+            "type": "array",
+            "description": "Geeft aan welke Procedure het Systeem uitvoert Lijst van Procedure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Procedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ObservingProcedure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Procedure": "#/components/schemas/Procedure",
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSubSystemOf": {
+            "type": "array",
+            "description": "undefined Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "maaktUitvoering": {
+            "type": "array",
+            "description": "Inverse: sosa:madeBySystem Lijst van Execution items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Sensor.description": {
+        "title": "Sensor.description",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Sensor.creator": {
+        "title": "Sensor.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Sensor": {
+        "title": "Sensor",
+        "type": "object",
+        "description": "Toestel, agent (incl. mensen) of software die een Observation maakt",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Sensor)",
+            "pattern": "^Sensor$"
+          },
+          "description": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/Sensor.description"
+            },
+            "minItems": 1
+          },
+          "isVersionOf": {
+            "type": "array",
+            "description": "undefined Lijst van Resource items.",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "minItems": 1
+          },
+          "madeObservation": {
+            "type": "array",
+            "description": "Inverse: sosa:madeBySensor Lijst van Observation items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          },
+          "observes": {
+            "type": "array",
+            "description": "Inverse: sosa:isObservedBy Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/Sensor.creator"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "forProperty": {
+            "type": "array",
+            "description": "undefined Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "heeftSubsysteem": {
+            "type": "array",
+            "description": "Inverse: sosa:isSubSystemOf Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "implements": {
+            "type": "array",
+            "description": "Geeft aan welke Procedure het Systeem uitvoert Lijst van Procedure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Procedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ObservingProcedure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Procedure": "#/components/schemas/Procedure",
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isSubSystemOf": {
+            "type": "array",
+            "description": "undefined Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "maaktUitvoering": {
+            "type": "array",
+            "description": "Inverse: sosa:madeBySystem Lijst van Execution items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Observation.created": {
+        "title": "Observation.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Observation.modified": {
+        "title": "Observation.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Observation.endTime": {
+        "title": "Observation.endTime",
+        "description": "Start-/eindtijd van de Execution",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Observation.hasSimpleResult": {
+        "title": "Observation.hasSimpleResult",
+        "description": "Eenvoudig resultaat als literal Voor een kale waarde zonder eenheid (kit R16).",
+        "type": "string"
+      },
+      "Observation.resultTime": {
+        "title": "Observation.resultTime",
+        "description": "Tijdstip waarop de Execution voltooid werd",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Observation.startTime": {
+        "title": "Observation.startTime",
+        "description": "Start-/eindtijd van de Execution",
+        "type": "string",
+        "format": "date-time"
+      },
+      "Observation": {
+        "title": "Observation",
+        "type": "object",
+        "description": "Uitvoeren van een (Observation)Procedure om een Property van een FeatureOfInterest te schatten",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Observation)",
+            "pattern": "^Observation$"
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation.created"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation.modified"
+            },
+            "minItems": 1
+          },
+          "type": {
+            "type": "array",
+            "description": "undefined Een soort zonder eigen regels, als begrip uit een codelijst. Heeft een soort eigen eigenschappen, kardinaliteiten of beperkingen, dan wordt ze een subklasse in een domeinprofiel (kit R18). Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "isVersionOf": {
+            "type": "array",
+            "description": "undefined Lijst van Resource items.",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "minItems": 1
+          },
+          "observedProperty": {
+            "$ref": "#/components/schemas/Property"
+          },
+          "madeBySensor": {
+            "type": "array",
+            "description": "Inverse: sosa:madeObservation Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2). Lijst van Sensor items.",
+            "items": {
+              "$ref": "#/components/schemas/Sensor"
+            },
+            "minItems": 1
+          },
+          "observationRelatedTo": {
+            "type": "array",
+            "description": "undefined Lijst van Execution items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Observation.endTime"
+          },
+          "hasSimpleResult": {
+            "$ref": "#/components/schemas/Observation.hasSimpleResult"
+          },
+          "resultTime": {
+            "$ref": "#/components/schemas/Observation.resultTime"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Observation.startTime"
+          },
+          "phenomenonTime": {
+            "$ref": "#/components/schemas/TemporalEntity"
+          },
+          "hasFeatureOfInterest": {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          "hasUltimateFeatureOfInterest": {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          "madeBySystem": {
+            "type": "array",
+            "description": "Inverse: sosa:madeExecution Lijst van Systeem items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Systeem"
+                },
+                {
+                  "$ref": "#/components/schemas/Sensor"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Systeem": "#/components/schemas/Systeem",
+                  "Sensor": "#/components/schemas/Sensor"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "relatedObservation": {
+            "type": "array",
+            "description": "undefined Naar de bronobservaties van een afgeleide observatie (kit R7, R13). Lijst van Observation items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          },
+          "usedProcedure": {
+            "type": "array",
+            "description": "Geeft de gebruikte Procedure aan Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2). Geen maximum: property chains (sosa-prov, pplan-sosa.ttl) maken de eigenschap niet simple (pplan-sosa-bespreking §5.2). Lijst van Procedure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Procedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ObservingProcedure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Procedure": "#/components/schemas/Procedure",
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type",
+          "resultTime"
+        ]
+      },
+      "FeatureOfInterest.created": {
+        "title": "FeatureOfInterest.created",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "FeatureOfInterest.creator": {
+        "title": "FeatureOfInterest.creator",
+        "description": "undefined",
+        "type": "string"
+      },
+      "FeatureOfInterest.modified": {
+        "title": "FeatureOfInterest.modified",
+        "description": "undefined",
+        "type": "string",
+        "format": "date-time"
+      },
+      "FeatureOfInterest.notation": {
+        "title": "FeatureOfInterest.notation",
+        "description": "undefined",
+        "type": "string"
+      },
+      "FeatureOfInterest": {
+        "title": "FeatureOfInterest",
+        "type": "object",
+        "description": "Entiteit die doelwit is van een Execution of Deployment",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse FeatureOfInterest)",
+            "pattern": "^FeatureOfInterest$"
+          },
+          "created": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/FeatureOfInterest.created"
+            },
+            "minItems": 1
+          },
+          "creator": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/FeatureOfInterest.creator"
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "array",
+            "description": "undefined Lijst van DateTime items.",
+            "items": {
+              "$ref": "#/components/schemas/FeatureOfInterest.modified"
+            },
+            "minItems": 1
+          },
+          "notation": {
+            "type": "array",
+            "description": "undefined Lijst van Literal items.",
+            "items": {
+              "$ref": "#/components/schemas/FeatureOfInterest.notation"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "array",
+            "description": "undefined Lijst van Concept items.",
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "minItems": 1
+          },
+          "isUltimateFeatureOfInterestOf": {
+            "type": "array",
+            "description": "undefined Lijst van Resource items.",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "minItems": 1
+          },
+          "wasInfluencedBy": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "$ref": "#/components/schemas/FeatureOfInterest"
+            },
+            "minItems": 1
+          },
+          "hasProperty": {
+            "type": "array",
+            "description": "Inverse: sosa:isPropertyOf Lijst van Property items.",
+            "items": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "minItems": 1
+          },
+          "isFeatureOfInterestOf": {
+            "type": "array",
+            "description": "Inverse: sosa:hasFeatureOfInterest Lijst van Execution items.",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "minItems": 1
+          },
+          "influenced": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "$ref": "#/components/schemas/FeatureOfInterest"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "Property.definition": {
+        "title": "Property.definition",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Property.notation": {
+        "title": "Property.notation",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Property.prefLabel": {
+        "title": "Property.prefLabel",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Property.scopeNote": {
+        "title": "Property.scopeNote",
+        "description": "undefined",
+        "type": "string"
+      },
+      "Property": {
+        "title": "Property",
+        "type": "object",
+        "description": "Identificeerbare kwaliteit van features of interest die geobserveerd of waarop ingewerkt kan worden. Eenzelfde property kan van toepassing zijn op verschillende features of interest.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Property)",
+            "pattern": "^Property$"
+          },
+          "definition": {
+            "type": "array",
+            "description": "undefined Lijst van LangString items.",
+            "items": {
+              "$ref": "#/components/schemas/Property.definition"
+            },
+            "minItems": 1
+          },
+          "notation": {
+            "type": "array",
+            "description": "undefined Lijst van String items.",
+            "items": {
+              "$ref": "#/components/schemas/Property.notation"
+            },
+            "minItems": 1
+          },
+          "prefLabel": {
+            "type": "array",
+            "description": "undefined Lijst van LangString items.",
+            "items": {
+              "$ref": "#/components/schemas/Property.prefLabel"
+            },
+            "minItems": 1
+          },
+          "scopeNote": {
+            "type": "array",
+            "description": "undefined Lijst van LangString items.",
+            "items": {
+              "$ref": "#/components/schemas/Property.scopeNote"
+            },
+            "minItems": 1
+          },
+          "hasQuantityKind": {
+            "type": "array",
+            "description": "undefined Lijst van QuantityKind items.",
+            "items": {
+              "$ref": "#/components/schemas/QuantityKind"
+            },
+            "minItems": 1
+          },
+          "wasObservedBy": {
+            "type": "array",
+            "description": "undefined Lijst van Resource items.",
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "minItems": 1
+          },
+          "heeftProcedure": {
+            "type": "array",
+            "description": "Relatie van een Property naar een Procedure die haar kan observeren of erop kan inwerken. Inverse: sosa:isProcedureFor. Lijst van Procedure items.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Procedure"
+                },
+                {
+                  "$ref": "#/components/schemas/ObservingProcedure"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "@type",
+                "mapping": {
+                  "Procedure": "#/components/schemas/Procedure",
+                  "ObservingProcedure": "#/components/schemas/ObservingProcedure"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "isObservedBy": {
+            "type": "array",
+            "description": "undefined Lijst van Sensor items.",
+            "items": {
+              "$ref": "#/components/schemas/Sensor"
+            },
+            "minItems": 1
+          },
+          "isPropertyOf": {
+            "type": "array",
+            "description": "undefined Lijst van FeatureOfInterest items.",
+            "items": {
+              "$ref": "#/components/schemas/FeatureOfInterest"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      }
+    },
+    "links": {
+      "Procedure.status": {
+        "operationId": "ProcedureGET",
+        "parameters": {
+          "id": "$response.body#/Procedure.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "Procedure.forProperty": {
+        "operationId": "ProcedureGET",
+        "parameters": {
+          "id": "$response.body#/Procedure.forProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Procedure.geïMplementeerdDoor": {
+        "operationId": "ProcedureGET",
+        "parameters": {
+          "id": "$response.body#/Procedure.geïMplementeerdDoor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Procedure.isProcedureFor": {
+        "operationId": "ProcedureGET",
+        "parameters": {
+          "id": "$response.body#/Procedure.isProcedureFor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Procedure.gebruiktVoor": {
+        "operationId": "ProcedureGET",
+        "parameters": {
+          "id": "$response.body#/Procedure.gebruiktVoor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "ObservingProcedure.status": {
+        "operationId": "ObservingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ObservingProcedure.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "ObservingProcedure.forProperty": {
+        "operationId": "ObservingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ObservingProcedure.forProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "ObservingProcedure.geïMplementeerdDoor": {
+        "operationId": "ObservingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ObservingProcedure.geïMplementeerdDoor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "ObservingProcedure.isProcedureFor": {
+        "operationId": "ObservingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ObservingProcedure.isProcedureFor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "ObservingProcedure.gebruiktVoor": {
+        "operationId": "ObservingProcedureGET",
+        "parameters": {
+          "id": "$response.body#/ObservingProcedure.gebruiktVoor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "Systeem.status": {
+        "operationId": "SysteemGET",
+        "parameters": {
+          "id": "$response.body#/Systeem.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "Systeem.forProperty": {
+        "operationId": "SysteemGET",
+        "parameters": {
+          "id": "$response.body#/Systeem.forProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Systeem.heeftSubsysteem": {
+        "operationId": "SysteemGET",
+        "parameters": {
+          "id": "$response.body#/Systeem.heeftSubsysteem/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Systeem.implements": {
+        "operationId": "SysteemGET",
+        "parameters": {
+          "id": "$response.body#/Systeem.implements/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
+      },
+      "Systeem.isSubSystemOf": {
+        "operationId": "SysteemGET",
+        "parameters": {
+          "id": "$response.body#/Systeem.isSubSystemOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Systeem.maaktUitvoering": {
+        "operationId": "SysteemGET",
+        "parameters": {
+          "id": "$response.body#/Systeem.maaktUitvoering/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "Sensor.isVersionOf": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.isVersionOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Resource` op te halen."
+      },
+      "Sensor.madeObservation": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.madeObservation/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Observation` op te halen."
+      },
+      "Sensor.observes": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.observes/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Sensor.status": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "Sensor.forProperty": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.forProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Sensor.heeftSubsysteem": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.heeftSubsysteem/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Sensor.implements": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.implements/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
+      },
+      "Sensor.isSubSystemOf": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.isSubSystemOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Sensor.maaktUitvoering": {
+        "operationId": "SensorGET",
+        "parameters": {
+          "id": "$response.body#/Sensor.maaktUitvoering/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "Observation.type": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.type/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "Observation.isVersionOf": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.isVersionOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Resource` op te halen."
+      },
+      "Observation.observedProperty": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.observedProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "Observation.madeBySensor": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.madeBySensor/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sensor` op te halen."
+      },
+      "Observation.observationRelatedTo": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.observationRelatedTo/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "Observation.phenomenonTime": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.phenomenonTime/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `TemporalEntity` op te halen."
+      },
+      "Observation.hasFeatureOfInterest": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.hasFeatureOfInterest/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Observation.hasUltimateFeatureOfInterest": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.hasUltimateFeatureOfInterest/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Observation.madeBySystem": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.madeBySystem/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Systeem` op te halen."
+      },
+      "Observation.relatedObservation": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.relatedObservation/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Observation` op te halen."
+      },
+      "Observation.usedProcedure": {
+        "operationId": "ObservationGET",
+        "parameters": {
+          "id": "$response.body#/Observation.usedProcedure/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
+      },
+      "FeatureOfInterest.status": {
+        "operationId": "FeatureOfInterestGET",
+        "parameters": {
+          "id": "$response.body#/FeatureOfInterest.status/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Concept` op te halen."
+      },
+      "FeatureOfInterest.isUltimateFeatureOfInterestOf": {
+        "operationId": "FeatureOfInterestGET",
+        "parameters": {
+          "id": "$response.body#/FeatureOfInterest.isUltimateFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Resource` op te halen."
+      },
+      "FeatureOfInterest.wasInfluencedBy": {
+        "operationId": "FeatureOfInterestGET",
+        "parameters": {
+          "id": "$response.body#/FeatureOfInterest.wasInfluencedBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "FeatureOfInterest.hasProperty": {
+        "operationId": "FeatureOfInterestGET",
+        "parameters": {
+          "id": "$response.body#/FeatureOfInterest.hasProperty/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Property` op te halen."
+      },
+      "FeatureOfInterest.isFeatureOfInterestOf": {
+        "operationId": "FeatureOfInterestGET",
+        "parameters": {
+          "id": "$response.body#/FeatureOfInterest.isFeatureOfInterestOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Execution` op te halen."
+      },
+      "FeatureOfInterest.influenced": {
+        "operationId": "FeatureOfInterestGET",
+        "parameters": {
+          "id": "$response.body#/FeatureOfInterest.influenced/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      },
+      "Property.hasQuantityKind": {
+        "operationId": "PropertyGET",
+        "parameters": {
+          "id": "$response.body#/Property.hasQuantityKind/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `QuantityKind` op te halen."
+      },
+      "Property.wasObservedBy": {
+        "operationId": "PropertyGET",
+        "parameters": {
+          "id": "$response.body#/Property.wasObservedBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Resource` op te halen."
+      },
+      "Property.heeftProcedure": {
+        "operationId": "PropertyGET",
+        "parameters": {
+          "id": "$response.body#/Property.heeftProcedure/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Procedure` op te halen."
+      },
+      "Property.isObservedBy": {
+        "operationId": "PropertyGET",
+        "parameters": {
+          "id": "$response.body#/Property.isObservedBy/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Sensor` op te halen."
+      },
+      "Property.isPropertyOf": {
+        "operationId": "PropertyGET",
+        "parameters": {
+          "id": "$response.body#/Property.isPropertyOf/@id"
+        },
+        "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `FeatureOfInterest` op te halen."
+      }
+    }
+  }
+}

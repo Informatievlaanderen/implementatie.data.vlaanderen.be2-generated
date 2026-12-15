@@ -4,6 +4,8 @@
 #||#  
 #||#   + adding supporting /home/circleci/project/config/dev/persoon-im.publication.json
 #||#  
+#||#   + adding supporting /home/circleci/project/config/dev/ssn-sosa-vl-test-ap.publication.json
+#||#  
 #||#   + adding supporting /home/circleci/project/config/dev/wegenvignetregistratie-im.publication.json
 #||#  
 Error: the following directories are unsupported
