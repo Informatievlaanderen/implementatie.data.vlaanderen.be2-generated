@@ -47,7 +47,7 @@ components:
     Problemdetail.status:
       title: Problemdetail.status
       description: 'HTTP foutcode. Zoals beschreven in <a href="https://www.rfc-editor.org/rfc/rfc7231">RFC7231</a>. Bijvoorbeeld: 404 voor "Not Found".'
-      type: number
+      type: integer
       format: int64
     Problemdetail.title:
       title: Problemdetail.title
@@ -70,6 +70,7 @@ components:
           type: string
           description: Object type (klasse Problemdetail)
           pattern: ^Problemdetail$
+          default: Problemdetail
         detail:
           $ref: '#/components/schemas/Problemdetail.detail'
         instance:
@@ -97,6 +98,7 @@ components:
           type: string
           description: Object type (klasse WegenvignetRegistratieEnvelope)
           pattern: ^WegenvignetRegistratieEnvelope$
+          default: WegenvignetRegistratieEnvelope
         data:
           type: array
           description: De data die overgedragen werd. Lijst van Wegenvignetregistratie items.
@@ -122,7 +124,16 @@ components:
     Concept.voorkeursnaam:
       title: Concept.voorkeursnaam
       description: Naam waarmee het concept bij voorkeur wordt aangeduid.
-      type: string
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@language':
+          type: string
+          pattern: ^nl$
+      required:
+        - '@value'
+        - '@language'
     Concept:
       title: Concept
       type: object
@@ -135,6 +146,7 @@ components:
           type: string
           description: Object type (klasse Concept)
           pattern: ^Concept$
+          default: Concept
         code:
           $ref: '#/components/schemas/Concept.code'
         voorkeursnaam:
@@ -153,6 +165,7 @@ components:
           type: string
           description: Object type (klasse Registratie)
           pattern: ^Registratie$
+          default: Registratie
         nummerplaat:
           $ref: '#/components/schemas/Nummerplaat'
         voertuig:
@@ -171,6 +184,7 @@ components:
           type: string
           description: Object type (klasse Nummerplaat)
           pattern: ^Nummerplaat$
+          default: Nummerplaat
         registratienummer:
           $ref: '#/components/schemas/Identificator'
       required:
@@ -196,6 +210,7 @@ components:
           type: string
           description: Object type (klasse Uitzondering)
           pattern: ^Uitzondering$
+          default: Uitzondering
         datum:
           $ref: '#/components/schemas/Uitzondering.datum'
         diagnose:
@@ -239,6 +254,7 @@ components:
           type: string
           description: Object type (klasse Annotatie)
           pattern: ^Annotatie$
+          default: Annotatie
         naam:
           $ref: '#/components/schemas/Annotatie.naam'
         waarde:
@@ -264,6 +280,7 @@ components:
           type: string
           description: Object type (klasse Voertuig)
           pattern: ^Voertuig$
+          default: Voertuig
         eersteRegistratieDatum:
           $ref: '#/components/schemas/Voertuig.eersteRegistratieDatum'
         emissienorm:
@@ -290,6 +307,7 @@ components:
           type: string
           description: Object type (klasse MotorSpecificatie)
           pattern: ^MotorSpecificatie$
+          default: MotorSpecificatie
         brandstofType:
           type: array
           description: Het type brandstof dat geschikt is voor de motor of motoren van het voertuig. De waarde komt uit de codelijst Brandstoftype, die de IVI-brandstofcodes overneemt. Een motorspecificatie kan meerdere brandstoftypes hebben, bijvoorbeeld benzine en LPG. Lijst van Brandstoftype items.
@@ -321,6 +339,7 @@ components:
           type: string
           description: Object type (klasse Wegenvignetregistratie)
           pattern: ^Wegenvignetregistratie$
+          default: Wegenvignetregistratie
         registratieDatum:
           $ref: '#/components/schemas/Wegenvignetregistratie.registratieDatum'
         heeftVoertuigregistratie:
@@ -348,6 +367,7 @@ components:
           type: string
           description: Object type (klasse GestructureerdeIdentificator)
           pattern: ^GestructureerdeIdentificator$
+          default: GestructureerdeIdentificator
         lokaleIdentificator:
           $ref: '#/components/schemas/GestructureerdeIdentificator.lokaleIdentificator'
         versieIdentificator:
@@ -358,7 +378,14 @@ components:
     Identificator.identificator:
       title: Identificator.identificator
       description: String gebruikt om het object uniek te identificeren. Type van de string slaat op het identificatiesysteem (inclusief de versie ervan), de string zelf op de eigenlijke identificator.
-      type: string
+      type: object
+      properties:
+        '@value':
+          type: string
+        '@type':
+          type: string
+      required:
+        - '@value'
     Identificator:
       title: Identificator
       type: object
@@ -371,6 +398,7 @@ components:
           type: string
           description: Object type (klasse Identificator)
           pattern: ^Identificator$
+          default: Identificator
         identificator:
           $ref: '#/components/schemas/Identificator.identificator'
         gestructureerdeIdentificator:

@@ -11,6 +11,7 @@
       <meta name="msapplication-square310x310logo" content="https://data.vlaanderen.be/assets/favicon/icons/tile-large.png"/>
       <meta name="msapplication-TileColor" content="#FFE615"/>
       <link rel="stylesheet" href="https://data.vlaanderen.be/assets/css/index.css"/>
+      <link rel="stylesheet" href="https://data.vlaanderen.be/assets/css/vlaanderen-ui.css"/>
       <link rel="icon" sizes="192x192" href="https://data.vlaanderen.be/assets/favicon/icons/icon-highres-precomposed.png"/>
       <link rel="apple-touch-icon" href="https://data.vlaanderen.be/assets/favicon/icons/apple-touch-icon.png"/>
       <link
@@ -363,9 +364,12 @@ waar alle relevante attributen over voertuigen zijn opgenomen die ook bij een re
                            </div>
                            <div class="vl-region vl-region--no-space-top">
                               
-                                 <a href="/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0/html/overview.jpg" target="_blank">
-                                    <img src="/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0/html/overview.jpg"/>
+                                 
+                                 
+                                    <a href="/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0/html/overview.jpg" target="_blank">
+                                    <img src="/doc/implementatiemodel/magda/wegenvignetregistratie/v0.1.0/html/overview.jpg" alt="Overzicht" style="max-width:100%;height:auto"/>
                                  </a>
+                                 
                               
                            </div>
                            <div class="vl-region vl-region--no-space-top">
@@ -3261,14 +3265,26 @@ Deze componenten zijn gebruikt in de MAGDA OpenAPI beschrijving van de wegenvign
                font-style: italic;
             }
             img {
-               width: 100%;
+               width: auto;
+               max-width: 100%;
             }
             .vl-tooltip {
                max-width: 128rem;
             }
-         </style>
+            </style>
          <script src="https://data.vlaanderen.be/assets/dist/core.js"></script>
          <script src="https://data.vlaanderen.be/assets/dist/tooltip.js"></script>
+         <script>
+            (function(){
+               var imgs = document.querySelectorAll('.overview-img');
+               if(imgs.length){
+                  var total = imgs.length;
+                  var cur = 0;
+                  document.getElementById('os-prev').onclick = function(){ if(cur>0){ imgs[cur].style.display='none'; cur--; imgs[cur].style.display=''; document.getElementById('os-counter').textContent=(cur+1)+' / '+total; }};
+                  document.getElementById('os-next').onclick = function(){ if(cur<total-1){ imgs[cur].style.display='none'; cur++; imgs[cur].style.display=''; document.getElementById('os-counter').textContent=(cur+1)+' / '+total; }};
+               }
+            })();
+         </script>
       </body>
    </html>
 </html>
