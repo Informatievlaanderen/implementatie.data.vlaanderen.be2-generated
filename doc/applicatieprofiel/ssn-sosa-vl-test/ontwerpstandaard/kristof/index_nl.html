@@ -635,7 +635,33 @@ meerdere diagrammen en meerdere overzichtsafbeeldingen; ze is geen standaard.</p
                               
                                  
                                  
-                                    <img src="/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/kristof/html/overview.jpg" alt="Overzicht" style="max-width:100%;height:auto"/>
+                                    <div id="overview-slider" style="text-align:center">
+                                       
+                                       <img src="/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/kristof/html/overview.jpg" alt="Overzicht 1" style="max-width:100%;height:auto;" class="overview-img"/>
+                                       
+                                       <img src="/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/kristof/html/overview_2.jpg" alt="Overzicht 2" style="max-width:100%;height:auto;display:none" class="overview-img"/>
+                                       
+                                       <img src="/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/kristof/html/overview_3.jpg" alt="Overzicht 3" style="max-width:100%;height:auto;display:none" class="overview-img"/>
+                                       
+                                       <div style="margin-top:.5rem">
+                                          <button type="button" id="os-prev" class="vl-button vl-button--icon vl-button--naked-action" style="cursor:pointer">
+                                             <span class="vl-icon vl-vi vl-vi-nav-left vl-button__icon" aria-hidden="true"></span>
+                                          </button>
+                                          <span id="os-counter" style="margin:0 1rem">1 / 3</span>
+                                          <button type="button" id="os-next" class="vl-button vl-button--icon vl-button--naked-action" style="cursor:pointer">
+                                             <span class="vl-icon vl-vi vl-vi-nav-right vl-button__icon" aria-hidden="true"></span>
+                                          </button>
+                                       </div>
+                                    </div>
+                                    <script>
+                                       (function(){
+                                          var imgs = document.querySelectorAll('.overview-img');
+                                          var total = imgs.length;
+                                          var cur = 0;
+                                          document.getElementById('os-prev').onclick = function(){ if(cur>0){ imgs[cur].style.display='none'; cur--; imgs[cur].style.display=''; document.getElementById('os-counter').textContent=(cur+1)+' / '+total; }};
+                                          document.getElementById('os-next').onclick = function(){ if(cur<total-1){ imgs[cur].style.display='none'; cur++; imgs[cur].style.display=''; document.getElementById('os-counter').textContent=(cur+1)+' / '+total; }};
+                                       })();
+                                    </script>
                                  
                               
                            </div>
