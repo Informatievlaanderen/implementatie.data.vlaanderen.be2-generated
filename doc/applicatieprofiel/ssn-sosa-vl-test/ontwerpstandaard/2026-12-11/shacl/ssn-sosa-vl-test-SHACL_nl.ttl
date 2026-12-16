@@ -1,0 +1,793 @@
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix shacl: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#> rdfs:member <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ProcedureShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ObservingProcedureShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ActuatingProcedureShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SamplingProcedureShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SysteemShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SensorShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ActuatorShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SamplerShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ExecutionShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ObservationShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ActuationShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SamplingShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterestShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SampleShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#MaterialSampleShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SpatialSampleShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#StatisticalSampleShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#PropertyShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#DateTimeShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#StringShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#LangStringShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#UriShape> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ActuatingProcedureShape> a shacl:NodeShape;
+  rdfs:label "ActuatingProcedure"@nl;
+  rdfs:comment "Specialisatie van Procedure specifiek voor Actuations"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ActuatingProcedure>;
+  shacl:closed false;
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#ActuatingProcedure> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ActuationShape> a shacl:NodeShape;
+  rdfs:label "Actuation"@nl;
+  rdfs:comment "Handeling die de staat van de wereld verandert via een Actuator"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Actuation>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "actsOnProperty"@nl;
+    rdfs:comment "Inverse: sosa:wasActedOnBy"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Actuation.ActsOnProperty>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property>;
+    shacl:description "Inverse: sosa:wasActedOnBy"@nl;
+    shacl:name "actsOnProperty"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/actsOnProperty>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "madeByActuator"@nl;
+    rdfs:comment "Inverse: sosa:madeActuation"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Actuation.MadeByActuator>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator>;
+    shacl:description "Inverse: sosa:madeActuation"@nl;
+    shacl:name "madeByActuator"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/madeByActuator>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ActuatorShape> a shacl:NodeShape;
+  rdfs:label "Actuator"@nl;
+  rdfs:comment "Toestel dat een Actuation uitvoert om de staat van de wereld te veranderen"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Actuator>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "actsOn"@nl;
+    rdfs:comment "Relatie van een Actuator naar een Property waarvan de toestand veranderd kan worden door de actuator te gebruiken (analoog aan sosa:observes bij Sensor). Inverse: sosa:isActedOnBy"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Actuator.ActsOn>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property>;
+    shacl:description "Relatie van een Actuator naar een Property waarvan de toestand veranderd kan worden door de actuator te gebruiken (analoog aan sosa:observes bij Sensor). Inverse: sosa:isActedOnBy"@nl;
+    shacl:name "actsOn"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/actsOn>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "madeActuation"@nl;
+    rdfs:comment "Inverse: sosa:madeByActuator"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Actuator.MadeActuation>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation>;
+    shacl:description "Inverse: sosa:madeByActuator"@nl;
+    shacl:name "madeActuation"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/madeActuation>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#DateTimeShape> a shacl:NodeShape;
+  rdfs:label "DateTime";
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#DateTime>;
+  shacl:closed false;
+  shacl:targetClass xsd:dateTime .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ExecutionShape> a shacl:NodeShape;
+  rdfs:label "Execution"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Abstract: data typeert Observation, Actuation of Sampling. Data typeert ook de hergebruikte SOSA-klasse (kit, Constrain your own subclasses)."@nl;
+  rdfs:comment "Abstracte overkoepelende klasse: uitvoeren van een Procedure via een Systeem"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "endTime"@nl;
+    rdfs:comment "Start-/eindtijd van de Execution"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.EndTime>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "Start-/eindtijd van de Execution"@nl;
+    shacl:maxCount 1;
+    shacl:name "endTime"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/endTime>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "hasSimpleResult"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Voor een kale waarde zonder eenheid (kit R16)."@nl;
+    rdfs:comment "Eenvoudig resultaat als literal"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.HasSimpleResult>;
+    shacl:description "Eenvoudig resultaat als literal"@nl;
+    shacl:maxCount 1;
+    shacl:name "hasSimpleResult"@nl;
+    shacl:nodeKind shacl:Literal;
+    shacl:path <http://www.w3.org/ns/sosa/hasSimpleResult>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "resultTime"@nl;
+    rdfs:comment "Tijdstip waarop de Execution voltooid werd"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.ResultTime>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "Tijdstip waarop de Execution voltooid werd"@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "resultTime"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/resultTime>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "startTime"@nl;
+    rdfs:comment "Start-/eindtijd van de Execution"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.StartTime>;
+    shacl:datatype xsd:dateTime;
+    shacl:description "Start-/eindtijd van de Execution"@nl;
+    shacl:maxCount 1;
+    shacl:name "startTime"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/startTime>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "phenomenonTime"@nl;
+    rdfs:comment "Tijd waarop het resultaat van toepassing is"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.PhenomenonTime>;
+    shacl:class <http://www.w3.org/2006/time#TemporalEntity>;
+    shacl:description "Tijd waarop het resultaat van toepassing is"@nl;
+    shacl:maxCount 1;
+    shacl:name "phenomenonTime"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/phenomenonTime>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "hasFeatureOfInterest"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Verplicht, rechtstreeks of via de verzameling waarvan de uitvoering lid is (kit R2)."@nl;
+    rdfs:comment "Geeft het doelwit van de Execution aan"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.HasFeatureOfInterest>;
+    shacl:description "Geeft het doelwit van de Execution aan"@nl;
+    shacl:maxCount 1;
+    shacl:name "hasFeatureOfInterest"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/hasFeatureOfInterest>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "hasUltimateFeatureOfInterest"@nl;
+    rdfs:comment "Directe link bij gebruik van Sample"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.HasUltimateFeatureOfInterest>;
+    shacl:description "Directe link bij gebruik van Sample"@nl;
+    shacl:maxCount 1;
+    shacl:name "hasUltimateFeatureOfInterest"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/hasUltimateFeatureOfInterest>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "madeBySystem"@nl;
+    rdfs:comment "Inverse: sosa:madeExecution"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.MadeBySystem>;
+    shacl:description "Inverse: sosa:madeExecution"@nl;
+    shacl:name "madeBySystem"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler>]);
+    shacl:path <http://www.w3.org/ns/sosa/madeBySystem>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "relatedObservation"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Naar de bronobservaties van een afgeleide observatie (kit R7, R13)."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.RelatedObservation>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation>;
+    shacl:name "relatedObservation"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/relatedObservation>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "usedProcedure"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2). Geen maximum: property chains (sosa-prov, pplan-sosa.ttl) maken de eigenschap niet simple (pplan-sosa-bespreking §5.2)."@nl;
+    rdfs:comment "Geeft de gebruikte Procedure aan"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Execution.UsedProcedure>;
+    shacl:description "Geeft de gebruikte Procedure aan"@nl;
+    shacl:name "usedProcedure"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Procedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#ObservingProcedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#ActuatingProcedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SamplingProcedure>]);
+    shacl:path <http://www.w3.org/ns/sosa/usedProcedure>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterestShape> a shacl:NodeShape;
+  rdfs:label "FeatureOfInterest"@nl;
+  rdfs:comment "Entiteit die doelwit is van een Execution of Deployment"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "created"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.Created>;
+    shacl:datatype xsd:dateTime;
+    shacl:name "created"@nl;
+    shacl:path dc:created
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "creator"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.Creator>;
+    shacl:datatype xsd:string;
+    shacl:name "creator"@nl;
+    shacl:path dc:creator
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "modified"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.Modified>;
+    shacl:datatype xsd:dateTime;
+    shacl:name "modified"@nl;
+    shacl:path dc:modified
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "notation"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.Notation>;
+    shacl:name "notation"@nl;
+    shacl:path skos:notation
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "status"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.Status>;
+    shacl:name "status"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <http://www.w3.org/ns/adms#status>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isUltimateFeatureOfInterestOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.IsUltimateFeatureOfInterestOf>;
+    shacl:class rdfs:Resource;
+    shacl:name "isUltimateFeatureOfInterestOf"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/isUltimateFeatureOfInterestOf>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "wasInfluencedBy"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.WasInfluencedBy>;
+    shacl:name "wasInfluencedBy"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path prov:wasInfluencedBy
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "featureHasUltimateSample"@nl;
+    rdfs:comment "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten)."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.FeatureHasUltimateSample>;
+    shacl:description "Relatie van een ultimate FeatureOfInterest naar een Sample of SampleCollection die er representatief voor is (het einde van een hasSample-keten)."@nl;
+    shacl:name "featureHasUltimateSample"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/featureHasUltimateSample>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "hasProperty"@nl;
+    rdfs:comment "Inverse: sosa:isPropertyOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.HasProperty>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property>;
+    shacl:description "Inverse: sosa:isPropertyOf"@nl;
+    shacl:name "hasProperty"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/hasProperty>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "hasSample"@nl;
+    rdfs:comment "Inverse: sosa:isSampleOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.HasSample>;
+    shacl:description "Inverse: sosa:isSampleOf"@nl;
+    shacl:name "hasSample"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/hasSample>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isFeatureOfInterestOf"@nl;
+    rdfs:comment "Inverse: sosa:hasFeatureOfInterest"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.IsFeatureOfInterestOf>;
+    shacl:description "Inverse: sosa:hasFeatureOfInterest"@nl;
+    shacl:name "isFeatureOfInterestOf"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling>]);
+    shacl:path <http://www.w3.org/ns/sosa/isFeatureOfInterestOf>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "influenced"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#FeatureOfInterest.Influenced>;
+    shacl:name "influenced"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path prov:influenced
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#LangStringShape> a shacl:NodeShape;
+  rdfs:label "LangString";
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#LangString>;
+  shacl:closed false;
+  shacl:targetClass rdf:langString .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#MaterialSampleShape> a shacl:NodeShape;
+  rdfs:label "MaterialSample"@nl;
+  rdfs:comment "Subklasse van Sample: fysiek/materieel staal."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#MaterialSample>;
+  shacl:closed false;
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ObservationShape> a shacl:NodeShape;
+  rdfs:label "Observation"@nl;
+  rdfs:comment "Uitvoeren van een (Observation)Procedure om een Property van een FeatureOfInterest te schatten"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Observation>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "created"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Observation.Created>;
+    shacl:datatype xsd:dateTime;
+    shacl:name "created"@nl;
+    shacl:path dc:created
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "modified"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Observation.Modified>;
+    shacl:datatype xsd:dateTime;
+    shacl:name "modified"@nl;
+    shacl:path dc:modified
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "type"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Een soort zonder eigen regels, als begrip uit een codelijst. Heeft een soort eigen eigenschappen, kardinaliteiten of beperkingen, dan wordt ze een subklasse in een domeinprofiel (kit R18)."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Observation.Type>;
+    shacl:name "type"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path dc:type
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isVersionOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Observation.IsVersionOf>;
+    shacl:class rdfs:Resource;
+    shacl:name "isVersionOf"@nl;
+    shacl:path dc:isVersionOf
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "observedProperty"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Verplicht, rechtstreeks of via de verzameling (kit R2)."@nl;
+    rdfs:comment "Geeft de geobserveerde Property aan"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Observation.ObservedProperty>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property>;
+    shacl:description "Geeft de geobserveerde Property aan"@nl;
+    shacl:maxCount 1;
+    shacl:name "observedProperty"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/observedProperty>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "madeBySensor"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Sterk aanbevolen, rechtstreeks of via de verzameling (kit R2)."@nl;
+    rdfs:comment "Inverse: sosa:madeObservation"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Observation.MadeBySensor>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor>;
+    shacl:description "Inverse: sosa:madeObservation"@nl;
+    shacl:name "madeBySensor"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/madeBySensor>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "observationRelatedTo"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Observation.ObservationRelatedTo>;
+    shacl:name "observationRelatedTo"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling>]);
+    shacl:path <http://www.w3.org/ns/sosa/observationRelatedTo>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ObservingProcedureShape> a shacl:NodeShape;
+  rdfs:label "ObservingProcedure"@nl;
+  rdfs:comment "Specialisatie van Procedure specifiek voor Observations"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ObservingProcedure>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "description"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ObservingProcedure.Description>;
+    shacl:datatype rdf:langString;
+    shacl:name "description"@nl;
+    shacl:path dc:description
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#ObservingProcedure> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#ProcedureShape> a shacl:NodeShape;
+  rdfs:label "Procedure"@nl;
+  rdfs:comment "Herbruikbare workflow/protocol/algoritme die beschrijft hoe een Execution moet gebeuren"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "created"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure.Created>;
+    shacl:datatype xsd:dateTime;
+    shacl:name "created"@nl;
+    shacl:path dc:created
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "modified"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure.Modified>;
+    shacl:datatype xsd:dateTime;
+    shacl:name "modified"@nl;
+    shacl:path dc:modified
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "source"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure.Source>;
+    shacl:datatype xsd:anyURI;
+    shacl:name "source"@nl;
+    shacl:path dc:source
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "status"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure.Status>;
+    shacl:name "status"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <http://www.w3.org/ns/adms#status>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "forProperty"@nl;
+    rdfs:comment "Property waarop de procedure werkt/observeert"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure.ForProperty>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property>;
+    shacl:description "Property waarop de procedure werkt/observeert"@nl;
+    shacl:name "forProperty"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/forProperty>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "geïmplementeerdDoor"@nl;
+    rdfs:comment "Inverse van sosa:implements"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure.GeïMplementeerdDoor>;
+    shacl:description "Inverse van sosa:implements"@nl;
+    shacl:name "geïmplementeerdDoor"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler>]);
+    shacl:path <http://www.w3.org/ns/sosa/implementedBy>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isProcedureFor"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure.IsProcedureFor>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property>;
+    shacl:name "isProcedureFor"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/isProcedureFor>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "gebruiktVoor"@nl;
+    rdfs:comment "Inverse van sosa:usedProcedure"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Procedure.GebruiktVoor>;
+    shacl:description "Inverse van sosa:usedProcedure"@nl;
+    shacl:name "gebruiktVoor"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling>]);
+    shacl:path <http://www.w3.org/ns/sosa/usedForExecution>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Procedure>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#ObservingProcedure>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#ActuatingProcedure>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#SamplingProcedure> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#PropertyShape> a shacl:NodeShape;
+  rdfs:label "Property"@nl;
+  rdfs:comment "Identificeerbare kwaliteit van features of interest die geobserveerd of waarop ingewerkt kan worden. Eenzelfde property kan van toepassing zijn op verschillende features of interest."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "definition"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.Definition>;
+    shacl:datatype rdf:langString;
+    shacl:name "definition"@nl;
+    shacl:path skos:definition
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "notation"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.Notation>;
+    shacl:name "notation"@nl;
+    shacl:path skos:notation
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "prefLabel"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.PrefLabel>;
+    shacl:datatype rdf:langString;
+    shacl:name "prefLabel"@nl;
+    shacl:path skos:prefLabel
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "scopeNote"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.ScopeNote>;
+    shacl:datatype rdf:langString;
+    shacl:name "scopeNote"@nl;
+    shacl:path skos:scopeNote
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "hasQuantityKind"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.HasQuantityKind>;
+    shacl:class <http://qudt.org/schema/qudt/QuantityKind>;
+    shacl:name "hasQuantityKind"@nl;
+    shacl:path <http://qudt.org/schema/qudt/hasQuantityKind>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "wasObservedBy"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.WasObservedBy>;
+    shacl:class rdfs:Resource;
+    shacl:name "wasObservedBy"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/wasObservedBy>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "heeftProcedure"@nl;
+    rdfs:comment "Relatie van een Property naar een Procedure die haar kan observeren of erop kan inwerken. Inverse: sosa:isProcedureFor."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.HeeftProcedure>;
+    shacl:description "Relatie van een Property naar een Procedure die haar kan observeren of erop kan inwerken. Inverse: sosa:isProcedureFor."@nl;
+    shacl:name "heeftProcedure"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Procedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#ObservingProcedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#ActuatingProcedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SamplingProcedure>]);
+    shacl:path <http://www.w3.org/ns/sosa/hasProcedure>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isObservedBy"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.IsObservedBy>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor>;
+    shacl:name "isObservedBy"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/isObservedBy>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isPropertyOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.IsPropertyOf>;
+    shacl:name "isPropertyOf"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/isPropertyOf>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "wasActedOnBy"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.WasActedOnBy>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation>;
+    shacl:name "wasActedOnBy"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/wasActedOnBy>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isActedOnBy"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Property.IsActedOnBy>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator>;
+    shacl:name "isActedOnBy"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/isActedOnBy>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SampleShape> a shacl:NodeShape;
+  rdfs:label "Sample"@nl;
+  rdfs:comment "Deel of deelverzameling dat bedoeld is als representatief voor een FeatureOfInterest."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sample>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "hasOriginalSample"@nl;
+    rdfs:comment "Relatie tussen samples onderling (bv. subsample van een groter sample); van een (Sample)Collection naar het initiële Sample verzameld uit de ultimate FeatureOfInterest. Inverse: sosa:isOriginalSampleOf."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sample.HasOriginalSample>;
+    shacl:description "Relatie tussen samples onderling (bv. subsample van een groter sample); van een (Sample)Collection naar het initiële Sample verzameld uit de ultimate FeatureOfInterest. Inverse: sosa:isOriginalSampleOf."@nl;
+    shacl:name "hasOriginalSample"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/hasOriginalSample>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isOriginalSampleOf"@nl;
+    rdfs:comment "Inverse van sosa:hasOriginalSample."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sample.IsOriginalSampleOf>;
+    shacl:description "Inverse van sosa:hasOriginalSample."@nl;
+    shacl:name "isOriginalSampleOf"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/isOriginalSampleOf>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isSampleOf"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Een monster is altijd een monster van iets (kit R11); ketens lopen omhoog (kit R8)."@nl;
+    rdfs:comment "Inverse: sosa:hasSample. Ook rdfs:subPropertyOf prov:wasDerivedFrom."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sample.IsSampleOf>;
+    shacl:description "Inverse: sosa:hasSample. Ook rdfs:subPropertyOf prov:wasDerivedFrom."@nl;
+    shacl:minCount 1;
+    shacl:name "isSampleOf"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/isSampleOf>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isSampleOfUltimateFOI"@nl;
+    rdfs:comment "Relatie van een Sample of SampleCollection naar de ultimate FeatureOfInterest waarvan het representatief is (het einde van een isSampleOf-keten). Inverse: sosa:featureHasUltimateSample (zie B080)."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sample.IsSampleOfUltimateFOI>;
+    shacl:description "Relatie van een Sample of SampleCollection naar de ultimate FeatureOfInterest waarvan het representatief is (het einde van een isSampleOf-keten). Inverse: sosa:featureHasUltimateSample (zie B080)."@nl;
+    shacl:name "isSampleOfUltimateFOI"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#FeatureOfInterest>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample>]);
+    shacl:path <http://www.w3.org/ns/sosa/isSampleOfUltimateFOI>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sample>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#MaterialSample>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SamplerShape> a shacl:NodeShape;
+  rdfs:label "Sampler"@nl;
+  rdfs:comment "Toestel/agent dat een Sampling uitvoert om een Sample te creëren"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sampler>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "madeSampling"@nl;
+    rdfs:comment "Inverse: sosa:madeBySampler"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sampler.MadeSampling>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling>;
+    shacl:description "Inverse: sosa:madeBySampler"@nl;
+    shacl:name "madeSampling"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/madeSampling>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SamplingProcedureShape> a shacl:NodeShape;
+  rdfs:label "SamplingProcedure"@nl;
+  rdfs:comment "Specialisatie van Procedure specifiek voor Samplings"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SamplingProcedure>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "isVersionOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SamplingProcedure.IsVersionOf>;
+    shacl:name "isVersionOf"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path dc:isVersionOf
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#SamplingProcedure> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SamplingShape> a shacl:NodeShape;
+  rdfs:label "Sampling"@nl;
+  rdfs:comment "Handeling die een Sample creëert of transformeert"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sampling>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "madeBySampler"@nl;
+    rdfs:comment "Inverse: sosa:madeSampling"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sampling.MadeBySampler>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler>;
+    shacl:description "Inverse: sosa:madeSampling"@nl;
+    shacl:name "madeBySampler"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/madeBySampler>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SensorShape> a shacl:NodeShape;
+  rdfs:label "Sensor"@nl;
+  rdfs:comment "Toestel, agent (incl. mensen) of software die een Observation maakt"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sensor>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "description"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sensor.Description>;
+    shacl:datatype xsd:string;
+    shacl:name "description"@nl;
+    shacl:path dc:description
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isVersionOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sensor.IsVersionOf>;
+    shacl:class rdfs:Resource;
+    shacl:name "isVersionOf"@nl;
+    shacl:path dc:isVersionOf
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "madeObservation"@nl;
+    rdfs:comment "Inverse: sosa:madeBySensor"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sensor.MadeObservation>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation>;
+    shacl:description "Inverse: sosa:madeBySensor"@nl;
+    shacl:name "madeObservation"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/madeObservation>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "observes"@nl;
+    rdfs:comment "Inverse: sosa:isObservedBy"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Sensor.Observes>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property>;
+    shacl:description "Inverse: sosa:isObservedBy"@nl;
+    shacl:name "observes"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/observes>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SpatialSampleShape> a shacl:NodeShape;
+  rdfs:label "SpatialSample"@nl;
+  rdfs:comment "Subklasse van Sample: ruimtelijk gedefinieerd staal. Gebruik wanneer het meetpunt een punt- of vlakmonster is van een grotere zone (route, regio, waterlichaam)."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SpatialSample>;
+  shacl:closed false;
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#SpatialSample> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#StatisticalSampleShape> a shacl:NodeShape;
+  rdfs:label "StatisticalSample"@nl;
+  rdfs:comment "Subklasse van Sample: statistisch representatief staal."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#StatisticalSample>;
+  shacl:closed false;
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#StatisticalSample> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#StringShape> a shacl:NodeShape;
+  rdfs:label "String";
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#String>;
+  shacl:closed false;
+  shacl:targetClass xsd:string .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#SysteemShape> a shacl:NodeShape;
+  rdfs:label "Systeem"@nl;
+  <http://purl.org/vocab/vann/usageNote> "Voor een geheel van componenten dat als één uitvoerende eenheid een procedure implementeert (Begrippen B017); anders Sensor, Actuator of Sampler."@nl;
+  rdfs:comment "Generiek technisch/organisatorisch geheel dat een Procedure implementeert"@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Systeem>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "creator"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Systeem.Creator>;
+    shacl:datatype xsd:string;
+    shacl:name "creator"@nl;
+    shacl:path dc:creator
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "status"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Systeem.Status>;
+    shacl:name "status"@nl;
+    shacl:nodeKind shacl:BlankNodeOrIRI;
+    shacl:path <http://www.w3.org/ns/adms#status>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "forProperty"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Systeem.ForProperty>;
+    shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Property>;
+    shacl:name "forProperty"@nl;
+    shacl:path <http://www.w3.org/ns/sosa/forProperty>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "heeftSubsysteem"@nl;
+    rdfs:comment "Inverse: sosa:isSubSystemOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Systeem.HeeftSubsysteem>;
+    shacl:description "Inverse: sosa:isSubSystemOf"@nl;
+    shacl:name "heeftSubsysteem"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler>]);
+    shacl:path <http://www.w3.org/ns/sosa/hasSubSystem>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "implements"@nl;
+    rdfs:comment "Geeft aan welke Procedure het Systeem uitvoert"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Systeem.Implements>;
+    shacl:description "Geeft aan welke Procedure het Systeem uitvoert"@nl;
+    shacl:name "implements"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Procedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#ObservingProcedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#ActuatingProcedure>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#SamplingProcedure>]);
+    shacl:path <http://www.w3.org/ns/sosa/implements>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "isSubSystemOf"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Systeem.IsSubSystemOf>;
+    shacl:name "isSubSystemOf"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler>]);
+    shacl:path <http://www.w3.org/ns/sosa/isSubSystemOf>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "maaktUitvoering"@nl;
+    rdfs:comment "Inverse: sosa:madeBySystem"@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Systeem.MaaktUitvoering>;
+    shacl:description "Inverse: sosa:madeBySystem"@nl;
+    shacl:name "maaktUitvoering"@nl;
+    shacl:or ([shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Execution>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Observation>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuation>] [shacl:class <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampling>]);
+    shacl:path <http://www.w3.org/ns/sosa/madeExecution>
+  ];
+  shacl:targetClass <https://data.vlaanderen.be/ns/ssn-sosa-vl#Systeem>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sensor>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#Actuator>,
+    <https://data.vlaanderen.be/ns/ssn-sosa-vl#Sampler> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#UriShape> a shacl:NodeShape;
+  rdfs:label "Uri";
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11#Uri>;
+  shacl:closed false;
+  shacl:targetClass xsd:anyURI .
