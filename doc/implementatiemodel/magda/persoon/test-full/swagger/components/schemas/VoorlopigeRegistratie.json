@@ -10,7 +10,8 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse VoorlopigeRegistratie)",
-      "pattern": "^VoorlopigeRegistratie$"
+      "pattern": "^VoorlopigeRegistratie$",
+      "default": "VoorlopigeRegistratie"
     },
     "vervaldatum": {
       "$ref": "#/components/schemas/VoorlopigeRegistratie.vervaldatum"
@@ -43,6 +44,14 @@
       "description": "De voorgaande registratie van een Persoon in het register. Enkel van toepassing indien er een nieuwe Registratie bestaat. Lijst van Identificator items.",
       "items": {
         "$ref": "#/components/schemas/Identificator"
+      },
+      "minItems": 1
+    },
+    "domiciliëRing": {
+      "type": "array",
+      "description": "Verwijzing naar de Domiciliëring van de Persoon. Lijst van DomiciliëRing items.",
+      "items": {
+        "$ref": "#/components/schemas/DomiciliëRing"
       },
       "minItems": 1
     }

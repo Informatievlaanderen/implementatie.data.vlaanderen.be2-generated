@@ -10,7 +10,8 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse Inwonerschap)",
-      "pattern": "^Inwonerschap$"
+      "pattern": "^Inwonerschap$",
+      "default": "Inwonerschap"
     },
     "begindatum": {
       "$ref": "#/components/schemas/Inwonerschap.begindatum"
@@ -50,13 +51,10 @@
             "$ref": "#/components/schemas/Afwezig"
           },
           {
-            "$ref": "#/components/schemas/Postadres"
+            "$ref": "#/components/schemas/Contactadres"
           },
           {
             "$ref": "#/components/schemas/VerblijfplaatsBuitenland"
-          },
-          {
-            "$ref": "#/components/schemas/WettelijkVerblijf"
           }
         ],
         "discriminator": {
@@ -64,19 +62,18 @@
           "mapping": {
             "Domicilie": "#/components/schemas/Domicilie",
             "Afwezig": "#/components/schemas/Afwezig",
-            "Postadres": "#/components/schemas/Postadres",
-            "VerblijfplaatsBuitenland": "#/components/schemas/VerblijfplaatsBuitenland",
-            "WettelijkVerblijf": "#/components/schemas/WettelijkVerblijf"
+            "Contactadres": "#/components/schemas/Contactadres",
+            "VerblijfplaatsBuitenland": "#/components/schemas/VerblijfplaatsBuitenland"
           }
         }
       },
       "minItems": 1
     },
-    "status": {
+    "redenVerblijf": {
       "type": "array",
-      "description": "Status van het Inwonerschap. Lijst van Inwonerschapstatus items.",
+      "description": "Verwijzing naar het Verblijfsmotief van de Persoon. Lijst van Verblijfsmotief items.",
       "items": {
-        "$ref": "#/components/schemas/Inwonerschapstatus"
+        "$ref": "#/components/schemas/Verblijfsmotief"
       },
       "minItems": 1
     }

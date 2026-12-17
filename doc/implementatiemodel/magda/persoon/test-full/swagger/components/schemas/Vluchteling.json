@@ -1,0 +1,33 @@
+{
+  "title": "Vluchteling",
+  "type": "object",
+  "description": "Hoedanigheid van een Persoon die gedwongen zijn of haar land is ontvlucht uit gegronde vrees voor vervolging, oorlog of ernstig geweld en daar geen bescherming meer kan krijgen van de eigen overheid.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Vluchteling)",
+      "pattern": "^Vluchteling$",
+      "default": "Vluchteling"
+    },
+    "begindatum": {
+      "$ref": "#/components/schemas/Vluchteling.begindatum"
+    },
+    "einddatum": {
+      "$ref": "#/components/schemas/Vluchteling.einddatum"
+    },
+    "hoedanigheid": {
+      "$ref": "#/components/schemas/Hoedanigheidtype"
+    },
+    "asielprocedure": {
+      "$ref": "#/components/schemas/Asielprocedure"
+    }
+  },
+  "required": [
+    "@type",
+    "begindatum"
+  ]
+}

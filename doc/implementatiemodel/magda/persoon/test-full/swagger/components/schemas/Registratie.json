@@ -1,7 +1,7 @@
 {
   "title": "Registratie",
   "type": "object",
-  "description": "Opname van de Persoon in het register.",
+  "description": "Beschrijving van de kenmerken van de Registratie.",
   "properties": {
     "@id": {
       "type": "string",
@@ -10,7 +10,14 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse Registratie)",
-      "pattern": "^Registratie$"
+      "pattern": "^Registratie$",
+      "default": "Registratie"
+    },
+    "begindatum": {
+      "$ref": "#/components/schemas/Registratie.begindatum"
+    },
+    "einddatum": {
+      "$ref": "#/components/schemas/Registratie.einddatum"
     },
     "dossierstatus": {
       "type": "array",
@@ -23,11 +30,28 @@
     "referentiedossier": {
       "$ref": "#/components/schemas/Identificator"
     },
-    "redenAfwezigheid": {
-      "$ref": "#/components/schemas/RedenAfwezigheid"
+    "register": {
+      "$ref": "#/components/schemas/Registertype"
+    },
+    "geannuleerdDossier": {
+      "type": "array",
+      "description": "De voorgaande registratie van een Persoon in het register. Enkel van toepassing indien er een nieuwe Registratie bestaat. Lijst van Identificator items.",
+      "items": {
+        "$ref": "#/components/schemas/Identificator"
+      },
+      "minItems": 1
+    },
+    "domiciliëRing": {
+      "type": "array",
+      "description": "Verwijzing naar de Domiciliëring van de Persoon. Lijst van DomiciliëRing items.",
+      "items": {
+        "$ref": "#/components/schemas/DomiciliëRing"
+      },
+      "minItems": 1
     }
   },
   "required": [
-    "@type"
+    "@type",
+    "begindatum"
   ]
 }

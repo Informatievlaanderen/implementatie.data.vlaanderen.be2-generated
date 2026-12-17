@@ -1,0 +1,51 @@
+{
+  "title": "DomiciliëRing",
+  "type": "object",
+  "description": "Het bepalen van de hoofdverblijfplaats van de Persoon.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse DomiciliëRing)",
+      "pattern": "^DomiciliëRing$",
+      "default": "DomiciliëRing"
+    },
+    "geldigheid": {
+      "$ref": "#/components/schemas/Periode"
+    },
+    "type": {
+      "$ref": "#/components/schemas/DomiciliëRingstatustype"
+    },
+    "beslissing": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Document"
+        },
+        {
+          "$ref": "#/components/schemas/JuridischeUitspraakDocument"
+        },
+        {
+          "$ref": "#/components/schemas/Akte"
+        },
+        {
+          "$ref": "#/components/schemas/AdministratieveBeslissingDocument"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Document": "#/components/schemas/Document",
+          "JuridischeUitspraakDocument": "#/components/schemas/JuridischeUitspraakDocument",
+          "Akte": "#/components/schemas/Akte",
+          "AdministratieveBeslissingDocument": "#/components/schemas/AdministratieveBeslissingDocument"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

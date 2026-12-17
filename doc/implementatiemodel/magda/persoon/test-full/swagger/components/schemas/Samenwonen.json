@@ -10,7 +10,8 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse Samenwonen)",
-      "pattern": "^Samenwonen$"
+      "pattern": "^Samenwonen$",
+      "default": "Samenwonen"
     },
     "datum": {
       "$ref": "#/components/schemas/Samenwonen.datum"
@@ -35,10 +36,46 @@
     },
     "einddatum": {
       "$ref": "#/components/schemas/Samenwonen.einddatum"
+    },
+    "vanPersoon": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Persoon"
+        },
+        {
+          "$ref": "#/components/schemas/GeregistreerdPersoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Persoon": "#/components/schemas/Persoon",
+          "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
+        }
+      }
+    },
+    "metPersoon": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Persoon"
+        },
+        {
+          "$ref": "#/components/schemas/GeregistreerdPersoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Persoon": "#/components/schemas/Persoon",
+          "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
+        }
+      }
     }
   },
   "required": [
     "@type",
-    "begindatum"
+    "begindatum",
+    "vanPersoon",
+    "metPersoon"
   ]
 }

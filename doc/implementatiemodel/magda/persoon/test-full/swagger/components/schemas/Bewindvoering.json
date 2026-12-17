@@ -10,7 +10,8 @@
     "@type": {
       "type": "string",
       "description": "Object type (klasse Bewindvoering)",
-      "pattern": "^Bewindvoering$"
+      "pattern": "^Bewindvoering$",
+      "default": "Bewindvoering"
     },
     "beschrijving": {
       "$ref": "#/components/schemas/Bewindvoering.beschrijving"
@@ -26,10 +27,46 @@
     },
     "einddatum": {
       "$ref": "#/components/schemas/Bewindvoering.einddatum"
+    },
+    "vanPersoon": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Persoon"
+        },
+        {
+          "$ref": "#/components/schemas/GeregistreerdPersoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Persoon": "#/components/schemas/Persoon",
+          "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
+        }
+      }
+    },
+    "metPersoon": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Persoon"
+        },
+        {
+          "$ref": "#/components/schemas/GeregistreerdPersoon"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Persoon": "#/components/schemas/Persoon",
+          "GeregistreerdPersoon": "#/components/schemas/GeregistreerdPersoon"
+        }
+      }
     }
   },
   "required": [
     "@type",
-    "begindatum"
+    "begindatum",
+    "vanPersoon",
+    "metPersoon"
   ]
 }
