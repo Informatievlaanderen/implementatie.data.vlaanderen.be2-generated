@@ -117,7 +117,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse AdresEnvelop)",
-            "pattern": "^AdresEnvelop$"
+            "pattern": "^AdresEnvelop$",
+            "default": "AdresEnvelop"
           },
           "data": {
             "$ref": "#/components/schemas/Adres"
@@ -146,7 +147,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse DataEnvelop)",
-            "pattern": "^DataEnvelop$"
+            "pattern": "^DataEnvelop$",
+            "default": "DataEnvelop"
           },
           "volgende": {
             "$ref": "#/components/schemas/Link"
@@ -171,7 +173,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse AdressenEnvelop)",
-            "pattern": "^AdressenEnvelop$"
+            "pattern": "^AdressenEnvelop$",
+            "default": "AdressenEnvelop"
           },
           "data": {
             "type": "array",
@@ -204,7 +207,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse GemeenteEnvelop)",
-            "pattern": "^GemeenteEnvelop$"
+            "pattern": "^GemeenteEnvelop$",
+            "default": "GemeenteEnvelop"
           },
           "data": {
             "$ref": "#/components/schemas/Gemeente"
@@ -233,7 +237,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse GemeentenEnvelop)",
-            "pattern": "^GemeentenEnvelop$"
+            "pattern": "^GemeentenEnvelop$",
+            "default": "GemeentenEnvelop"
           },
           "data": {
             "type": "array",
@@ -266,7 +271,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse PostinfoEnvelop)",
-            "pattern": "^PostinfoEnvelop$"
+            "pattern": "^PostinfoEnvelop$",
+            "default": "PostinfoEnvelop"
           },
           "data": {
             "$ref": "#/components/schemas/Postinfo"
@@ -311,6 +317,22 @@
         "description": "De bijhorende NUTS 3 code.",
         "type": "string"
       },
+      "Postinfo.objectId": {
+        "title": "Postinfo.objectId",
+        "description": "Een identificator van het object.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
       "Postinfo": {
         "title": "Postinfo",
         "type": "object",
@@ -323,14 +345,15 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Postinfo)",
-            "pattern": "^Postinfo$"
+            "pattern": "^Postinfo$",
+            "default": "Postinfo"
           },
           "postcode": {
             "$ref": "#/components/schemas/Postinfo.postcode"
           },
           "postnaam": {
             "type": "array",
-            "description": "Naam waarmee het geografisch gebied dat de adressen voor postale doeleinden groepeert kan worden aangeduid. Typisch de namen van vroegere gemeenten waarmee het gebied samenvalt. Lijst van GeografischeNaam items.",
+            "description": "Naam waarmee het geografisch gebied dat de adressen voor postale doeleinden groepeert kan worden aangeduid. Typisch de namen van vroegere gemeenten waarmee het gebied samenvalt. Lijst van LangString items.",
             "items": {
               "$ref": "#/components/schemas/Postinfo.postnaam"
             },
@@ -347,6 +370,9 @@
           },
           "isToegekendAan": {
             "$ref": "#/components/schemas/Gemeente"
+          },
+          "objectId": {
+            "$ref": "#/components/schemas/Postinfo.objectId"
           },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
@@ -368,7 +394,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse PostinfoLijstEnvelop)",
-            "pattern": "^PostinfoLijstEnvelop$"
+            "pattern": "^PostinfoLijstEnvelop$",
+            "default": "PostinfoLijstEnvelop"
           },
           "data": {
             "type": "array",
@@ -401,7 +428,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse StraatnaamEnvelop)",
-            "pattern": "^StraatnaamEnvelop$"
+            "pattern": "^StraatnaamEnvelop$",
+            "default": "StraatnaamEnvelop"
           },
           "data": {
             "$ref": "#/components/schemas/Straatnaam"
@@ -441,6 +469,22 @@
           "@language"
         ]
       },
+      "Straatnaam.objectId": {
+        "title": "Straatnaam.objectId",
+        "description": "Een identificator van het object.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
       "Straatnaam": {
         "title": "Straatnaam",
         "type": "object",
@@ -453,7 +497,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Straatnaam)",
-            "pattern": "^Straatnaam$"
+            "pattern": "^Straatnaam$",
+            "default": "Straatnaam"
           },
           "homoniemToevoeging": {
             "type": "array",
@@ -465,7 +510,7 @@
           },
           "straatnaam": {
             "type": "array",
-            "description": "Naam van de straat. Lijst van GeografischeNaam items.",
+            "description": "Naam van de straat. Lijst van LangString items.",
             "items": {
               "$ref": "#/components/schemas/Straatnaam.straatnaam"
             },
@@ -479,6 +524,9 @@
           },
           "isToegekendDoor": {
             "$ref": "#/components/schemas/Gemeente"
+          },
+          "objectId": {
+            "$ref": "#/components/schemas/Straatnaam.objectId"
           },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
@@ -519,11 +567,12 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Gemeentenaam)",
-            "pattern": "^Gemeentenaam$"
+            "pattern": "^Gemeentenaam$",
+            "default": "Gemeentenaam"
           },
           "gemeentenaam": {
             "type": "array",
-            "description": "Naam van de gemeente. Lijst van GeografischeNaam items.",
+            "description": "Naam van de gemeente. Lijst van LangString items.",
             "items": {
               "$ref": "#/components/schemas/Gemeentenaam.gemeentenaam"
             },
@@ -568,7 +617,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Adresuitbreiding)",
-            "pattern": "^Adresuitbreiding$"
+            "pattern": "^Adresuitbreiding$",
+            "default": "Adresuitbreiding"
           },
           "volledigAdres": {
             "type": "array",
@@ -615,6 +665,22 @@
           "@value"
         ]
       },
+      "Gemeente.objectId": {
+        "title": "Gemeente.objectId",
+        "description": "Een identificator van het object.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
       "Gemeente": {
         "title": "Gemeente",
         "type": "object",
@@ -627,7 +693,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Gemeente)",
-            "pattern": "^Gemeente$"
+            "pattern": "^Gemeente$",
+            "default": "Gemeente"
           },
           "officieleTaal": {
             "type": "array",
@@ -654,6 +721,9 @@
           "naam": {
             "$ref": "#/components/schemas/Gemeentenaam"
           },
+          "objectId": {
+            "$ref": "#/components/schemas/Gemeente.objectId"
+          },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
           }
@@ -677,6 +747,22 @@
         "description": "Geeft aan of het adres officieel door de adresbeheerder is toegekend. Een adres is niet-officieel wanneer het bestaan ervan niet gekend was vanuit de administratieve procedures, maar pas nadat nadat het feitelijk is vastgesteld op het terrein.",
         "type": "boolean"
       },
+      "Adres.objectId": {
+        "title": "Adres.objectId",
+        "description": "Een identificator van het object.",
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "@value"
+        ]
+      },
       "Adres": {
         "title": "Adres",
         "type": "object",
@@ -689,7 +775,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Adres)",
-            "pattern": "^Adres$"
+            "pattern": "^Adres$",
+            "default": "Adres"
           },
           "busnummer": {
             "$ref": "#/components/schemas/Adres.busnummer"
@@ -727,6 +814,9 @@
           "heeftReferentie": {
             "$ref": "#/components/schemas/Referentie"
           },
+          "objectId": {
+            "$ref": "#/components/schemas/Adres.objectId"
+          },
           "identificator": {
             "$ref": "#/components/schemas/Identificator"
           }
@@ -747,7 +837,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse StraatnamenEnvelop)",
-            "pattern": "^StraatnamenEnvelop$"
+            "pattern": "^StraatnamenEnvelop$",
+            "default": "StraatnamenEnvelop"
           },
           "data": {
             "type": "array",
@@ -809,7 +900,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Problemdetail)",
-            "pattern": "^Problemdetail$"
+            "pattern": "^Problemdetail$",
+            "default": "Problemdetail"
           },
           "detail": {
             "$ref": "#/components/schemas/Problemdetail.detail"
@@ -846,7 +938,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Referentie)",
-            "pattern": "^Referentie$"
+            "pattern": "^Referentie$",
+            "default": "Referentie"
           },
           "detail": {
             "$ref": "#/components/schemas/AnyURI"
@@ -869,7 +962,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Links)",
-            "pattern": "^Links$"
+            "pattern": "^Links$",
+            "default": "Links"
           },
           "postinfo": {
             "type": "array",
@@ -977,7 +1071,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Concept)",
-            "pattern": "^Concept$"
+            "pattern": "^Concept$",
+            "default": "Concept"
           },
           "voorkeursnaam": {
             "$ref": "#/components/schemas/Concept.voorkeursnaam"
@@ -1022,7 +1117,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Locatieaanduiding)",
-            "pattern": "^Locatieaanduiding$"
+            "pattern": "^Locatieaanduiding$",
+            "default": "Locatieaanduiding"
           },
           "aanduiding": {
             "$ref": "#/components/schemas/Locatieaanduiding.aanduiding"
@@ -1067,11 +1163,12 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Locatienaam)",
-            "pattern": "^Locatienaam$"
+            "pattern": "^Locatienaam$",
+            "default": "Locatienaam"
           },
           "naam": {
             "type": "array",
-            "description": "Naam van het geografisch object. Lijst van GeografischeNaam items.",
+            "description": "Naam van het geografisch object. Lijst van LangString items.",
             "items": {
               "$ref": "#/components/schemas/Locatienaam.naam"
             },
@@ -1126,7 +1223,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Identificator)",
-            "pattern": "^Identificator$"
+            "pattern": "^Identificator$",
+            "default": "Identificator"
           },
           "identificator": {
             "$ref": "#/components/schemas/Identificator.identificator"
@@ -1172,7 +1270,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse GestructureerdeIdentificator)",
-            "pattern": "^GestructureerdeIdentificator$"
+            "pattern": "^GestructureerdeIdentificator$",
+            "default": "GestructureerdeIdentificator"
           },
           "lokaleIdentificator": {
             "$ref": "#/components/schemas/GestructureerdeIdentificator.lokaleIdentificator"
@@ -1234,7 +1333,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Geometrie)",
-            "pattern": "^Geometrie$"
+            "pattern": "^Geometrie$",
+            "default": "Geometrie"
           },
           "gml": {
             "$ref": "#/components/schemas/Geometrie.gml"
@@ -1259,7 +1359,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse AnyURI)",
-            "pattern": "^AnyURI$"
+            "pattern": "^AnyURI$",
+            "default": "AnyURI"
           }
         },
         "required": [
@@ -1278,7 +1379,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Link)",
-            "pattern": "^Link$"
+            "pattern": "^Link$",
+            "default": "Link"
           },
           "href": {
             "$ref": "#/components/schemas/AnyURI"
@@ -1300,7 +1402,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse GeografischePositie)",
-            "pattern": "^GeografischePositie$"
+            "pattern": "^GeografischePositie$",
+            "default": "GeografischePositie"
           },
           "geometrie": {
             "type": "array",
@@ -1367,7 +1470,8 @@
           "@type": {
             "type": "string",
             "description": "Object type (klasse Punt)",
-            "pattern": "^Punt$"
+            "pattern": "^Punt$",
+            "default": "Punt"
           },
           "gml": {
             "$ref": "#/components/schemas/Punt.gml"
