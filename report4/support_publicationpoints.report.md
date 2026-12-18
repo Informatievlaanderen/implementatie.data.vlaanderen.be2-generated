@@ -8,6 +8,12 @@
 #||#  
 #||#   + adding supporting /home/circleci/project/config/production/generiek-implementatie.publication.json
 #||#  
+#||#   + adding supporting /home/circleci/project/config/production/grar-adres-im.publication.json
+#||#  
+#||#   + adding supporting /home/circleci/project/config/production/grar-gebouw-im.publication.json
+#||#  
+#||#   + adding supporting /home/circleci/project/config/production/grar-perceel-im.publication.json
+#||#  
 #||#   + adding supporting /home/circleci/project/config/production/grondverzet.publication.json
 #||#  
 #||#   + adding supporting /home/circleci/project/config/production/kwaliteitWegenEnWegmarkeringen.publication.json

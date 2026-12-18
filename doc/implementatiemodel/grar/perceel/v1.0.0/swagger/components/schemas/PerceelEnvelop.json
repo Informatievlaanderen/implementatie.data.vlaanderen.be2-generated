@@ -1,0 +1,49 @@
+{
+  "title": "PerceelEnvelop",
+  "type": "object",
+  "description": "De collectie van de uitgewisselde perceel en hun metadata elementen.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse PerceelEnvelop)",
+      "pattern": "^PerceelEnvelop$",
+      "default": "PerceelEnvelop"
+    },
+    "data": {
+      "type": "array",
+      "description": "De collectie data die de envelop bevat. Lijst van Object items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BelgischAdres"
+          },
+          {
+            "$ref": "#/components/schemas/RuimtelijkeEenheid"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "BelgischAdres": "#/components/schemas/BelgischAdres",
+            "RuimtelijkeEenheid": "#/components/schemas/RuimtelijkeEenheid"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "volgende": {
+      "$ref": "#/components/schemas/Link"
+    },
+    "detail": {
+      "$ref": "#/components/schemas/Links"
+    }
+  },
+  "required": [
+    "@type",
+    "data"
+  ]
+}

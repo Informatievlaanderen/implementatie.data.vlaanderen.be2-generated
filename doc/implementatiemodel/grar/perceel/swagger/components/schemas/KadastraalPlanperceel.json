@@ -1,0 +1,41 @@
+{
+  "title": "KadastraalPlanperceel",
+  "type": "object",
+  "description": "Een gedeelte van het Belgische grondgebied, geografische afgebakend en geïdentificeerd door de AAPD op het kadastraal percelenplan, dat overeenstemt met het grondoppervlak van één of meerdere kadastrale patrimoniale percelen.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse KadastraalPlanperceel)",
+      "pattern": "^KadastraalPlanperceel$",
+      "default": "KadastraalPlanperceel"
+    },
+    "identificator": {
+      "$ref": "#/components/schemas/Identificator"
+    },
+    "detail": {
+      "$ref": "#/components/schemas/AnyURI"
+    },
+    "status": {
+      "$ref": "#/components/schemas/Statuswaarde"
+    },
+    "toegekendAdres": {
+      "type": "array",
+      "description": "Het adres toegekend aan het adresseerbaar object. Lijst van BelgischAdres items.",
+      "items": {
+        "$ref": "#/components/schemas/BelgischAdres"
+      },
+      "minItems": 1
+    },
+    "objectId": {
+      "$ref": "#/components/schemas/KadastraalPlanperceel.objectId"
+    }
+  },
+  "required": [
+    "@type",
+    "status"
+  ]
+}

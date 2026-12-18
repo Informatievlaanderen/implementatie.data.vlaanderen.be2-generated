@@ -24,6 +24,24 @@
 #||# 
 #||# index.html check
 
+#||#    + checking /home/circleci/project/config/production/grar-adres-im.publication.json
+#||# 
+#||# Directory check
+#||# 
+#||# index.html check
+
+#||#    + checking /home/circleci/project/config/production/grar-gebouw-im.publication.json
+#||# 
+#||# Directory check
+#||# 
+#||# index.html check
+
+#||#    + checking /home/circleci/project/config/production/grar-perceel-im.publication.json
+#||# 
+#||# Directory check
+#||# 
+#||# index.html check
+
 #||#    + checking /home/circleci/project/config/production/grondverzet.publication.json
 #||# 
 #||# Directory check

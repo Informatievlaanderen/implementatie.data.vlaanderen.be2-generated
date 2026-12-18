@@ -1,0 +1,53 @@
+{
+  "title": "GebouweenhedenEnvelop",
+  "type": "object",
+  "description": "De collectie van de uitgewisselde gebouweenheden en hun metadata elementen.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse GebouweenhedenEnvelop)",
+      "pattern": "^GebouweenhedenEnvelop$",
+      "default": "GebouweenhedenEnvelop"
+    },
+    "data": {
+      "type": "array",
+      "description": "De collectie data die de envelop bevat. Lijst van Object items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Adres"
+          },
+          {
+            "$ref": "#/components/schemas/Gebouw"
+          },
+          {
+            "$ref": "#/components/schemas/Gebouweenheid"
+          },
+          {
+            "$ref": "#/components/schemas/RuimtelijkeEenheid"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Adres": "#/components/schemas/Adres",
+            "Gebouw": "#/components/schemas/Gebouw",
+            "Gebouweenheid": "#/components/schemas/Gebouweenheid",
+            "RuimtelijkeEenheid": "#/components/schemas/RuimtelijkeEenheid"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "volgende": {
+      "$ref": "#/components/schemas/GebouweenhedenEnvelop.volgende"
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "DataEnvelop",
+  "type": "object",
+  "description": "De collectie van de uitgewisselde data en zijn metadata elementen.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse DataEnvelop)",
+      "pattern": "^DataEnvelop$",
+      "default": "DataEnvelop"
+    },
+    "data": {
+      "type": "array",
+      "description": "De collectie data die de envelop bevat. Lijst van Object items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BelgischAdres"
+          },
+          {
+            "$ref": "#/components/schemas/RuimtelijkeEenheid"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "BelgischAdres": "#/components/schemas/BelgischAdres",
+            "RuimtelijkeEenheid": "#/components/schemas/RuimtelijkeEenheid"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "volgende": {
+      "$ref": "#/components/schemas/Link"
+    },
+    "detail": {
+      "$ref": "#/components/schemas/Links"
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}
