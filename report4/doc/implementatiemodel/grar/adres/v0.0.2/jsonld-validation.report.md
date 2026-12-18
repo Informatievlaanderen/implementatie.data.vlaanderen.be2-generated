@@ -2,19 +2,21 @@
 
 #||# -------------------------------------  
 
-2026-12-03T09:34:17.775Z info: [JsonLdValidationService]: Loaded 62 URI prefixes into whitelist
+#||# command: oslo-jsonld-validator --input /tmp/workspace/report4/doc/implementatiemodel/grar/adres/v0.0.2/all-adres-im.jsonld --whitelist https://raw.githubusercontent.com/Informatievlaanderen/OSLO-UML-Transformer/refs/heads/configuration/whitelist.json --specificationType ApplicationProfile --publicationEnvironment implementatie.data.vlaanderen.be --language nl --labelWhitelist https://raw.githubusercontent.com/Informatievlaanderen/OSLOthema-perceel/refs/heads/master/labelWhitelist.json  
 
-2026-12-03T09:34:17.842Z info: [JsonLdValidationService]: Loaded 1 labels into label whitelist
+2026-12-18T11:03:08.836Z info: [JsonLdValidationService]: Loaded 63 URI prefixes into whitelist
 
-2026-12-03T09:34:18.075Z warn: [JsonLdValidationService]: Found non-whitelisted assigned URI: http://www.w3.org/1999/xhtml/vocab#link for subject: [urn:oslo-toolchain:62cf766a9e941a05f7e3edc7024df63ece71817b720c836f95d0c3e1ddfdbd9e](all-adres-im.jsonld#L4461)
+2026-12-18T11:03:08.940Z info: [JsonLdValidationService]: Loaded 1 labels into label whitelist
 
-2026-12-03T09:34:18.083Z info: [JsonLdValidationService]: Validation found 1 non-whitelisted assigned URIs
+2026-12-18T11:03:09.183Z info: [JsonLdValidationService]: Validation successful! All assigned URIs are whitelisted.
 
-2026-12-03T09:34:18.083Z info: [JsonLdValidationService]: Validation successful! All sentences seem to be valid, no spelling mistakes or abbreviations found.
+2026-12-18T11:03:09.184Z info: [JsonLdValidationService]: Validation successful! All sentences seem to be valid, no spelling mistakes or abbreviations found.
 
-2026-12-03T09:34:18.083Z info: [JsonLdValidationService]: Validation successful! All labels seem to be valid, no spelling mistakes or abbreviations found.
+2026-12-18T11:03:09.184Z info: [JsonLdValidationService]: Validation successful! All labels seem to be valid, no spelling mistakes or abbreviations found.
 
-2026-12-03T09:34:18.083Z info: [JsonLdValidationService]: Validation successful! All base URIs seem to be valid.
+2026-12-18T11:03:09.184Z info: [JsonLdValidationService]: Validation successful! All base URIs seem to be valid.
 
-2026-12-03T09:34:18.083Z info: [JsonLdValidationService]: Validation successful! All referenced classes and attributes seem to be included.
+2026-12-18T11:03:09.184Z info: [JsonLdValidationService]: Validation successful! All referenced classes and attributes seem to be included.
+
+#||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/implementatiemodel/grar/adres/v0.0.2/all-adres-im.jsonld -o /tmp/reportlines  
 

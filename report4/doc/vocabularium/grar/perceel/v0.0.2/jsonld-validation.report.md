@@ -2,17 +2,19 @@
 
 #||# -------------------------------------  
 
-2026-12-03T08:41:18.816Z info: [JsonLdValidationService]: Loaded 62 URI prefixes into whitelist
+#||# command: oslo-jsonld-validator --input /tmp/workspace/report4/doc/vocabularium/grar/perceel/v0.0.2/all-perceel-im-voc.jsonld --whitelist https://raw.githubusercontent.com/Informatievlaanderen/OSLO-UML-Transformer/refs/heads/configuration/whitelist.json --specificationType Vocabulary --publicationEnvironment implementatie.data.vlaanderen.be --language nl  
 
-2026-12-03T08:41:18.899Z warn: [JsonLdValidationService]: Found non-whitelisted assigned URI: http://www.w3.org/1999/xhtml/vocab#link for subject: [urn:oslo-toolchain:4a008447c07ff11b15c044c7dcd1400dbbf563634aa1cf7dd802dc5716415993](all-perceel-im-voc.jsonld#L1519)
+2026-12-18T11:03:13.374Z info: [JsonLdValidationService]: Loaded 63 URI prefixes into whitelist
 
-2026-12-03T08:41:18.904Z info: [JsonLdValidationService]: Validation found 1 non-whitelisted assigned URIs
+2026-12-18T11:03:13.461Z info: [JsonLdValidationService]: Validation successful! All assigned URIs are whitelisted.
 
-2026-12-03T08:41:18.904Z info: [JsonLdValidationService]: Validation successful! All sentences seem to be valid, no spelling mistakes or abbreviations found.
+2026-12-18T11:03:13.461Z info: [JsonLdValidationService]: Validation successful! All sentences seem to be valid, no spelling mistakes or abbreviations found.
 
-2026-12-03T08:41:18.904Z info: [JsonLdValidationService]: Validation successful! All labels seem to be valid, no spelling mistakes or abbreviations found.
+2026-12-18T11:03:13.461Z info: [JsonLdValidationService]: Validation successful! All labels seem to be valid, no spelling mistakes or abbreviations found.
 
-2026-12-03T08:41:18.904Z info: [JsonLdValidationService]: Validation successful! All base URIs seem to be valid.
+2026-12-18T11:03:13.461Z info: [JsonLdValidationService]: Validation successful! All base URIs seem to be valid.
 
-2026-12-03T08:41:18.904Z info: [JsonLdValidationService]: Validation successful! All referenced classes and attributes seem to be included.
+2026-12-18T11:03:13.461Z info: [JsonLdValidationService]: Validation successful! All referenced classes and attributes seem to be included.
+
+#||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/vocabularium/grar/perceel/v0.0.2/all-perceel-im-voc.jsonld -o /tmp/reportlines  
 

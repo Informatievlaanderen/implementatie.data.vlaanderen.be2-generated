@@ -2,6 +2,8 @@
 
 #||# -------------------------------------  
 
+#||# command: node /usr/local/lib/pipeline/scripts/html-metadata-generator.js -i /tmp/workspace/report4/doc/implementatiemodel/grar/adres/v0.0.2/all-adres-im.jsonld -g nl -m nl -h https://implementatie.data.test-vlaanderen.be -r /doc/implementatiemodel/grar/adres/v0.0.2 -u implementatie.data.vlaanderen.be -o /tmp/workspace/report4/doc/implementatiemodel/grar/adres/v0.0.2/html/meta_adres-im_nl.json -p '#||# ' -s /tmp/workspace/src/doc/implementatiemodel/grar/adres/v0.0.2  
+
 #||# start reading  
 
 #||# done  
@@ -12,7 +14,11 @@
 
 #||# Finished  
 
+#||# Found 1 overview images in /tmp/workspace/src/doc/implementatiemodel/grar/adres/v0.0.2/site-skeleton/adres-IM  
+
 #||# start writing  
 
 #||# The file has been saved to /tmp/workspace/report4/doc/implementatiemodel/grar/adres/v0.0.2/html/meta_adres-im_nl.json  
+
+#||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/implementatiemodel/grar/adres/v0.0.2/all-adres-im.jsonld -o /tmp/reportlines  
 
