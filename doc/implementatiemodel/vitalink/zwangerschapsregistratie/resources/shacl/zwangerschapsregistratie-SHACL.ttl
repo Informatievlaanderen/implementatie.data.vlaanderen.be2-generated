@@ -17,25 +17,25 @@
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#MedischVerslagShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#ZorgverlenerShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#MedischeObservatieShape>,
+    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#ObservatiestatusShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#DataEnvelopeShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#FoetusShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#PregnancyListEnvelopeShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#AnnotatieShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#ProblemdetailShape>,
+    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#OmstandigheidShape>,
+    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingOorsprongShape>,
+    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingTypeShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#ZwangerschapstoestandShape>,
+    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#StatusZwangerschapShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#StringShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#LangStringShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#DateTimeShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UriShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#IntegerShape>,
     <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#PeriodeShape>,
-    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#IdentificatorShape>,
-    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#ObservatiestatusShape>,
-    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#OmstandigheidShape>,
-    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingOorsprongShape>,
-    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingTypeShape>,
-    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#StatusZwangerschapShape> .
+    <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#IdentificatorShape> .
 
 <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#AgentShape> a shacl:NodeShape;
   rdfs:label "Agent"@nl;
@@ -314,7 +314,12 @@
   ];
   shacl:targetClass prov:Entity .
 
-<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#ObservatiestatusShape> shacl:property [
+<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#ObservatiestatusShape> a shacl:NodeShape;
+  rdfs:label "Observatiestatus"@nl;
+  rdfs:comment "Status van een Medische Observatie, volgens de FHIR-codelijst observation-status."@nl;
+  rdfs:seeAlso <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#Observatiestatus>;
+  shacl:closed false;
+  shacl:property [
     a shacl:PropertyShape;
     rdfs:label "code"@nl;
     rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
@@ -333,9 +338,15 @@
     shacl:maxCount 1;
     shacl:name "voorkeursnaam"@nl;
     shacl:path skos:prefLabel
-  ] .
+  ];
+  shacl:targetClass skos:Concept .
 
-<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#OmstandigheidShape> shacl:property [
+<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#OmstandigheidShape> a shacl:NodeShape;
+  rdfs:label "Omstandigheid"@nl;
+  rdfs:comment "Omstandigheid waarin een Uitzondering werd aangemaakt, zoals de foutcode van de bron."@nl;
+  rdfs:seeAlso <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#Omstandigheid>;
+  shacl:closed false;
+  shacl:property [
     a shacl:PropertyShape;
     rdfs:label "code"@nl;
     rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
@@ -354,7 +365,8 @@
     shacl:maxCount 1;
     shacl:name "voorkeursnaam"@nl;
     shacl:path skos:prefLabel
-  ] .
+  ];
+  shacl:targetClass skos:Concept .
 
 <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#OrganisatieShape> a shacl:NodeShape;
   rdfs:label "Organisatie"@nl;
@@ -483,7 +495,7 @@
 
 <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#ProblemdetailShape> a shacl:NodeShape;
   rdfs:label "Problemdetail"@nl;
-  <http://purl.org/vocab/vann/usageNote> "Dit ter aanvulling van een HTTP statuscode,bijvoorbeeld bij een 400 (Bad request) statuscode om aan te geven waarom de request slecht was. Gebaseerd op <a href=\"https://www.rfc-editor.org/rfc/rfc7807\">RFC7807</a>."@nl;
+  <http://purl.org/vocab/vann/usageNote> "Dit ter aanvulling van een HTTP statuscode, bijvoorbeeld bij een 400 (Bad request) statuscode om aan te geven waarom de request slecht was. Gebaseerd op <a href=\"https://www.rfc-editor.org/rfc/rfc9457\">RFC9457</a>."@nl;
   rdfs:comment "Meer gedetailleerde beschrijving van de fout in een HTTP response."@nl;
   rdfs:seeAlso <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#Problemdetail>;
   shacl:closed false;
@@ -512,7 +524,7 @@
   ], [
     a shacl:PropertyShape;
     rdfs:label "status"@nl;
-    <http://purl.org/vocab/vann/usageNote> "Zoals beschreven in <a href=\"https://www.rfc-editor.org/rfc/rfc7231\">RFC7231</a>. Bijvoorbeeld: 404 voor \"Not Found\"."@nl;
+    <http://purl.org/vocab/vann/usageNote> "Zoals beschreven in <a href=\"https://www.rfc-editor.org/rfc/rfc9110#section-15\">RFC9110</a>. Bijvoorbeeld: 404 voor \"Not Found\"."@nl;
     rdfs:comment "HTTP foutcode."@nl;
     rdfs:seeAlso <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#Problemdetail.Status>;
     shacl:datatype xsd:integer;
@@ -545,7 +557,12 @@
   ];
   shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/generiek#Problemdetail> .
 
-<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#StatusZwangerschapShape> shacl:property [
+<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#StatusZwangerschapShape> a shacl:NodeShape;
+  rdfs:label "StatusZwangerschap"@nl;
+  rdfs:comment "Status van de Zwangerschap op het moment van de observatie, volgens de Belgische SNOMED CT-codelijst be-pregnancy-status-vs."@nl;
+  rdfs:seeAlso <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#StatusZwangerschap>;
+  shacl:closed false;
+  shacl:property [
     a shacl:PropertyShape;
     rdfs:label "code"@nl;
     rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
@@ -564,7 +581,8 @@
     shacl:maxCount 1;
     shacl:name "voorkeursnaam"@nl;
     shacl:path skos:prefLabel
-  ] .
+  ];
+  shacl:targetClass skos:Concept .
 
 <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#StringShape> a shacl:NodeShape;
   rdfs:label "String";
@@ -572,7 +590,12 @@
   shacl:closed false;
   shacl:targetClass xsd:string .
 
-<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingOorsprongShape> shacl:property [
+<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingOorsprongShape> a shacl:NodeShape;
+  rdfs:label "UitzonderingOorsprong"@nl;
+  rdfs:comment "Entiteit die een Uitzondering aangemaakt heeft."@nl;
+  rdfs:seeAlso <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingOorsprong>;
+  shacl:closed false;
+  shacl:property [
     a shacl:PropertyShape;
     rdfs:label "code"@nl;
     rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
@@ -591,7 +614,8 @@
     shacl:maxCount 1;
     shacl:name "voorkeursnaam"@nl;
     shacl:path skos:prefLabel
-  ] .
+  ];
+  shacl:targetClass skos:Concept .
 
 <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingShape> a shacl:NodeShape;
   rdfs:label "Uitzondering"@nl;
@@ -662,7 +686,12 @@
   ];
   shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/generiek#Uitzondering> .
 
-<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingTypeShape> shacl:property [
+<https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingTypeShape> a shacl:NodeShape;
+  rdfs:label "UitzonderingType"@nl;
+  rdfs:comment "Soort Uitzondering."@nl;
+  rdfs:seeAlso <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UitzonderingType>;
+  shacl:closed false;
+  shacl:property [
     a shacl:PropertyShape;
     rdfs:label "code"@nl;
     rdfs:comment "Code waarmee het concept binnen de codelijst wordt aangeduid."@nl;
@@ -681,7 +710,8 @@
     shacl:maxCount 1;
     shacl:name "voorkeursnaam"@nl;
     shacl:path skos:prefLabel
-  ] .
+  ];
+  shacl:targetClass skos:Concept .
 
 <https://implementatie.data.vlaanderen.be/doc/implementatiemodel/vitalink/zwangerschapsregistratie/v0.1.9#UriShape> a shacl:NodeShape;
   rdfs:label "Uri";

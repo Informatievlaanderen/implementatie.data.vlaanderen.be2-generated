@@ -2,25 +2,25 @@
 
 #||# -------------------------------------
 
-2026-12-10T17:39:54.446Z info: [ConnectorConverterHandler]: Ignoring hidden connector (Model:implementatiemodel_zwangerschapsregistratie:OSLO-Generiek:Gemeente:(Gemeente -> Object))
+2026-12-18T15:31:00.994Z info: [ConnectorConverterHandler]: Ignoring hidden connector (Model:implementatiemodel_zwangerschapsregistratie:OSLO-Generiek:Gemeente:(Gemeente -> Object))
 
-2026-12-10T17:39:54.448Z info: [ConnectorConverterHandler]: Ignoring hidden connector (Model:implementatiemodel_zwangerschapsregistratie:OSLO-Generiek:FormeelKader:(FormeelKader -> Object))
+2026-12-18T15:31:00.995Z info: [ConnectorConverterHandler]: Ignoring hidden connector (Model:implementatiemodel_zwangerschapsregistratie:OSLO-Generiek:FormeelKader:(FormeelKader -> Object))
 
-2026-12-10T17:39:54.452Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Gezondheidstoestand:Zwangerschap:(Zwangerschap -> Zwangerschapstoestand) is not an association with a source role. Ignoring this connector.
+2026-12-18T15:31:00.999Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Gezondheidstoestand:Zwangerschap:(Zwangerschap -> Zwangerschapstoestand) is not an association with a source role. Ignoring this connector.
 
-2026-12-10T17:39:54.453Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Persoon:Persoon:(Persoon -> Organisatie) is not an association with a source role. Ignoring this connector.
+2026-12-18T15:31:01.000Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Persoon:Persoon:(Persoon -> Organisatie) is not an association with a source role. Ignoring this connector.
 
-2026-12-10T17:39:54.453Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Persoon:Persoon:(Persoon -> Agent) is not an association with a source role. Ignoring this connector.
+2026-12-18T15:31:01.000Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Persoon:Persoon:(Persoon -> Agent) is not an association with a source role. Ignoring this connector.
 
-2026-12-10T17:39:54.453Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Organisatie:Organisatie:(Organisatie -> Agent) is not an association with a source role. Ignoring this connector.
+2026-12-18T15:31:01.000Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Organisatie:Organisatie:(Organisatie -> Agent) is not an association with a source role. Ignoring this connector.
 
-2026-12-10T17:39:54.453Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Gezondheidstoestand:Zorgverlener:(Zorgverlener -> Agent) is not an association with a source role. Ignoring this connector.
+2026-12-18T15:31:01.000Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Gezondheidstoestand:Zorgverlener:(Zorgverlener -> Agent) is not an association with a source role. Ignoring this connector.
 
-2026-12-10T17:39:54.453Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Gezondheidstoestand:Zorgverlener:(Zorgverlener -> Organisatie) is not an association with a source role. Ignoring this connector.
+2026-12-18T15:31:01.000Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:OSLO-Gezondheidstoestand:Zorgverlener:(Zorgverlener -> Organisatie) is not an association with a source role. Ignoring this connector.
 
-2026-12-10T17:39:54.453Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:Zwangerschapsregistratie:PregnancyListEnvelope:(PregnancyListEnvelope -> DataEnvelope) is not an association with a source role. Ignoring this connector.
+2026-12-18T15:31:01.001Z info: Connector Model:implementatiemodel_zwangerschapsregistratie:Zwangerschapsregistratie:PregnancyListEnvelope:(PregnancyListEnvelope -> DataEnvelope) is not an association with a source role. Ignoring this connector.
 
-2026-12-10T17:39:54.454Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
+2026-12-18T15:31:01.002Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
 
 #||# -------------------------------------
 
