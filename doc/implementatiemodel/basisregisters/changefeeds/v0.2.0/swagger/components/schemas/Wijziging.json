@@ -1,0 +1,63 @@
+{
+  "title": "Wijziging",
+  "type": "object",
+  "description": "De inhoud van de wijziging van een data element uit een basisregister.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Wijziging)",
+      "pattern": "^Wijziging$",
+      "default": "Wijziging"
+    },
+    "objectid": {
+      "$ref": "#/components/schemas/Wijziging.objectid"
+    },
+    "naamruimte": {
+      "$ref": "#/components/schemas/Wijziging.naamruimte"
+    },
+    "versieId": {
+      "$ref": "#/components/schemas/Wijziging.versieId"
+    },
+    "nisCodes": {
+      "type": "array",
+      "description": "De gemeente NIS codes die relevant zijn voor het event. Gebruikers kunnen deze codes gebruiken om events te filteren op basis van NIS code. Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/Wijziging.nisCodes"
+      },
+      "minItems": 1
+    },
+    "invloedOpHuidigeToestand": {
+      "$ref": "#/components/schemas/Wijziging.invloedOpHuidigeToestand"
+    },
+    "reden": {
+      "$ref": "#/components/schemas/Wijziging.reden"
+    },
+    "correctieCategorie": {
+      "$ref": "#/components/schemas/Wijziging.correctieCategorie"
+    },
+    "attribuut": {
+      "type": "array",
+      "description": "Attributen die gewijzigd werden binnen de authentieke bron. Lijst van Attribuutswijziging items.",
+      "items": {
+        "$ref": "#/components/schemas/Attribuutswijziging"
+      },
+      "minItems": 1
+    },
+    "correctie": {
+      "$ref": "#/components/schemas/Correctie"
+    },
+    "transformatie": {
+      "$ref": "#/components/schemas/Transformatie"
+    }
+  },
+  "required": [
+    "@type",
+    "objectid",
+    "naamruimte",
+    "versieId"
+  ]
+}

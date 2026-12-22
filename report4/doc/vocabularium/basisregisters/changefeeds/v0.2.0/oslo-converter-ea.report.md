@@ -4,19 +4,19 @@
 
 #||# command: oslo-converter-ea --umlFile OSLO-CloudEventsLD.eap --diagramName Basisregisters-Changefeeds --outputFile basisregisters-changefeeds.jsonld --specificationType Vocabulary --versionId doc/vocabularium/basisregisters/changefeeds/v0.2.0 --baseUri https://implementatie.data.vlaanderen.be --debug true --publicationEnvironment https://implementatie.data.test-vlaanderen.be/
 
-2026-12-22T09:34:22.788Z info: Connector Model:CloudEvents:CloudEvent:(CloudEvent -> Literal) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:49:57.798Z info: Connector Model:CloudEvents:CloudEvent:(CloudEvent -> Literal) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:34:22.790Z info: Connector Model:Basisregisters-Changefeeds:Wijzigingsevent:(Wijzigingsevent -> CloudEvent) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:49:57.800Z info: Connector Model:Basisregisters-Changefeeds:Wijzigingsevent:(Wijzigingsevent -> CloudEvent) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:34:22.791Z info: Connector Model:Basisregisters-Changefeeds:Wijziging:(Wijziging -> Attribuutswijziging) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:49:57.801Z info: Connector Model:Basisregisters-Changefeeds:Wijziging:(Wijziging -> Attribuutswijziging) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:34:22.791Z info: Connector Model:RDF:JSON:(JSON -> Literal) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:49:57.801Z info: Connector Model:RDF:JSON:(JSON -> Literal) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:34:22.791Z info: Connector Model:Basisregisters-Changefeeds:Wijziging:(Wijziging -> Correctie) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:49:57.801Z info: Connector Model:Basisregisters-Changefeeds:Wijziging:(Wijziging -> Correctie) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:34:22.791Z info: Connector Model:Basisregisters-Changefeeds:Wijziging:(Wijziging -> Transformatie) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:49:57.801Z info: Connector Model:Basisregisters-Changefeeds:Wijziging:(Wijziging -> Transformatie) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:34:22.792Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
+2026-12-22T09:49:57.802Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
 
 #||# -------------------------------------
 

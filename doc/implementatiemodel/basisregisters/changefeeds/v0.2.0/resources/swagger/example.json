@@ -215,7 +215,7 @@
     },
     "/id/Wijzigingsevent/{id}": {
       "get": {
-        "summary": "Een neerslag van het plaatsvinden van een event.",
+        "summary": "Een neerslag van het plaatsvinden van een event in een basisregister.",
         "operationId": "WijzigingseventGET",
         "parameters": [
           {
@@ -413,16 +413,16 @@
         }
       }
     },
-    "/id/GRARWijziging/{id}": {
+    "/id/Wijziging/{id}": {
       "get": {
         "summary": "De inhoud van de wijziging van een data element uit een basisregister.",
-        "operationId": "GRARWijzigingGET",
+        "operationId": "WijzigingGET",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
-            "description": "Identificator van een GRARWijziging object.",
+            "description": "Identificator van een Wijziging object.",
             "schema": {
               "type": "string"
             }
@@ -430,33 +430,33 @@
         ],
         "responses": {
           "200": {
-            "description": "GRARWijziging object gevonden.",
+            "description": "Wijziging object gevonden.",
             "content": {
               "application/ld+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GRARWijziging"
+                  "$ref": "#/components/schemas/Wijziging"
                 }
               }
             },
             "links": {
-              "GRARWijziging.attribuut": {
-                "operationId": "GRARWijzigingGET",
+              "Wijziging.attribuut": {
+                "operationId": "WijzigingGET",
                 "parameters": {
-                  "id": "$response.body#/GRARWijziging.attribuut/@id"
+                  "id": "$response.body#/Wijziging.attribuut/@id"
                 },
                 "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Attribuutswijziging` op te halen."
               },
-              "GRARWijziging.correctie": {
-                "operationId": "GRARWijzigingGET",
+              "Wijziging.correctie": {
+                "operationId": "WijzigingGET",
                 "parameters": {
-                  "id": "$response.body#/GRARWijziging.correctie/@id"
+                  "id": "$response.body#/Wijziging.correctie/@id"
                 },
                 "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Correctie` op te halen."
               },
-              "GRARWijziging.transformatie": {
-                "operationId": "GRARWijzigingGET",
+              "Wijziging.transformatie": {
+                "operationId": "WijzigingGET",
                 "parameters": {
-                  "id": "$response.body#/GRARWijziging.transformatie/@id"
+                  "id": "$response.body#/Wijziging.transformatie/@id"
                 },
                 "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Transformatie` op te halen."
               }
@@ -473,7 +473,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -492,7 +492,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -511,7 +511,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -530,7 +530,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -549,7 +549,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -568,7 +568,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -587,7 +587,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -606,7 +606,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -625,7 +625,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -1647,7 +1647,7 @@
       "Wijzigingsevent": {
         "title": "Wijzigingsevent",
         "type": "object",
-        "description": "Een neerslag van het plaatsvinden van een event.",
+        "description": "Een neerslag van het plaatsvinden van een event in een basisregister.",
         "properties": {
           "@id": {
             "type": "string",
@@ -1703,44 +1703,44 @@
           "type"
         ]
       },
-      "GRARWijziging.objectid": {
-        "title": "GRARWijziging.objectid",
+      "Wijziging.objectid": {
+        "title": "Wijziging.objectid",
         "description": "String gebruikt om het object uniek te identificeren binnen de naamruimte.",
         "type": "string"
       },
-      "GRARWijziging.naamruimte": {
-        "title": "GRARWijziging.naamruimte",
+      "Wijziging.naamruimte": {
+        "title": "Wijziging.naamruimte",
         "description": "String die toegvoegd wordt aan de lokaleidentificator om deze globaal uniek te maken. Laat toe om objecten met dezelfde identificator maar van verschillend type en/of afkomstig uit verschillende domeinen uiteen te houden. In praktijk bijvoorbeeld een URI samengesteld uit betekenisvolle elementen zoals een domeinnaam, type en concept (bijvoorbeeld: https://data.vlaanderen.be/id/adres/).",
         "type": "string",
         "format": "uri"
       },
-      "GRARWijziging.versieId": {
-        "title": "GRARWijziging.versieId",
+      "Wijziging.versieId": {
+        "title": "Wijziging.versieId",
         "description": "Identificator van de specifieke versie van een object.",
         "type": "string"
       },
-      "GRARWijziging.nisCodes": {
-        "title": "GRARWijziging.nisCodes",
+      "Wijziging.nisCodes": {
+        "title": "Wijziging.nisCodes",
         "description": "De gemeente NIS codes die relevant zijn voor het event. Gebruikers kunnen deze codes gebruiken om events te filteren op basis van NIS code.",
         "type": "string"
       },
-      "GRARWijziging.invloedOpHuidigeToestand": {
-        "title": "GRARWijziging.invloedOpHuidigeToestand",
+      "Wijziging.invloedOpHuidigeToestand": {
+        "title": "Wijziging.invloedOpHuidigeToestand",
         "description": "Geeft aan of de correctie de huidige toestand van het object beïnvloedt. Indien waar, werkt u uw lokale kopie bij, indien onwaar moet enkel de historiek aangepast worden. Wie enkel de huidige toestand bijhoudt kan bij onwaar zo'n event negeren.",
         "type": "boolean"
       },
-      "GRARWijziging.reden": {
-        "title": "GRARWijziging.reden",
+      "Wijziging.reden": {
+        "title": "Wijziging.reden",
         "description": "De reden waarom een wijziging nodig was.",
         "type": "string"
       },
-      "GRARWijziging.correctieCategorie": {
-        "title": "GRARWijziging.correctieCategorie",
+      "Wijziging.correctieCategorie": {
+        "title": "Wijziging.correctieCategorie",
         "description": "Het soort correctie event. Bijvoorbeeld: gemistEvent, inhoudCorrectie.",
         "type": "string"
       },
-      "GRARWijziging": {
-        "title": "GRARWijziging",
+      "Wijziging": {
+        "title": "Wijziging",
         "type": "object",
         "description": "De inhoud van de wijziging van een data element uit een basisregister.",
         "properties": {
@@ -1750,35 +1750,35 @@
           },
           "@type": {
             "type": "string",
-            "description": "Object type (klasse GRARWijziging)",
-            "pattern": "^GRARWijziging$",
-            "default": "GRARWijziging"
+            "description": "Object type (klasse Wijziging)",
+            "pattern": "^Wijziging$",
+            "default": "Wijziging"
           },
           "objectid": {
-            "$ref": "#/components/schemas/GRARWijziging.objectid"
+            "$ref": "#/components/schemas/Wijziging.objectid"
           },
           "naamruimte": {
-            "$ref": "#/components/schemas/GRARWijziging.naamruimte"
+            "$ref": "#/components/schemas/Wijziging.naamruimte"
           },
           "versieId": {
-            "$ref": "#/components/schemas/GRARWijziging.versieId"
+            "$ref": "#/components/schemas/Wijziging.versieId"
           },
           "nisCodes": {
             "type": "array",
             "description": "De gemeente NIS codes die relevant zijn voor het event. Gebruikers kunnen deze codes gebruiken om events te filteren op basis van NIS code. Lijst van String items.",
             "items": {
-              "$ref": "#/components/schemas/GRARWijziging.nisCodes"
+              "$ref": "#/components/schemas/Wijziging.nisCodes"
             },
             "minItems": 1
           },
           "invloedOpHuidigeToestand": {
-            "$ref": "#/components/schemas/GRARWijziging.invloedOpHuidigeToestand"
+            "$ref": "#/components/schemas/Wijziging.invloedOpHuidigeToestand"
           },
           "reden": {
-            "$ref": "#/components/schemas/GRARWijziging.reden"
+            "$ref": "#/components/schemas/Wijziging.reden"
           },
           "correctieCategorie": {
-            "$ref": "#/components/schemas/GRARWijziging.correctieCategorie"
+            "$ref": "#/components/schemas/Wijziging.correctieCategorie"
           },
           "attribuut": {
             "type": "array",
