@@ -4,9 +4,9 @@
 
 #||# command: oslo-converter-ea --umlFile OSLO-CloudEventsLD.eap --diagramName CloudEvents --outputFile cloudeventsld.jsonld --specificationType ApplicationProfile --versionId doc/implementatiemodel/cloudeventsld/v0.2.0 --baseUri https://implementatie.data.vlaanderen.be --debug true --publicationEnvironment https://implementatie.data.test-vlaanderen.be/
 
-2026-12-22T09:49:53.212Z info: Connector Model:CloudEvents:CloudEvent:(CloudEvent -> Literal) is not an association with a source role. Ignoring this connector.
+2026-12-22T10:06:29.020Z info: Connector Model:CloudEvents:CloudEvent:(CloudEvent -> Literal) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:49:53.214Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
+2026-12-22T10:06:29.023Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
 
 #||# -------------------------------------
 
