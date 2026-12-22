@@ -215,7 +215,7 @@
     },
     "/id/Wijzigingsevent/{id}": {
       "get": {
-        "summary": "Een neerslag van het plaatsvinden van een event.",
+        "summary": "Een neerslag van het plaatsvinden van een event in een basisregister.",
         "operationId": "WijzigingseventGET",
         "parameters": [
           {
@@ -413,16 +413,16 @@
         }
       }
     },
-    "/id/GRARWijziging/{id}": {
+    "/id/Wijziging/{id}": {
       "get": {
         "summary": "De inhoud van de wijziging van een data element uit een basisregister.",
-        "operationId": "GRARWijzigingGET",
+        "operationId": "WijzigingGET",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
-            "description": "Identificator van een GRARWijziging object.",
+            "description": "Identificator van een Wijziging object.",
             "schema": {
               "type": "string"
             }
@@ -430,21 +430,35 @@
         ],
         "responses": {
           "200": {
-            "description": "GRARWijziging object gevonden.",
+            "description": "Wijziging object gevonden.",
             "content": {
               "application/ld+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GRARWijziging"
+                  "$ref": "#/components/schemas/Wijziging"
                 }
               }
             },
             "links": {
-              "GRARWijziging.attributen": {
-                "operationId": "GRARWijzigingGET",
+              "Wijziging.attribuut": {
+                "operationId": "WijzigingGET",
                 "parameters": {
-                  "id": "$response.body#/GRARWijziging.attributen/@id"
+                  "id": "$response.body#/Wijziging.attribuut/@id"
                 },
                 "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Attribuutswijziging` op te halen."
+              },
+              "Wijziging.correctie": {
+                "operationId": "WijzigingGET",
+                "parameters": {
+                  "id": "$response.body#/Wijziging.correctie/@id"
+                },
+                "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Correctie` op te halen."
+              },
+              "Wijziging.transformatie": {
+                "operationId": "WijzigingGET",
+                "parameters": {
+                  "id": "$response.body#/Wijziging.transformatie/@id"
+                },
+                "description": "De waarde van het attribuut `@id` kan gebruikt worden om het gerefereerde object van het type `Transformatie` op te halen."
               }
             }
           },
@@ -459,7 +473,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -478,7 +492,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -497,7 +511,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -516,7 +530,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -535,7 +549,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -554,7 +568,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -573,7 +587,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -592,7 +606,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -611,7 +625,7 @@
             },
             "links": {
               "Problemdetail.type": {
-                "operationId": "GRARWijzigingGET",
+                "operationId": "WijzigingGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -813,6 +827,606 @@
             "links": {
               "Problemdetail.type": {
                 "operationId": "AttribuutswijzigingGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/id/JSON/{id}": {
+      "get": {
+        "summary": "Datatype van RDF Literals met een JSON inhoud.",
+        "operationId": "JSONGET",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificator van een JSON object.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON object gevonden.",
+            "content": {
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JSON"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data supplied.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid authorization.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "403": {
+            "description": "Authentication failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "412": {
+            "description": "Pre-condition failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected Server Error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "JSONGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/id/Correctie/{id}": {
+      "get": {
+        "summary": "De identificatie van het object dat gecorrigeerd werd in het event.",
+        "operationId": "CorrectieGET",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificator van een Correctie object.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correctie object gevonden.",
+            "content": {
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Correctie"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data supplied.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid authorization.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "403": {
+            "description": "Authentication failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "412": {
+            "description": "Pre-condition failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected Server Error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "CorrectieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/id/Transformatie/{id}": {
+      "get": {
+        "summary": "De heridentificatie van een bestaand object.",
+        "operationId": "TransformatieGET",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificator van een Transformatie object.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transformatie object gevonden.",
+            "content": {
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transformatie"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data supplied.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid authorization.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "403": {
+            "description": "Authentication failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "412": {
+            "description": "Pre-condition failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected Server Error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
+                "parameters": {
+                  "type": "$response.body#/type"
+                },
+                "description": "De waarde van het attribuut `type` kan gebruikt worden om het gerefereerde object van het type `Problemdetail` op te halen."
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problemdetail"
+                }
+              }
+            },
+            "links": {
+              "Problemdetail.type": {
+                "operationId": "TransformatieGET",
                 "parameters": {
                   "type": "$response.body#/type"
                 },
@@ -1033,7 +1647,7 @@
       "Wijzigingsevent": {
         "title": "Wijzigingsevent",
         "type": "object",
-        "description": "Een neerslag van het plaatsvinden van een event.",
+        "description": "Een neerslag van het plaatsvinden van een event in een basisregister.",
         "properties": {
           "@id": {
             "type": "string",
@@ -1089,29 +1703,44 @@
           "type"
         ]
       },
-      "GRARWijziging.objectid": {
-        "title": "GRARWijziging.objectid",
+      "Wijziging.objectid": {
+        "title": "Wijziging.objectid",
         "description": "String gebruikt om het object uniek te identificeren binnen de naamruimte.",
         "type": "string"
       },
-      "GRARWijziging.naamruimte": {
-        "title": "GRARWijziging.naamruimte",
+      "Wijziging.naamruimte": {
+        "title": "Wijziging.naamruimte",
         "description": "String die toegvoegd wordt aan de lokaleidentificator om deze globaal uniek te maken. Laat toe om objecten met dezelfde identificator maar van verschillend type en/of afkomstig uit verschillende domeinen uiteen te houden. In praktijk bijvoorbeeld een URI samengesteld uit betekenisvolle elementen zoals een domeinnaam, type en concept (bijvoorbeeld: https://data.vlaanderen.be/id/adres/).",
         "type": "string",
         "format": "uri"
       },
-      "GRARWijziging.versieId": {
-        "title": "GRARWijziging.versieId",
+      "Wijziging.versieId": {
+        "title": "Wijziging.versieId",
         "description": "Identificator van de specifieke versie van een object.",
         "type": "string"
       },
-      "GRARWijziging.nisCodes": {
-        "title": "GRARWijziging.nisCodes",
+      "Wijziging.nisCodes": {
+        "title": "Wijziging.nisCodes",
         "description": "De gemeente NIS codes die relevant zijn voor het event. Gebruikers kunnen deze codes gebruiken om events te filteren op basis van NIS code.",
         "type": "string"
       },
-      "GRARWijziging": {
-        "title": "GRARWijziging",
+      "Wijziging.invloedOpHuidigeToestand": {
+        "title": "Wijziging.invloedOpHuidigeToestand",
+        "description": "Geeft aan of de correctie de huidige toestand van het object beïnvloedt. Indien waar, werkt u uw lokale kopie bij, indien onwaar moet enkel de historiek aangepast worden. Wie enkel de huidige toestand bijhoudt kan bij onwaar zo'n event negeren.",
+        "type": "boolean"
+      },
+      "Wijziging.reden": {
+        "title": "Wijziging.reden",
+        "description": "De reden waarom een wijziging nodig was.",
+        "type": "string"
+      },
+      "Wijziging.correctieCategorie": {
+        "title": "Wijziging.correctieCategorie",
+        "description": "Het soort correctie event. Bijvoorbeeld: gemistEvent, inhoudCorrectie.",
+        "type": "string"
+      },
+      "Wijziging": {
+        "title": "Wijziging",
         "type": "object",
         "description": "De inhoud van de wijziging van een data element uit een basisregister.",
         "properties": {
@@ -1121,34 +1750,49 @@
           },
           "@type": {
             "type": "string",
-            "description": "Object type (klasse GRARWijziging)",
-            "pattern": "^GRARWijziging$",
-            "default": "GRARWijziging"
+            "description": "Object type (klasse Wijziging)",
+            "pattern": "^Wijziging$",
+            "default": "Wijziging"
           },
           "objectid": {
-            "$ref": "#/components/schemas/GRARWijziging.objectid"
+            "$ref": "#/components/schemas/Wijziging.objectid"
           },
           "naamruimte": {
-            "$ref": "#/components/schemas/GRARWijziging.naamruimte"
+            "$ref": "#/components/schemas/Wijziging.naamruimte"
           },
           "versieId": {
-            "$ref": "#/components/schemas/GRARWijziging.versieId"
+            "$ref": "#/components/schemas/Wijziging.versieId"
           },
           "nisCodes": {
             "type": "array",
             "description": "De gemeente NIS codes die relevant zijn voor het event. Gebruikers kunnen deze codes gebruiken om events te filteren op basis van NIS code. Lijst van String items.",
             "items": {
-              "$ref": "#/components/schemas/GRARWijziging.nisCodes"
+              "$ref": "#/components/schemas/Wijziging.nisCodes"
             },
             "minItems": 1
           },
-          "attributen": {
+          "invloedOpHuidigeToestand": {
+            "$ref": "#/components/schemas/Wijziging.invloedOpHuidigeToestand"
+          },
+          "reden": {
+            "$ref": "#/components/schemas/Wijziging.reden"
+          },
+          "correctieCategorie": {
+            "$ref": "#/components/schemas/Wijziging.correctieCategorie"
+          },
+          "attribuut": {
             "type": "array",
             "description": "Attributen die gewijzigd werden binnen de authentieke bron. Lijst van Attribuutswijziging items.",
             "items": {
               "$ref": "#/components/schemas/Attribuutswijziging"
             },
             "minItems": 1
+          },
+          "correctie": {
+            "$ref": "#/components/schemas/Correctie"
+          },
+          "transformatie": {
+            "$ref": "#/components/schemas/Transformatie"
           }
         },
         "required": [
@@ -1158,9 +1802,14 @@
           "versieId"
         ]
       },
+      "Attribuutswijziging.foutieveWaarde": {
+        "title": "Attribuutswijziging.foutieveWaarde",
+        "description": "De foutieve waarde die het attribuut had voor de wijziging.",
+        "type": "string"
+      },
       "Attribuutswijziging.naam": {
         "title": "Attribuutswijziging.naam",
-        "description": "De naam van het attribuut in het gewijzigde object. De naam komt steeds overeen met het OSLO implementatiemodel, waarbij een punt de niveaus aangeeft. Bijvoorbeeld: positie.geometrie komt uit de klasse Positie met attribuut geometrie.",
+        "description": "De naam van het attribuut dat werd gewijzigd.",
         "type": "string"
       },
       "Attribuutswijziging.oudeWaarde": {
@@ -1188,6 +1837,9 @@
             "pattern": "^Attribuutswijziging$",
             "default": "Attribuutswijziging"
           },
+          "foutieveWaarde": {
+            "$ref": "#/components/schemas/Attribuutswijziging.foutieveWaarde"
+          },
           "naam": {
             "$ref": "#/components/schemas/Attribuutswijziging.naam"
           },
@@ -1200,9 +1852,87 @@
         },
         "required": [
           "@type",
+          "foutieveWaarde",
           "naam",
           "oudeWaarde",
           "nieuweWaarde"
+        ]
+      },
+      "Correctie.corrigeertId": {
+        "title": "Correctie.corrigeertId",
+        "description": "De feedpositie van het foutieve event.",
+        "type": "string"
+      },
+      "Correctie.corrigeertTijdstip": {
+        "title": "Correctie.corrigeertTijdstip",
+        "description": "Het tijdstip waarop het gemiste event had moeten plaatsvinden, of het tijdstip van het foutieve event. Dit is de versieId die het object toen kreeg.",
+        "type": "string"
+      },
+      "Correctie": {
+        "title": "Correctie",
+        "type": "object",
+        "description": "De identificatie van het object dat gecorrigeerd werd in het event.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Correctie)",
+            "pattern": "^Correctie$",
+            "default": "Correctie"
+          },
+          "corrigeertId": {
+            "$ref": "#/components/schemas/Correctie.corrigeertId"
+          },
+          "corrigeertTijdstip": {
+            "$ref": "#/components/schemas/Correctie.corrigeertTijdstip"
+          }
+        },
+        "required": [
+          "@type",
+          "corrigeertId"
+        ]
+      },
+      "Transformatie.vanId": {
+        "title": "Transformatie.vanId",
+        "description": "De oude identificator van het object.",
+        "type": "string",
+        "format": "uri"
+      },
+      "Transformatie.naarId": {
+        "title": "Transformatie.naarId",
+        "description": "De nieuwe identificator van het object.",
+        "type": "string",
+        "format": "uri"
+      },
+      "Transformatie": {
+        "title": "Transformatie",
+        "type": "object",
+        "description": "De heridentificatie van een bestaand object.",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "@type": {
+            "type": "string",
+            "description": "Object type (klasse Transformatie)",
+            "pattern": "^Transformatie$",
+            "default": "Transformatie"
+          },
+          "vanId": {
+            "$ref": "#/components/schemas/Transformatie.vanId"
+          },
+          "naarId": {
+            "$ref": "#/components/schemas/Transformatie.naarId"
+          }
+        },
+        "required": [
+          "@type",
+          "vanId",
+          "naarId"
         ]
       }
     }

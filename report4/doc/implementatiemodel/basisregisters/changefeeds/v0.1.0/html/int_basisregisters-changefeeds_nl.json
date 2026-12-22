@@ -25,6 +25,36 @@
       "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
       "properties": [
         {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#foutieveWaarde",
+          "vocabularyLabel": {
+            "nl": "foutieveWaarde"
+          },
+          "applicationProfileLabel": {
+            "nl": "foutieveWaarde"
+          },
+          "vocabularyDefinition": {
+            "nl": "De foutieve waarde die het attribuut had voor de wijziging."
+          },
+          "applicationProfileDefinition": {
+            "nl": "De foutieve waarde die het attribuut had voor de wijziging."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Attribuutswijziging",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#string",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "String"
+            },
+            "applicationProfileLabel": {
+              "nl": "String"
+            }
+          },
+          "minCount": "1",
+          "maxCount": "1"
+        },
+        {
           "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#naam",
           "vocabularyLabel": {
             "nl": "naam"
@@ -33,16 +63,10 @@
             "nl": "naam"
           },
           "vocabularyDefinition": {
-            "nl": "De naam van het attribuut in het gewijzigde object."
+            "nl": "De naam van het attribuut dat werd gewijzigd."
           },
           "applicationProfileDefinition": {
-            "nl": "De naam van het attribuut in het gewijzigde object."
-          },
-          "vocabularyUsageNote": {
-            "nl": "De naam komt steeds overeen met het OSLO implementatiemodel, waarbij een punt de niveaus aangeeft. Bijvoorbeeld: positie.geometrie komt uit de klasse Positie met attribuut geometrie."
-          },
-          "applicationProfileUsageNote": {
-            "nl": "De naam komt steeds overeen met het OSLO implementatiemodel, waarbij een punt de niveaus aangeeft. Bijvoorbeeld: positie.geometrie komt uit de klasse Positie met attribuut geometrie."
+            "nl": "De naam van het attribuut dat werd gewijzigd."
           },
           "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
           "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
@@ -418,18 +442,117 @@
       ]
     },
     {
-      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging",
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie",
       "vocabularyLabel": {
-        "nl": "GRARWijziging"
+        "nl": "Correctie"
       },
       "applicationProfileLabel": {
-        "nl": "GRARWijziging"
+        "nl": "Correctie"
       },
       "vocabularyDefinition": {
-        "nl": "De inhoud van de wijziging van een data element uit een basisregister."
+        "nl": "De identificatie van het object dat gecorrigeerd werd in het event."
       },
       "applicationProfileDefinition": {
-        "nl": "De inhoud van de wijziging van een data element uit een basisregister."
+        "nl": "De identificatie van het object dat gecorrigeerd werd in het event."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "properties": [
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#corrigeertId",
+          "vocabularyLabel": {
+            "nl": "corrigeertId"
+          },
+          "applicationProfileLabel": {
+            "nl": "corrigeertId"
+          },
+          "vocabularyDefinition": {
+            "nl": "De feedpositie van het foutieve event."
+          },
+          "applicationProfileDefinition": {
+            "nl": "De feedpositie van het foutieve event."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#string",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "String"
+            },
+            "applicationProfileLabel": {
+              "nl": "String"
+            }
+          },
+          "minCount": "1",
+          "maxCount": "1"
+        },
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#corrigeertTijdstip",
+          "vocabularyLabel": {
+            "nl": "corrigeertTijdstip"
+          },
+          "applicationProfileLabel": {
+            "nl": "corrigeertTijdstip"
+          },
+          "vocabularyDefinition": {
+            "nl": "Het tijdstip waarop het gemiste event had moeten plaatsvinden, of het tijdstip van het foutieve event."
+          },
+          "applicationProfileDefinition": {
+            "nl": "Het tijdstip waarop het gemiste event had moeten plaatsvinden, of het tijdstip van het foutieve event."
+          },
+          "vocabularyUsageNote": {
+            "nl": "Dit is de versieId die het object toen kreeg."
+          },
+          "applicationProfileUsageNote": {
+            "nl": "Dit is de versieId die het object toen kreeg."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#string",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "String"
+            },
+            "applicationProfileLabel": {
+              "nl": "String"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "1"
+        }
+      ]
+    },
+    {
+      "id": "http://www.w3.org/2000/01/rdf-schema#Literal",
+      "vocabularyLabel": {
+        "nl": "Literal"
+      },
+      "applicationProfileLabel": {
+        "nl": "Inhoud"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Informatie over het event."
+      },
+      "applicationProfileUsageNote": {
+        "nl": "Abstracte klasse die steeds voor elk gebruik vervangen moet worden door de effectieve inhoud, bijvoorbeeld: een andere klasse of een primitief datatype. Gebruikers moeten de inhoud steeds parsen volgens de waarde van het datacontenttype veld en valideren volgens het schema voorzien in het dataschema veld."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus"
+    },
+    {
+      "id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+      "vocabularyLabel": {
+        "nl": "JSON"
+      },
+      "applicationProfileLabel": {
+        "nl": "JSON"
+      },
+      "applicationProfileDefinition": {
+        "nl": "Datatype van RDF Literals met een JSON inhoud."
       },
       "parents": [
         {
@@ -442,16 +565,112 @@
           }
         }
       ],
+      "scope": "https://data.vlaanderen.be/id/concept/scope/External",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie",
+      "vocabularyLabel": {
+        "nl": "Transformatie"
+      },
+      "applicationProfileLabel": {
+        "nl": "Transformatie"
+      },
+      "vocabularyDefinition": {
+        "nl": "De heridentificatie van een bestaand object."
+      },
+      "applicationProfileDefinition": {
+        "nl": "De heridentificatie van een bestaand object."
+      },
       "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
       "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
       "properties": [
         {
-          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#attributen",
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#naarId",
           "vocabularyLabel": {
-            "nl": "attributen"
+            "nl": "naarId"
           },
           "applicationProfileLabel": {
-            "nl": "attributen"
+            "nl": "naarId"
+          },
+          "vocabularyDefinition": {
+            "nl": "De nieuwe identificator van het object."
+          },
+          "applicationProfileDefinition": {
+            "nl": "De nieuwe identificator van het object."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "URI"
+            },
+            "applicationProfileLabel": {
+              "nl": "URI"
+            }
+          },
+          "minCount": "1",
+          "maxCount": "1"
+        },
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#vanId",
+          "vocabularyLabel": {
+            "nl": "vanId"
+          },
+          "applicationProfileLabel": {
+            "nl": "vanId"
+          },
+          "vocabularyDefinition": {
+            "nl": "De oude identificator van het object."
+          },
+          "applicationProfileDefinition": {
+            "nl": "De oude identificator van het object."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "URI"
+            },
+            "applicationProfileLabel": {
+              "nl": "URI"
+            }
+          },
+          "minCount": "1",
+          "maxCount": "1"
+        }
+      ]
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+      "vocabularyLabel": {
+        "nl": "Wijziging"
+      },
+      "applicationProfileLabel": {
+        "nl": "Wijziging"
+      },
+      "vocabularyDefinition": {
+        "nl": "De inhoud van de wijziging van een data element uit een basisregister."
+      },
+      "applicationProfileDefinition": {
+        "nl": "De inhoud van de wijziging van een data element uit een basisregister."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "properties": [
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#attribuut",
+          "vocabularyLabel": {
+            "nl": "attribuut"
+          },
+          "applicationProfileLabel": {
+            "nl": "attribuut"
           },
           "vocabularyDefinition": {
             "nl": "Attributen die gewijzigd werden binnen de authentieke bron."
@@ -461,7 +680,7 @@
           },
           "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
           "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
           "range": {
             "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Attribuutswijziging",
             "listedInDocument": true,
@@ -474,6 +693,108 @@
           },
           "minCount": "0",
           "maxCount": "*"
+        },
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#correctie",
+          "vocabularyLabel": {
+            "nl": "correctie"
+          },
+          "applicationProfileLabel": {
+            "nl": "correctie"
+          },
+          "vocabularyDefinition": {
+            "nl": "Verwijst naar de identificatie van het gecorrigeerde object."
+          },
+          "applicationProfileDefinition": {
+            "nl": "Verwijst naar de identificatie van het gecorrigeerde object."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+          "range": {
+            "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Correctie"
+            },
+            "applicationProfileLabel": {
+              "nl": "Correctie"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "1"
+        },
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#correctieCategorie",
+          "vocabularyLabel": {
+            "nl": "correctieCategorie"
+          },
+          "applicationProfileLabel": {
+            "nl": "correctieCategorie"
+          },
+          "vocabularyDefinition": {
+            "nl": "Het soort correctie event."
+          },
+          "applicationProfileDefinition": {
+            "nl": "Het soort correctie event."
+          },
+          "vocabularyUsageNote": {
+            "nl": "Bijvoorbeeld: gemistEvent, inhoudCorrectie."
+          },
+          "applicationProfileUsageNote": {
+            "nl": "Bijvoorbeeld: gemistEvent, inhoudCorrectie."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#string",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "String"
+            },
+            "applicationProfileLabel": {
+              "nl": "String"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "1"
+        },
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#invloedOpHuidigeToestand",
+          "vocabularyLabel": {
+            "nl": "invloedOpHuidigeToestand"
+          },
+          "applicationProfileLabel": {
+            "nl": "invloedOpHuidigeToestand"
+          },
+          "vocabularyDefinition": {
+            "nl": "Geeft aan of de correctie de huidige toestand van het object beïnvloedt."
+          },
+          "applicationProfileDefinition": {
+            "nl": "Geeft aan of de correctie de huidige toestand van het object beïnvloedt."
+          },
+          "vocabularyUsageNote": {
+            "nl": "Indien waar, werkt u uw lokale kopie bij, indien onwaar moet enkel de historiek aangepast worden. Wie enkel de huidige toestand bijhoudt kan bij onwaar zo'n event negeren."
+          },
+          "applicationProfileUsageNote": {
+            "nl": "Indien waar, werkt u uw lokale kopie bij, indien onwaar moet enkel de historiek aangepast worden. Wie enkel de huidige toestand bijhoudt kan bij onwaar zo'n event negeren."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#boolean",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "Boolean"
+            },
+            "applicationProfileLabel": {
+              "nl": "Boolean"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "1"
         },
         {
           "id": "https://data.vlaanderen.be/ns/generiek#naamruimte",
@@ -491,7 +812,7 @@
           },
           "scope": "https://data.vlaanderen.be/id/concept/scope/External",
           "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
           "range": {
             "id": "http://www.w3.org/2001/XMLSchema#anyURI",
             "listedInDocument": false,
@@ -527,7 +848,7 @@
           },
           "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
           "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
           "range": {
             "id": "http://www.w3.org/2001/XMLSchema#string",
             "listedInDocument": false,
@@ -554,7 +875,7 @@
           },
           "scope": "https://data.vlaanderen.be/id/concept/scope/External",
           "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
           "range": {
             "id": "http://www.w3.org/2001/XMLSchema#string",
             "listedInDocument": false,
@@ -566,6 +887,66 @@
             }
           },
           "minCount": "1",
+          "maxCount": "1"
+        },
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#reden",
+          "vocabularyLabel": {
+            "nl": "reden"
+          },
+          "applicationProfileLabel": {
+            "nl": "reden"
+          },
+          "vocabularyDefinition": {
+            "nl": "De reden waarom een wijziging nodig was."
+          },
+          "applicationProfileDefinition": {
+            "nl": "De reden waarom een wijziging nodig was."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+          "range": {
+            "id": "http://www.w3.org/2001/XMLSchema#string",
+            "listedInDocument": false,
+            "vocabularyLabel": {
+              "nl": "String"
+            },
+            "applicationProfileLabel": {
+              "nl": "String"
+            }
+          },
+          "minCount": "0",
+          "maxCount": "1"
+        },
+        {
+          "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#transformatie",
+          "vocabularyLabel": {
+            "nl": "transformatie"
+          },
+          "applicationProfileLabel": {
+            "nl": "transformatie"
+          },
+          "vocabularyDefinition": {
+            "nl": "Verwijst naar de wijziging van identificatie van een bestaand object."
+          },
+          "applicationProfileDefinition": {
+            "nl": "Verwijst naar de wijziging van identificatie van een bestaand object."
+          },
+          "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+          "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+          "range": {
+            "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie",
+            "listedInDocument": true,
+            "vocabularyLabel": {
+              "nl": "Transformatie"
+            },
+            "applicationProfileLabel": {
+              "nl": "Transformatie"
+            }
+          },
+          "minCount": "0",
           "maxCount": "1"
         },
         {
@@ -581,7 +962,7 @@
           },
           "scope": "https://data.vlaanderen.be/id/concept/scope/External",
           "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging",
+          "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
           "range": {
             "id": "http://www.w3.org/2001/XMLSchema#string",
             "listedInDocument": false,
@@ -598,23 +979,6 @@
       ]
     },
     {
-      "id": "http://www.w3.org/2000/01/rdf-schema#Literal",
-      "vocabularyLabel": {
-        "nl": "Literal"
-      },
-      "applicationProfileLabel": {
-        "nl": "Inhoud"
-      },
-      "applicationProfileDefinition": {
-        "nl": "Informatie over het event."
-      },
-      "applicationProfileUsageNote": {
-        "nl": "Abstracte klasse die steeds voor elk gebruik vervangen moet worden door de effectieve inhoud, bijvoorbeeld: een andere klasse of een primitief datatype. Gebruikers moeten de inhoud steeds parsen volgens de waarde van het datacontenttype veld en valideren volgens het schema voorzien in het dataschema veld."
-      },
-      "scope": "https://data.vlaanderen.be/id/concept/scope/External",
-      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus"
-    },
-    {
       "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijzigingsevent",
       "vocabularyLabel": {
         "nl": "Wijzigingsevent"
@@ -623,10 +987,10 @@
         "nl": "Wijzigingsevent"
       },
       "vocabularyDefinition": {
-        "nl": "Een neerslag van het plaatsvinden van een event."
+        "nl": "Een neerslag van het plaatsvinden van een event in een basisregister."
       },
       "applicationProfileDefinition": {
-        "nl": "Een neerslag van het plaatsvinden van een event."
+        "nl": "Een neerslag van het plaatsvinden van een event in een basisregister."
       },
       "parents": [
         {
@@ -708,12 +1072,12 @@
   "dataTypes": [],
   "properties": [
     {
-      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#attributen",
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#attribuut",
       "vocabularyLabel": {
-        "nl": "attributen"
+        "nl": "attribuut"
       },
       "applicationProfileLabel": {
-        "nl": "attributen"
+        "nl": "attribuut"
       },
       "vocabularyDefinition": {
         "nl": "Attributen die gewijzigd werden binnen de authentieke bron."
@@ -723,7 +1087,7 @@
       },
       "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
       "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
       "range": {
         "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Attribuutswijziging",
         "listedInDocument": true,
@@ -798,24 +1162,150 @@
       "maxCount": "1"
     },
     {
-      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#naam",
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#correctie",
       "vocabularyLabel": {
-        "nl": "naam"
+        "nl": "correctie"
       },
       "applicationProfileLabel": {
-        "nl": "naam"
+        "nl": "correctie"
       },
       "vocabularyDefinition": {
-        "nl": "De naam van het attribuut in het gewijzigde object."
+        "nl": "Verwijst naar de identificatie van het gecorrigeerde object."
       },
       "applicationProfileDefinition": {
-        "nl": "De naam van het attribuut in het gewijzigde object."
+        "nl": "Verwijst naar de identificatie van het gecorrigeerde object."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+      "range": {
+        "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie",
+        "listedInDocument": true,
+        "vocabularyLabel": {
+          "nl": "Correctie"
+        },
+        "applicationProfileLabel": {
+          "nl": "Correctie"
+        }
+      },
+      "minCount": "0",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#correctieCategorie",
+      "vocabularyLabel": {
+        "nl": "correctieCategorie"
+      },
+      "applicationProfileLabel": {
+        "nl": "correctieCategorie"
+      },
+      "vocabularyDefinition": {
+        "nl": "Het soort correctie event."
+      },
+      "applicationProfileDefinition": {
+        "nl": "Het soort correctie event."
       },
       "vocabularyUsageNote": {
-        "nl": "De naam komt steeds overeen met het OSLO implementatiemodel, waarbij een punt de niveaus aangeeft. Bijvoorbeeld: positie.geometrie komt uit de klasse Positie met attribuut geometrie."
+        "nl": "Bijvoorbeeld: gemistEvent, inhoudCorrectie."
       },
       "applicationProfileUsageNote": {
-        "nl": "De naam komt steeds overeen met het OSLO implementatiemodel, waarbij een punt de niveaus aangeeft. Bijvoorbeeld: positie.geometrie komt uit de klasse Positie met attribuut geometrie."
+        "nl": "Bijvoorbeeld: gemistEvent, inhoudCorrectie."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+      "range": {
+        "id": "http://www.w3.org/2001/XMLSchema#string",
+        "listedInDocument": false,
+        "vocabularyLabel": {
+          "nl": "String"
+        },
+        "applicationProfileLabel": {
+          "nl": "String"
+        }
+      },
+      "minCount": "0",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#corrigeertId",
+      "vocabularyLabel": {
+        "nl": "corrigeertId"
+      },
+      "applicationProfileLabel": {
+        "nl": "corrigeertId"
+      },
+      "vocabularyDefinition": {
+        "nl": "De feedpositie van het foutieve event."
+      },
+      "applicationProfileDefinition": {
+        "nl": "De feedpositie van het foutieve event."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie",
+      "range": {
+        "id": "http://www.w3.org/2001/XMLSchema#string",
+        "listedInDocument": false,
+        "vocabularyLabel": {
+          "nl": "String"
+        },
+        "applicationProfileLabel": {
+          "nl": "String"
+        }
+      },
+      "minCount": "1",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#corrigeertTijdstip",
+      "vocabularyLabel": {
+        "nl": "corrigeertTijdstip"
+      },
+      "applicationProfileLabel": {
+        "nl": "corrigeertTijdstip"
+      },
+      "vocabularyDefinition": {
+        "nl": "Het tijdstip waarop het gemiste event had moeten plaatsvinden, of het tijdstip van het foutieve event."
+      },
+      "applicationProfileDefinition": {
+        "nl": "Het tijdstip waarop het gemiste event had moeten plaatsvinden, of het tijdstip van het foutieve event."
+      },
+      "vocabularyUsageNote": {
+        "nl": "Dit is de versieId die het object toen kreeg."
+      },
+      "applicationProfileUsageNote": {
+        "nl": "Dit is de versieId die het object toen kreeg."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie",
+      "range": {
+        "id": "http://www.w3.org/2001/XMLSchema#string",
+        "listedInDocument": false,
+        "vocabularyLabel": {
+          "nl": "String"
+        },
+        "applicationProfileLabel": {
+          "nl": "String"
+        }
+      },
+      "minCount": "0",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#foutieveWaarde",
+      "vocabularyLabel": {
+        "nl": "foutieveWaarde"
+      },
+      "applicationProfileLabel": {
+        "nl": "foutieveWaarde"
+      },
+      "vocabularyDefinition": {
+        "nl": "De foutieve waarde die het attribuut had voor de wijziging."
+      },
+      "applicationProfileDefinition": {
+        "nl": "De foutieve waarde die het attribuut had voor de wijziging."
       },
       "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
       "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
@@ -828,6 +1318,102 @@
         },
         "applicationProfileLabel": {
           "nl": "String"
+        }
+      },
+      "minCount": "1",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#invloedOpHuidigeToestand",
+      "vocabularyLabel": {
+        "nl": "invloedOpHuidigeToestand"
+      },
+      "applicationProfileLabel": {
+        "nl": "invloedOpHuidigeToestand"
+      },
+      "vocabularyDefinition": {
+        "nl": "Geeft aan of de correctie de huidige toestand van het object beïnvloedt."
+      },
+      "applicationProfileDefinition": {
+        "nl": "Geeft aan of de correctie de huidige toestand van het object beïnvloedt."
+      },
+      "vocabularyUsageNote": {
+        "nl": "Indien waar, werkt u uw lokale kopie bij, indien onwaar moet enkel de historiek aangepast worden. Wie enkel de huidige toestand bijhoudt kan bij onwaar zo'n event negeren."
+      },
+      "applicationProfileUsageNote": {
+        "nl": "Indien waar, werkt u uw lokale kopie bij, indien onwaar moet enkel de historiek aangepast worden. Wie enkel de huidige toestand bijhoudt kan bij onwaar zo'n event negeren."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+      "range": {
+        "id": "http://www.w3.org/2001/XMLSchema#boolean",
+        "listedInDocument": false,
+        "vocabularyLabel": {
+          "nl": "Boolean"
+        },
+        "applicationProfileLabel": {
+          "nl": "Boolean"
+        }
+      },
+      "minCount": "0",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#naam",
+      "vocabularyLabel": {
+        "nl": "naam"
+      },
+      "applicationProfileLabel": {
+        "nl": "naam"
+      },
+      "vocabularyDefinition": {
+        "nl": "De naam van het attribuut dat werd gewijzigd."
+      },
+      "applicationProfileDefinition": {
+        "nl": "De naam van het attribuut dat werd gewijzigd."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Attribuutswijziging",
+      "range": {
+        "id": "http://www.w3.org/2001/XMLSchema#string",
+        "listedInDocument": false,
+        "vocabularyLabel": {
+          "nl": "String"
+        },
+        "applicationProfileLabel": {
+          "nl": "String"
+        }
+      },
+      "minCount": "1",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#naarId",
+      "vocabularyLabel": {
+        "nl": "naarId"
+      },
+      "applicationProfileLabel": {
+        "nl": "naarId"
+      },
+      "vocabularyDefinition": {
+        "nl": "De nieuwe identificator van het object."
+      },
+      "applicationProfileDefinition": {
+        "nl": "De nieuwe identificator van het object."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie",
+      "range": {
+        "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+        "listedInDocument": false,
+        "vocabularyLabel": {
+          "nl": "URI"
+        },
+        "applicationProfileLabel": {
+          "nl": "URI"
         }
       },
       "minCount": "1",
@@ -885,7 +1471,7 @@
       },
       "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
       "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
-      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
       "range": {
         "id": "http://www.w3.org/2001/XMLSchema#string",
         "listedInDocument": false,
@@ -930,6 +1516,96 @@
         },
         "applicationProfileLabel": {
           "nl": "String"
+        }
+      },
+      "minCount": "1",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#reden",
+      "vocabularyLabel": {
+        "nl": "reden"
+      },
+      "applicationProfileLabel": {
+        "nl": "reden"
+      },
+      "vocabularyDefinition": {
+        "nl": "De reden waarom een wijziging nodig was."
+      },
+      "applicationProfileDefinition": {
+        "nl": "De reden waarom een wijziging nodig was."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+      "range": {
+        "id": "http://www.w3.org/2001/XMLSchema#string",
+        "listedInDocument": false,
+        "vocabularyLabel": {
+          "nl": "String"
+        },
+        "applicationProfileLabel": {
+          "nl": "String"
+        }
+      },
+      "minCount": "0",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#transformatie",
+      "vocabularyLabel": {
+        "nl": "transformatie"
+      },
+      "applicationProfileLabel": {
+        "nl": "transformatie"
+      },
+      "vocabularyDefinition": {
+        "nl": "Verwijst naar de wijziging van identificatie van een bestaand object."
+      },
+      "applicationProfileDefinition": {
+        "nl": "Verwijst naar de wijziging van identificatie van een bestaand object."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging",
+      "range": {
+        "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie",
+        "listedInDocument": true,
+        "vocabularyLabel": {
+          "nl": "Transformatie"
+        },
+        "applicationProfileLabel": {
+          "nl": "Transformatie"
+        }
+      },
+      "minCount": "0",
+      "maxCount": "1"
+    },
+    {
+      "id": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#vanId",
+      "vocabularyLabel": {
+        "nl": "vanId"
+      },
+      "applicationProfileLabel": {
+        "nl": "vanId"
+      },
+      "vocabularyDefinition": {
+        "nl": "De oude identificator van het object."
+      },
+      "applicationProfileDefinition": {
+        "nl": "De oude identificator van het object."
+      },
+      "scope": "https://data.vlaanderen.be/id/concept/scope/InPackage",
+      "status": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+      "domain": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie",
+      "range": {
+        "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+        "listedInDocument": false,
+        "vocabularyLabel": {
+          "nl": "URI"
+        },
+        "applicationProfileLabel": {
+          "nl": "URI"
         }
       },
       "minCount": "1",
