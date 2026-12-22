@@ -7,9 +7,13 @@
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#WijzigingseventShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#GRARWijzigingShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#AttribuutswijzigingShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#JSONShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#CorrectieShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#TransformatieShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#StringShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#URIShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#DateTimeShape>,
+    <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#BooleanShape>,
     <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#InhoudShape> .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#AttribuutswijzigingShape> a shacl:NodeShape;
@@ -20,12 +24,22 @@
   shacl:closed false;
   shacl:property [
     a shacl:PropertyShape;
+    rdfs:label "foutieveWaarde"@nl;
+    rdfs:comment "De foutieve waarde die het attribuut had voor de wijziging."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Attribuutswijziging.FoutieveWaarde>;
+    shacl:datatype xsd:string;
+    shacl:description "De foutieve waarde die het attribuut had voor de wijziging."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "foutieveWaarde"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#foutieveWaarde>
+  ], [
+    a shacl:PropertyShape;
     rdfs:label "naam"@nl;
-    <http://purl.org/vocab/vann/usageNote> "De naam komt steeds overeen met het OSLO implementatiemodel, waarbij een punt de niveaus aangeeft. Bijvoorbeeld: positie.geometrie komt uit de klasse Positie met attribuut geometrie."@nl;
-    rdfs:comment "De naam van het attribuut in het gewijzigde object."@nl;
+    rdfs:comment "De naam van het attribuut dat werd gewijzigd."@nl;
     rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Attribuutswijziging.Naam>;
     shacl:datatype xsd:string;
-    shacl:description "De naam van het attribuut in het gewijzigde object."@nl;
+    shacl:description "De naam van het attribuut dat werd gewijzigd."@nl;
     shacl:maxCount 1;
     shacl:minCount 1;
     shacl:name "naam"@nl;
@@ -55,6 +69,12 @@
     shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#nieuweWaarde>
   ];
   shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Attribuutswijziging> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#BooleanShape> a shacl:NodeShape;
+  rdfs:label "Boolean";
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Boolean>;
+  shacl:closed false;
+  shacl:targetClass xsd:boolean .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#CloudEventShape> a shacl:NodeShape;
   rdfs:label "CloudEvent"@nl;
@@ -163,11 +183,41 @@
     shacl:description "Inhoud van het event."@nl;
     shacl:maxCount 1;
     shacl:name "data"@nl;
-    shacl:or ([shacl:nodeKind rdfs:Literal] [shacl:nodeKind <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging>]);
+    shacl:or ([shacl:nodeKind rdfs:Literal] [shacl:nodeKind rdf:JSON]);
     shacl:path <https://w3id.org/cloudevents#data>
   ];
   shacl:targetClass <https://w3id.org/cloudevents#CloudEvent>,
     <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijzigingsevent> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#CorrectieShape> a shacl:NodeShape;
+  rdfs:label "Correctie"@nl;
+  rdfs:comment "De identificatie van het object dat gecorrigeerd werd in het event."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Correctie>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "corrigeertId"@nl;
+    rdfs:comment "De feedpositie van het foutieve event."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Correctie.CorrigeertId>;
+    shacl:datatype xsd:string;
+    shacl:description "De feedpositie van het foutieve event."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "corrigeertId"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#corrigeertId>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "corrigeertTijdstip"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Dit is de versieId die het object toen kreeg."@nl;
+    rdfs:comment "Het tijdstip waarop het gemiste event had moeten plaatsvinden, of het tijdstip van het foutieve event."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Correctie.CorrigeertTijdstip>;
+    shacl:datatype xsd:string;
+    shacl:description "Het tijdstip waarop het gemiste event had moeten plaatsvinden, of het tijdstip van het foutieve event."@nl;
+    shacl:maxCount 1;
+    shacl:name "corrigeertTijdstip"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#corrigeertTijdstip>
+  ];
+  shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie> .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#DateTimeShape> a shacl:NodeShape;
   rdfs:label "DateTime";
@@ -226,21 +276,110 @@
     shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#nisCodes>
   ], [
     a shacl:PropertyShape;
-    rdfs:label "attributen"@nl;
+    rdfs:label "invloedOpHuidigeToestand"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Indien waar, werkt u uw lokale kopie bij, indien onwaar moet enkel de historiek aangepast worden. Wie enkel de huidige toestand bijhoudt kan bij onwaar zo'n event negeren."@nl;
+    rdfs:comment "Geeft aan of de correctie de huidige toestand van het object beïnvloedt."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#GRARWijziging.InvloedOpHuidigeToestand>;
+    shacl:datatype xsd:boolean;
+    shacl:description "Geeft aan of de correctie de huidige toestand van het object beïnvloedt."@nl;
+    shacl:maxCount 1;
+    shacl:name "invloedOpHuidigeToestand"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#invloedOpHuidigeToestand>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "reden"@nl;
+    rdfs:comment "De reden waarom een wijziging nodig was."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#GRARWijziging.Reden>;
+    shacl:datatype xsd:string;
+    shacl:description "De reden waarom een wijziging nodig was."@nl;
+    shacl:maxCount 1;
+    shacl:name "reden"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#reden>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "correctieCategorie"@nl;
+    <http://purl.org/vocab/vann/usageNote> "Bijvoorbeeld: gemistEvent, inhoudCorrectie"@nl;
+    rdfs:comment "Het soort correctie event."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#GRARWijziging.CorrectieCategorie>;
+    shacl:datatype xsd:string;
+    shacl:description "Het soort correctie event."@nl;
+    shacl:maxCount 1;
+    shacl:name "correctieCategorie"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#correctieCategorie>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "attribuut"@nl;
     rdfs:comment "Attributen die gewijzigd werden binnen de authentieke bron."@nl;
-    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#GRARWijziging.Attributen>;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#GRARWijziging.Attribuut>;
     shacl:class <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Attribuutswijziging>;
     shacl:description "Attributen die gewijzigd werden binnen de authentieke bron."@nl;
-    shacl:name "attributen"@nl;
-    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#attributen>
+    shacl:name "attribuut"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#attribuut>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "correctie"@nl;
+    rdfs:comment "Verwijst naar de identificatie van het gecorrigeerde object."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#GRARWijziging.Correctie>;
+    shacl:class <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Correctie>;
+    shacl:description "Verwijst naar de identificatie van het gecorrigeerde object."@nl;
+    shacl:maxCount 1;
+    shacl:name "correctie"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#correctie>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "transformatie"@nl;
+    rdfs:comment "Verwijst naar de wijziging van identificatie van een bestaand object."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#GRARWijziging.Transformatie>;
+    shacl:class <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie>;
+    shacl:description "Verwijst naar de wijziging van identificatie van een bestaand object."@nl;
+    shacl:maxCount 1;
+    shacl:name "transformatie"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#transformatie>
   ];
-  shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#GRARWijziging> .
+  shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Wijziging> .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#JSONShape> a shacl:NodeShape;
+  rdfs:label "JSON"@nl;
+  rdfs:comment "Datatype van RDF Literals met een JSON inhoud."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#JSON>;
+  shacl:closed false;
+  shacl:targetClass rdf:JSON .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#StringShape> a shacl:NodeShape;
   rdfs:label "String";
   rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#String>;
   shacl:closed false;
   shacl:targetClass xsd:string .
+
+<https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#TransformatieShape> a shacl:NodeShape;
+  rdfs:label "Transformatie"@nl;
+  rdfs:comment "De heridentificatie van een bestaand object."@nl;
+  rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Transformatie>;
+  shacl:closed false;
+  shacl:property [
+    a shacl:PropertyShape;
+    rdfs:label "vanId"@nl;
+    rdfs:comment "De oude identificator van het object."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Transformatie.VanId>;
+    shacl:datatype xsd:anyURI;
+    shacl:description "De oude identificator van het object."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "vanId"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#vanId>
+  ], [
+    a shacl:PropertyShape;
+    rdfs:label "naarId"@nl;
+    rdfs:comment "De nieuwe identificator van het object."@nl;
+    rdfs:seeAlso <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#Transformatie.NaarId>;
+    shacl:datatype xsd:anyURI;
+    shacl:description "De nieuwe identificator van het object."@nl;
+    shacl:maxCount 1;
+    shacl:minCount 1;
+    shacl:name "naarId"@nl;
+    shacl:path <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#naarId>
+  ];
+  shacl:targetClass <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#Transformatie> .
 
 <https://implementatie.data.test-vlaanderen.be/doc/implementatiemodel/basisregisters/changefeeds/v0.1.0#URIShape> a shacl:NodeShape;
   rdfs:label "URI";

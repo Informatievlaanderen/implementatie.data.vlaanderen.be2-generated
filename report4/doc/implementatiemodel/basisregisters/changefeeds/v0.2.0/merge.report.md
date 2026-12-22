@@ -1,0 +1,6 @@
+#||# merge for language nl   
+
+#||# -------------------------------------  
+
+#||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/implementatiemodel/basisregisters/changefeeds/v0.2.0/all-basisregisters-changefeeds.jsonld -o /tmp/reportlines  
+

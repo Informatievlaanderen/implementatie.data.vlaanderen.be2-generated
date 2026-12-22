@@ -8,6 +8,8 @@ TRANSLATIONFILE: cloudeventsld_nl.json
 
 #||# -------------------------------------  
 
+#||# command: node /app/translation-json-generator.js -i /tmp/workspace/report4/doc/implementatiemodel/cloudeventsld/v0.1.0/all-cloudeventsld.jsonld -m nl -g nl -o /tmp/workspace/report4/doc/implementatiemodel/cloudeventsld/v0.1.0/translation/cloudeventsld_nl.json -p '#||# '  
+
 #||# start reading  
 
 #||# done  
@@ -19,4 +21,6 @@ WARNING The entered language values are the same!
 #||# Write complete  
 
 #||# the file was saved to: /tmp/workspace/report4/doc/implementatiemodel/cloudeventsld/v0.1.0/translation/cloudeventsld_nl.json  
+
+#||# command: node /app/report_lines_links.js -i /tmp/workspace/report4/doc/implementatiemodel/cloudeventsld/v0.1.0/all-cloudeventsld.jsonld -o /tmp/reportlines  
 
