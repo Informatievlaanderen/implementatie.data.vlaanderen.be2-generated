@@ -4,15 +4,15 @@
 
 #||# command: oslo-converter-ea --umlFile OSLO-CloudEventsLD.eap --diagramName Basisregisters-Changefeeds --outputFile basisregisters-changefeeds.jsonld --specificationType Vocabulary --versionId doc/vocabularium/basisregisters/changefeeds/v0.1.0 --baseUri https://implementatie.data.vlaanderen.be --debug true --publicationEnvironment https://implementatie.data.test-vlaanderen.be/
 
-2026-12-22T09:27:21.505Z info: Connector Model:CloudEvents:CloudEvent:(CloudEvent -> Literal) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:34:19.969Z info: Connector Model:CloudEvents:CloudEvent:(CloudEvent -> Literal) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:27:21.508Z info: Connector Model:Basisregisters-Changefeeds:Wijzigingsevent:(Wijzigingsevent -> CloudEvent) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:34:19.972Z info: Connector Model:Basisregisters-Changefeeds:Wijzigingsevent:(Wijzigingsevent -> CloudEvent) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:27:21.508Z info: Connector Model:Basisregisters-Changefeeds:GRARWijziging:(GRARWijziging -> Literal) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:34:19.972Z info: Connector Model:Basisregisters-Changefeeds:GRARWijziging:(GRARWijziging -> Literal) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:27:21.508Z info: Connector Model:Basisregisters-Changefeeds:GRARWijziging:(GRARWijziging -> Attribuutswijziging) is not an association with a source role. Ignoring this connector.
+2026-12-22T09:34:19.972Z info: Connector Model:Basisregisters-Changefeeds:GRARWijziging:(GRARWijziging -> Attribuutswijziging) is not an association with a source role. Ignoring this connector.
 
-2026-12-22T09:27:21.510Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
+2026-12-22T09:34:19.973Z info: [PackageConverterHandler]: No value found for tag "baseURI" in package (Model). Using fallback URI (http://todo.com/) instead.
 
 #||# -------------------------------------
 
