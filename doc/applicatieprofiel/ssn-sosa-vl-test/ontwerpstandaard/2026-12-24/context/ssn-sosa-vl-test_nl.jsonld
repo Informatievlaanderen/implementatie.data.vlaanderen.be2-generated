@@ -1,0 +1,899 @@
+{
+  "@context": {
+    "Activity": "http://www.w3.org/ns/prov#Activity",
+    "ActuatingProcedure": "http://www.w3.org/ns/sosa/ActuatingProcedure",
+    "Actuation": "http://www.w3.org/ns/sosa/Actuation",
+    "ActuationCollection": "http://www.w3.org/ns/sosa/ActuationCollection",
+    "Actuator": "http://www.w3.org/ns/sosa/Actuator",
+    "Address": "http://www.w3.org/ns/locn#Address",
+    "Agent": "http://www.w3.org/ns/prov#Agent",
+    "Asset": "http://www.w3.org/ns/sosa/Asset",
+    "Association": "http://www.w3.org/ns/prov#Association",
+    "Attribution": "http://www.w3.org/ns/prov#Attribution",
+    "Collection": "http://www.w3.org/ns/prov#Collection",
+    "Date": "http://www.w3.org/2001/XMLSchema#date",
+    "DateTime": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "Decimal": "http://www.w3.org/2001/XMLSchema#decimal",
+    "Deployment": "http://www.w3.org/ns/sosa/Deployment",
+    "Derivation": "http://www.w3.org/ns/prov#Derivation",
+    "Entity": "http://www.w3.org/ns/prov#Entity",
+    "Execution": "http://www.w3.org/ns/sosa/Execution",
+    "ExecutionCollection": "http://www.w3.org/ns/sosa/ExecutionCollection",
+    "Feature": "http://www.opengis.net/ont/geosparql#Feature",
+    "FeatureOfInterest": "http://www.w3.org/ns/sosa/FeatureOfInterest",
+    "Geometry": "http://www.opengis.net/ont/geosparql#Geometry",
+    "Identifier": "http://www.w3.org/ns/adms#Identifier",
+    "Instant": "http://www.w3.org/2006/time#Instant",
+    "Interval": "http://www.w3.org/2006/time#Interval",
+    "LangString": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+    "Literal": "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "Location": "http://www.w3.org/ns/prov#Location",
+    "MaterialSample": "http://www.w3.org/ns/sosa/MaterialSample",
+    "MultiStap": "http://purl.org/net/p-plan#MultiStep",
+    "ObservatieOfVerzameling": "https://data.vlaanderen.be/ns/ssn-sosa-vl#ObservationOrCollection",
+    "Observation": "http://www.w3.org/ns/sosa/Observation",
+    "ObservationCollection": "http://www.w3.org/ns/sosa/ObservationCollection",
+    "ObservingProcedure": "http://www.w3.org/ns/sosa/ObservingProcedure",
+    "Organization": "http://www.w3.org/ns/prov#Organization",
+    "Plan": "http://purl.org/net/p-plan#Plan",
+    "Plan.implements": {
+      "@container": "@set",
+      "@id": "http://purl.org/vocab/cpsv#implements",
+      "@type": "@id"
+    },
+    "Platform": "http://www.w3.org/ns/sosa/Platform",
+    "Procedure": "http://www.w3.org/ns/sosa/Procedure",
+    "ProperInterval": "http://www.w3.org/2006/time#ProperInterval",
+    "Property": "http://www.w3.org/ns/sosa/Property",
+    "QuantityValue": "http://qudt.org/schema/qudt/QuantityValue",
+    "Role": "http://www.w3.org/ns/prov#Role",
+    "Sample": "http://www.w3.org/ns/sosa/Sample",
+    "Sampler": "http://www.w3.org/ns/sosa/Sampler",
+    "Sampling": "http://www.w3.org/ns/sosa/Sampling",
+    "SamplingCollection": "http://www.w3.org/ns/sosa/SamplingCollection",
+    "SamplingProcedure": "http://www.w3.org/ns/sosa/SamplingProcedure",
+    "Sensor": "http://www.w3.org/ns/sosa/Sensor",
+    "SoftwareAgent": "http://www.w3.org/ns/prov#SoftwareAgent",
+    "SpatialSample": "http://www.w3.org/ns/sosa/SpatialSample",
+    "Stap": "http://purl.org/net/p-plan#Step",
+    "StatisticalSample": "http://www.w3.org/ns/sosa/StatisticalSample",
+    "Stimulus": "http://www.w3.org/ns/sosa/Stimulus",
+    "String": "http://www.w3.org/2001/XMLSchema#string",
+    "Systeem": "http://www.w3.org/ns/sosa/System",
+    "Systeem.implements": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/implements",
+      "@type": "@id"
+    },
+    "TRS": "http://www.w3.org/2006/time#TRS",
+    "TemporalEntity": "http://www.w3.org/2006/time#TemporalEntity",
+    "TimePosition": "http://www.w3.org/2006/time#TimePosition",
+    "UitvoeringOfInzet": "https://data.vlaanderen.be/ns/ssn-sosa-vl#ExecutionOrDeployment",
+    "UitvoeringOfVerzameling": "https://data.vlaanderen.be/ns/ssn-sosa-vl#ExecutionOrCollection",
+    "Variabele": "http://purl.org/net/p-plan#Variable",
+    "Year": "http://www.w3.org/2001/XMLSchema#gYear",
+    "actedOnBehalfOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#actedOnBehalfOf",
+      "@type": "@id"
+    },
+    "actsOn": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/actsOn",
+      "@type": "@id"
+    },
+    "actsOnProperty": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/actsOnProperty",
+      "@type": "@id"
+    },
+    "admsIdentifier": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/adms#identifier",
+      "@type": "@id"
+    },
+    "agent": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#agent",
+      "@type": "@id"
+    },
+    "agentOfInfluence": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#agentOfInfluence",
+      "@type": "@id"
+    },
+    "asGML": {
+      "@container": "@set",
+      "@id": "http://www.opengis.net/ont/geosparql#asGML",
+      "@type": "http://www.opengis.net/ont/geosparql#gmlLiteral"
+    },
+    "asWKT": {
+      "@container": "@set",
+      "@id": "http://www.opengis.net/ont/geosparql#asWKT",
+      "@type": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    },
+    "atLocation": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#atLocation",
+      "@type": "@id"
+    },
+    "comment": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/2000/01/rdf-schema#comment",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "contributed": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#contributed",
+      "@type": "@id"
+    },
+    "correspondsToStep": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#correspondsToStep",
+      "@type": "@id"
+    },
+    "correspondsToVariable": {
+      "@id": "http://purl.org/net/p-plan#correspondsToVariable",
+      "@type": "@id"
+    },
+    "creator": {
+      "@id": "http://purl.org/dc/terms/creator",
+      "@type": "@id"
+    },
+    "definition": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/2004/02/skos/core#definition",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "deployedAsset": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/deployedAsset",
+      "@type": "@id"
+    },
+    "deployedOnPlatform": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/deployedOnPlatform",
+      "@type": "@id"
+    },
+    "deployedSystem": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/deployedSystem",
+      "@type": "@id"
+    },
+    "description": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/description",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "detects": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/detects",
+      "@type": "@id"
+    },
+    "endTime": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/endTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "endedAtTime": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#endedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "entity": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#entity",
+      "@type": "@id"
+    },
+    "featureHasUltimateSample": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/featureHasUltimateSample",
+      "@type": "@id"
+    },
+    "forProperty": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/forProperty",
+      "@type": "@id"
+    },
+    "fullAddress": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/locn#fullAddress",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "gebruiktVoor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/usedForExecution",
+      "@type": "@id"
+    },
+    "generated": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#generated",
+      "@type": "@id"
+    },
+    "generatedAtTime": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "geïMplementeerdDoor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/implementedBy",
+      "@type": "@id"
+    },
+    "hadActivity": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#hadActivity",
+      "@type": "@id"
+    },
+    "hadDelegate": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#hadDelegate",
+      "@type": "@id"
+    },
+    "hadDerivation": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#hadDerivation",
+      "@type": "@id"
+    },
+    "hadMember": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#hadMember",
+      "@type": "@id"
+    },
+    "hadPlan": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#hadPlan",
+      "@type": "@id"
+    },
+    "hadPrimarySource": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#hadPrimarySource",
+      "@type": "@id"
+    },
+    "hadRevision": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#hadRevision",
+      "@type": "@id"
+    },
+    "hadRole": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#hadRole",
+      "@type": "@id"
+    },
+    "hasBeginning": {
+      "@id": "http://www.w3.org/2006/time#hasBeginning",
+      "@type": "@id"
+    },
+    "hasDeployment": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasDeployment",
+      "@type": "@id"
+    },
+    "hasEnd": {
+      "@id": "http://www.w3.org/2006/time#hasEnd",
+      "@type": "@id"
+    },
+    "hasFeatureOfInterest": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+      "@type": "@id"
+    },
+    "hasGeometry": {
+      "@container": "@set",
+      "@id": "http://www.opengis.net/ont/geosparql#hasGeometry",
+      "@type": "@id"
+    },
+    "hasInput": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasInput",
+      "@type": "@id"
+    },
+    "hasInputValue": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasInputValue",
+      "@type": "@id"
+    },
+    "hasInputVar": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#hasInputVar",
+      "@type": "@id"
+    },
+    "hasMember": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasMember",
+      "@type": "@id"
+    },
+    "hasOriginalSample": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasOriginalSample",
+      "@type": "@id"
+    },
+    "hasOutput": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasOutput",
+      "@type": "@id"
+    },
+    "hasOutputVar": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#hasOutputVar",
+      "@type": "@id"
+    },
+    "hasPart": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/hasPart",
+      "@type": "@id"
+    },
+    "hasProperty": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasProperty",
+      "@type": "@id"
+    },
+    "hasProxy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasProxy",
+      "@type": "@id"
+    },
+    "hasQuantityKind": {
+      "@container": "@set",
+      "@id": "http://qudt.org/schema/qudt/hasQuantityKind",
+      "@type": "@id"
+    },
+    "hasResult": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasResult",
+      "@type": "@id"
+    },
+    "hasSample": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasSample",
+      "@type": "@id"
+    },
+    "hasSimpleResult": {
+      "@id": "http://www.w3.org/ns/sosa/hasSimpleResult",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "hasTRS": {
+      "@id": "http://www.w3.org/2006/time#hasTRS",
+      "@type": "@id"
+    },
+    "hasUltimateFeatureOfInterest": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasUltimateFeatureOfInterest",
+      "@type": "@id"
+    },
+    "hasUnit": {
+      "@id": "http://qudt.org/schema/qudt/hasUnit",
+      "@type": "@id"
+    },
+    "heeftProcedure": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasProcedure",
+      "@type": "@id"
+    },
+    "heeftSubsysteem": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hasSubSystem",
+      "@type": "@id"
+    },
+    "hosts": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/hosts",
+      "@type": "@id"
+    },
+    "identifier": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/identifier",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "inDeployment": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/inDeployment",
+      "@type": "@id"
+    },
+    "inTimePosition": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/2006/time#inTimePosition",
+      "@type": "@id"
+    },
+    "inXSDDate": {
+      "@id": "http://www.w3.org/2006/time#inXSDDate",
+      "@type": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    "inXSDDateTimeStamp": {
+      "@id": "http://www.w3.org/2006/time#inXSDDateTimeStamp",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTimeStamp"
+    },
+    "inXSDgYear": {
+      "@id": "http://www.w3.org/2006/time#inXSDgYear",
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "influenced": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#influenced",
+      "@type": "@id"
+    },
+    "informed": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#informed",
+      "@type": "@id"
+    },
+    "inputFor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/inputFor",
+      "@type": "@id"
+    },
+    "inputValueForExecution": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/inputValueForExecution",
+      "@type": "@id"
+    },
+    "invalidated": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#invalidated",
+      "@type": "@id"
+    },
+    "isActedOnBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isActedOnBy",
+      "@type": "@id"
+    },
+    "isDecomposedAsPlan": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#isDecomposedAsPlan",
+      "@type": "@id"
+    },
+    "isDetectedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isDetectedBy",
+      "@type": "@id"
+    },
+    "isFeatureOfInterestOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isFeatureOfInterestOf",
+      "@type": "@id"
+    },
+    "isHostedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isHostedBy",
+      "@type": "@id"
+    },
+    "isInputVarOf": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#isInputVarOf",
+      "@type": "@id"
+    },
+    "isMemberOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isMemberOf",
+      "@type": "@id"
+    },
+    "isObservedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isObservedBy",
+      "@type": "@id"
+    },
+    "isOriginalSampleOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isOriginalSampleOf",
+      "@type": "@id"
+    },
+    "isOutputVarOf": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#isOutputVarOf",
+      "@type": "@id"
+    },
+    "isPartOf": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/isPartOf",
+      "@type": "@id"
+    },
+    "isPrecededBy": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#isPrecededBy",
+      "@type": "@id"
+    },
+    "isProcedureFor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isProcedureFor",
+      "@type": "@id"
+    },
+    "isPropertyOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isPropertyOf",
+      "@type": "@id"
+    },
+    "isProxyFor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isProxyFor",
+      "@type": "@id"
+    },
+    "isResultOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isResultOf",
+      "@type": "@id"
+    },
+    "isSampleOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isSampleOf",
+      "@type": "@id"
+    },
+    "isSampleOfUltimateFOI": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isSampleOfUltimateFOI",
+      "@type": "@id"
+    },
+    "isStapVan": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#isStepOfPlan",
+      "@type": "@id"
+    },
+    "isSubSystemOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isSubSystemOf",
+      "@type": "@id"
+    },
+    "isSubplanVan": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#isSubPlanOfPlan",
+      "@type": "@id"
+    },
+    "isUltimateFeatureOfInterestOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/isUltimateFeatureOfInterestOf",
+      "@type": "@id"
+    },
+    "isVariabeleVan": {
+      "@container": "@set",
+      "@id": "http://purl.org/net/p-plan#isVariableOfPlan",
+      "@type": "@id"
+    },
+    "issued": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/issued",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "label": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/2000/01/rdf-schema#label",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "locationOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#locationOf",
+      "@type": "@id"
+    },
+    "locatorDesignator": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/locn#locatorDesignator",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "locatorName": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/locn#locatorName",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "lowerBound": {
+      "@id": "http://qudt.org/schema/qudt/lowerBound",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "maaktUitvoering": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeExecution",
+      "@type": "@id"
+    },
+    "madeActuation": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeActuation",
+      "@type": "@id"
+    },
+    "madeByActuator": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeByActuator",
+      "@type": "@id"
+    },
+    "madeBySampler": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeBySampler",
+      "@type": "@id"
+    },
+    "madeBySensor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeBySensor",
+      "@type": "@id"
+    },
+    "madeBySystem": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeBySystem",
+      "@type": "@id"
+    },
+    "madeObservation": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeObservation",
+      "@type": "@id"
+    },
+    "madeSampling": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/madeSampling",
+      "@type": "@id"
+    },
+    "maxExclusive": {
+      "@container": "@set",
+      "@id": "http://qudt.org/schema/qudt/maxExclusive",
+      "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    "maxInclusive": {
+      "@container": "@set",
+      "@id": "http://qudt.org/schema/qudt/maxInclusive",
+      "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    "minExclusive": {
+      "@container": "@set",
+      "@id": "http://qudt.org/schema/qudt/minExclusive",
+      "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    "minInclusive": {
+      "@container": "@set",
+      "@id": "http://qudt.org/schema/qudt/minInclusive",
+      "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    "nominalPosition": {
+      "@id": "http://www.w3.org/2006/time#nominalPosition",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "notation": {
+      "@id": "http://www.w3.org/2004/02/skos/core#notation",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "numericPosition": {
+      "@id": "http://www.w3.org/2006/time#numericPosition",
+      "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    "numericValue": {
+      "@id": "http://qudt.org/schema/qudt/numericValue",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "observationRelatedTo": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/observationRelatedTo",
+      "@type": "@id"
+    },
+    "observedProperty": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/observedProperty",
+      "@type": "@id"
+    },
+    "observes": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/observes",
+      "@type": "@id"
+    },
+    "originated": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/originated",
+      "@type": "@id"
+    },
+    "outputFor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/outputFor",
+      "@type": "@id"
+    },
+    "phenomenonTime": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/phenomenonTime",
+      "@type": "@id"
+    },
+    "postCode": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/locn#postCode",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "postName": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/locn#postName",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "prefLabel": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/2004/02/skos/core#prefLabel",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "propertyFor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/propertyFor",
+      "@type": "@id"
+    },
+    "qualifiedAssociation": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#qualifiedAssociation",
+      "@type": "@id"
+    },
+    "qualifiedAttribution": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#qualifiedAttribution",
+      "@type": "@id"
+    },
+    "qualifiedAttributionOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#qualifiedAttributionOf",
+      "@type": "@id"
+    },
+    "qualifiedDerivation": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#qualifiedDerivation",
+      "@type": "@id"
+    },
+    "quantityValue": {
+      "@container": "@set",
+      "@id": "http://qudt.org/schema/qudt/quantityValue",
+      "@type": "@id"
+    },
+    "relatedObservation": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/relatedObservation",
+      "@type": "@id"
+    },
+    "resultTime": {
+      "@id": "http://www.w3.org/ns/sosa/resultTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "scopeNote": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/2004/02/skos/core#scopeNote",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "seeAlso": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+      "@type": "@id"
+    },
+    "source": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/source",
+      "@type": "@id"
+    },
+    "startTime": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/startTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "startedAtTime": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#startedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "status": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/adms#status",
+      "@type": "@id"
+    },
+    "systemDeployment": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/systemDeployment",
+      "@type": "@id"
+    },
+    "temporal": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/temporal",
+      "@type": "@id"
+    },
+    "thoroughfare": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/locn#thoroughfare",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "title": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/title",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+    },
+    "type": {
+      "@container": "@set",
+      "@id": "http://purl.org/dc/terms/type",
+      "@type": "@id"
+    },
+    "upperBound": {
+      "@id": "http://qudt.org/schema/qudt/upperBound",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "used": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#used",
+      "@type": "@id"
+    },
+    "usedProcedure": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/usedProcedure",
+      "@type": "@id"
+    },
+    "value": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#value",
+      "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "valueQuantity": {
+      "@container": "@set",
+      "@id": "http://qudt.org/schema/qudt/valueQuantity",
+      "@type": "@id"
+    },
+    "wasActedOnBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/wasActedOnBy",
+      "@type": "@id"
+    },
+    "wasAssociateFor": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasAssociateFor",
+      "@type": "@id"
+    },
+    "wasAssociatedWith": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasAssociatedWith",
+      "@type": "@id"
+    },
+    "wasAttributedTo": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasAttributedTo",
+      "@type": "@id"
+    },
+    "wasDerivedFrom": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "@type": "@id"
+    },
+    "wasGeneratedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasGeneratedBy",
+      "@type": "@id"
+    },
+    "wasInfluencedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasInfluencedBy",
+      "@type": "@id"
+    },
+    "wasInformedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasInformedBy",
+      "@type": "@id"
+    },
+    "wasInvalidatedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasInvalidatedBy",
+      "@type": "@id"
+    },
+    "wasMemberOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasMemberOf",
+      "@type": "@id"
+    },
+    "wasObservedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/wasObservedBy",
+      "@type": "@id"
+    },
+    "wasOriginatedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/sosa/wasOriginatedBy",
+      "@type": "@id"
+    },
+    "wasPrimarySourceOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasPrimarySourceOf",
+      "@type": "@id"
+    },
+    "wasRevisionOf": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasRevisionOf",
+      "@type": "@id"
+    },
+    "wasRoleIn": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasRoleIn",
+      "@type": "@id"
+    },
+    "wasUsedBy": {
+      "@container": "@set",
+      "@id": "http://www.w3.org/ns/prov#wasUsedBy",
+      "@type": "@id"
+    }
+  }
+}

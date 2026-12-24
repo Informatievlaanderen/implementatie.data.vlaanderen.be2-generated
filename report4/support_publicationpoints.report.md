@@ -36,6 +36,7 @@
 #||#  
 Error: the following directories are unsupported
 [
+  "/tmp/generated/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-11",
   "/tmp/generated/doc/implementatiemodel/grar/adres/v0.0.2",
   "/tmp/generated/doc/implementatiemodel/grar/gebouw/v0.0.2",
   "/tmp/generated/doc/implementatiemodel/grar/perceel/v0.0.2",

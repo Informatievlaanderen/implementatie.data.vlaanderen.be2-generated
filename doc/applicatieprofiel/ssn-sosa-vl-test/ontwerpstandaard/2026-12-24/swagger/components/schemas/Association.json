@@ -1,0 +1,79 @@
+{
+  "title": "Association",
+  "type": "object",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Association)",
+      "pattern": "^Association$",
+      "default": "Association"
+    },
+    "agent": {
+      "type": "array",
+      "description": "undefined Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Agent"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/SoftwareAgent"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Agent": "#/components/schemas/Agent",
+            "Systeem": "#/components/schemas/Systeem",
+            "Organization": "#/components/schemas/Organization",
+            "SoftwareAgent": "#/components/schemas/SoftwareAgent"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hadRole": {
+      "type": "array",
+      "description": "undefined Lijst van Role items.",
+      "items": {
+        "$ref": "#/components/schemas/Role"
+      },
+      "minItems": 1
+    },
+    "hadPlan": {
+      "type": "array",
+      "description": "undefined Lijst van Plan items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Plan"
+          },
+          {
+            "$ref": "#/components/schemas/MultiStap"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Plan": "#/components/schemas/Plan",
+            "MultiStap": "#/components/schemas/MultiStap"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

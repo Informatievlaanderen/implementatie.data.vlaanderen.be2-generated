@@ -1,0 +1,51 @@
+{
+  "title": "Identifier",
+  "type": "object",
+  "description": "Een identificator met zijn notatie, en eventueel de uitgever en de datum van toekenning (ADMS).",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Identifier)",
+      "pattern": "^Identifier$",
+      "default": "Identifier"
+    },
+    "notation": {
+      "$ref": "#/components/schemas/Identifier.notation"
+    },
+    "issued": {
+      "$ref": "#/components/schemas/Identifier.issued"
+    },
+    "creator": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/Agent"
+        },
+        {
+          "$ref": "#/components/schemas/Systeem"
+        },
+        {
+          "$ref": "#/components/schemas/Organization"
+        },
+        {
+          "$ref": "#/components/schemas/SoftwareAgent"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "@type",
+        "mapping": {
+          "Agent": "#/components/schemas/Agent",
+          "Systeem": "#/components/schemas/Systeem",
+          "Organization": "#/components/schemas/Organization",
+          "SoftwareAgent": "#/components/schemas/SoftwareAgent"
+        }
+      }
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

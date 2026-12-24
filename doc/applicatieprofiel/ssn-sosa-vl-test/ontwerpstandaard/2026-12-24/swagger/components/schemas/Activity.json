@@ -1,0 +1,378 @@
+{
+  "title": "Activity",
+  "type": "object",
+  "description": "Something that occurs over a period of time and acts upon or with entities.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Activity)",
+      "pattern": "^Activity$",
+      "default": "Activity"
+    },
+    "identifier": {
+      "type": "array",
+      "description": "undefined Een kale code. Voor een identificator met uitgever of schema: admsIdentifier (adms:identifier). Voorlopige keuze (I1). Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/Activity.identifier"
+      },
+      "minItems": 1
+    },
+    "endedAtTime": {
+      "type": "array",
+      "description": "Time at which an Activity ended. Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/Activity.endedAtTime"
+      },
+      "minItems": 1
+    },
+    "startedAtTime": {
+      "type": "array",
+      "description": "Time at which an Activity started. Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/Activity.startedAtTime"
+      },
+      "minItems": 1
+    },
+    "comment": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Activity.comment"
+      },
+      "minItems": 1
+    },
+    "label": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Activity.label"
+      },
+      "minItems": 1
+    },
+    "hasPart": {
+      "type": "array",
+      "description": "undefined Lijst van Activity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Activity"
+          },
+          {
+            "$ref": "#/components/schemas/Deployment"
+          },
+          {
+            "$ref": "#/components/schemas/Execution"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Activity": "#/components/schemas/Activity",
+            "Deployment": "#/components/schemas/Deployment",
+            "Execution": "#/components/schemas/Execution"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "correspondsToStep": {
+      "type": "array",
+      "description": "undefined Lijst van Stap items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Stap"
+          },
+          {
+            "$ref": "#/components/schemas/MultiStap"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Stap": "#/components/schemas/Stap",
+            "MultiStap": "#/components/schemas/MultiStap"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "used": {
+      "type": "array",
+      "description": "Indicates that an Activity used an Entity. Ook voor een machine-learningmodel: elke voorspelling (observatie of aansturing) verwijst ernaar met prov:used, niet met sosa:hasInputValue (kit R6, R13). Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Platform"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Stimulus"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Property"
+          },
+          {
+            "$ref": "#/components/schemas/QuantityValue"
+          },
+          {
+            "$ref": "#/components/schemas/Collection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Entity": "#/components/schemas/Entity",
+            "Procedure": "#/components/schemas/Procedure",
+            "Platform": "#/components/schemas/Platform",
+            "Systeem": "#/components/schemas/Systeem",
+            "Stimulus": "#/components/schemas/Stimulus",
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Property": "#/components/schemas/Property",
+            "QuantityValue": "#/components/schemas/QuantityValue",
+            "Collection": "#/components/schemas/Collection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "wasAssociatedWith": {
+      "type": "array",
+      "description": "Associates an Activity with an Agent involved in its execution. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Agent"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/SoftwareAgent"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Agent": "#/components/schemas/Agent",
+            "Systeem": "#/components/schemas/Systeem",
+            "Organization": "#/components/schemas/Organization",
+            "SoftwareAgent": "#/components/schemas/SoftwareAgent"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "atLocation": {
+      "type": "array",
+      "description": "undefined Voor een plaats die gegeven is door een adres, een beschrijving of een andere plaats; voor coördinaten: geo:hasGeometry. Een adres (locn:Address), of een resource die zelf een plaats is (bv. een Platform of een meetpost); typeer die dan ook als prov:Location. Lijst van Location items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Location"
+          },
+          {
+            "$ref": "#/components/schemas/Address"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Location": "#/components/schemas/Location",
+            "Address": "#/components/schemas/Address"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "generated": {
+      "type": "array",
+      "description": "Indicates that an Activity generated an Entity. Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Platform"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Stimulus"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Property"
+          },
+          {
+            "$ref": "#/components/schemas/QuantityValue"
+          },
+          {
+            "$ref": "#/components/schemas/Collection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Entity": "#/components/schemas/Entity",
+            "Procedure": "#/components/schemas/Procedure",
+            "Platform": "#/components/schemas/Platform",
+            "Systeem": "#/components/schemas/Systeem",
+            "Stimulus": "#/components/schemas/Stimulus",
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Property": "#/components/schemas/Property",
+            "QuantityValue": "#/components/schemas/QuantityValue",
+            "Collection": "#/components/schemas/Collection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "informed": {
+      "type": "array",
+      "description": "undefined Lijst van Activity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Activity"
+          },
+          {
+            "$ref": "#/components/schemas/Deployment"
+          },
+          {
+            "$ref": "#/components/schemas/Execution"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Activity": "#/components/schemas/Activity",
+            "Deployment": "#/components/schemas/Deployment",
+            "Execution": "#/components/schemas/Execution"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "wasInformedBy": {
+      "type": "array",
+      "description": "undefined Lijst van Activity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Activity"
+          },
+          {
+            "$ref": "#/components/schemas/Deployment"
+          },
+          {
+            "$ref": "#/components/schemas/Execution"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Activity": "#/components/schemas/Activity",
+            "Deployment": "#/components/schemas/Deployment",
+            "Execution": "#/components/schemas/Execution"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "invalidated": {
+      "type": "array",
+      "description": "undefined Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Platform"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Stimulus"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Property"
+          },
+          {
+            "$ref": "#/components/schemas/QuantityValue"
+          },
+          {
+            "$ref": "#/components/schemas/Collection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Entity": "#/components/schemas/Entity",
+            "Procedure": "#/components/schemas/Procedure",
+            "Platform": "#/components/schemas/Platform",
+            "Systeem": "#/components/schemas/Systeem",
+            "Stimulus": "#/components/schemas/Stimulus",
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Property": "#/components/schemas/Property",
+            "QuantityValue": "#/components/schemas/QuantityValue",
+            "Collection": "#/components/schemas/Collection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "qualifiedAssociation": {
+      "type": "array",
+      "description": "undefined Lijst van Association items.",
+      "items": {
+        "$ref": "#/components/schemas/Association"
+      },
+      "minItems": 1
+    },
+    "admsIdentifier": {
+      "type": "array",
+      "description": "undefined Voor een identificator met uitgever of schema; een kale code kan ook met identifier (dct:identifier). Voorlopige keuze (I1). Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

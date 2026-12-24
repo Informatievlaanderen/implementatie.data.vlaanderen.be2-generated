@@ -1,0 +1,218 @@
+{
+  "title": "Agent",
+  "type": "object",
+  "description": "Something that bears responsibility for an activity taking place.",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Agent)",
+      "pattern": "^Agent$",
+      "default": "Agent"
+    },
+    "identifier": {
+      "type": "array",
+      "description": "undefined Een kale code. Voor een identificator met uitgever of schema: admsIdentifier (adms:identifier). Voorlopige keuze (I1). Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/Agent.identifier"
+      },
+      "minItems": 1
+    },
+    "comment": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Agent.comment"
+      },
+      "minItems": 1
+    },
+    "label": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Agent.label"
+      },
+      "minItems": 1
+    },
+    "hadDelegate": {
+      "type": "array",
+      "description": "undefined Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Agent"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/SoftwareAgent"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Agent": "#/components/schemas/Agent",
+            "Systeem": "#/components/schemas/Systeem",
+            "Organization": "#/components/schemas/Organization",
+            "SoftwareAgent": "#/components/schemas/SoftwareAgent"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "actedOnBehalfOf": {
+      "type": "array",
+      "description": "Indicates that an Agent acted on behalf of another Agent. Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Agent"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/SoftwareAgent"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Agent": "#/components/schemas/Agent",
+            "Systeem": "#/components/schemas/Systeem",
+            "Organization": "#/components/schemas/Organization",
+            "SoftwareAgent": "#/components/schemas/SoftwareAgent"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "wasAssociateFor": {
+      "type": "array",
+      "description": "undefined Lijst van Activity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Activity"
+          },
+          {
+            "$ref": "#/components/schemas/Deployment"
+          },
+          {
+            "$ref": "#/components/schemas/Execution"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Activity": "#/components/schemas/Activity",
+            "Deployment": "#/components/schemas/Deployment",
+            "Execution": "#/components/schemas/Execution"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "contributed": {
+      "type": "array",
+      "description": "undefined Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Platform"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Stimulus"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Property"
+          },
+          {
+            "$ref": "#/components/schemas/QuantityValue"
+          },
+          {
+            "$ref": "#/components/schemas/Collection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Entity": "#/components/schemas/Entity",
+            "Procedure": "#/components/schemas/Procedure",
+            "Platform": "#/components/schemas/Platform",
+            "Systeem": "#/components/schemas/Systeem",
+            "Stimulus": "#/components/schemas/Stimulus",
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Property": "#/components/schemas/Property",
+            "QuantityValue": "#/components/schemas/QuantityValue",
+            "Collection": "#/components/schemas/Collection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "agentOfInfluence": {
+      "type": "array",
+      "description": "undefined Lijst van Attribution items.",
+      "items": {
+        "$ref": "#/components/schemas/Attribution"
+      },
+      "minItems": 1
+    },
+    "atLocation": {
+      "type": "array",
+      "description": "undefined Voor een plaats die gegeven is door een adres, een beschrijving of een andere plaats; voor coördinaten: geo:hasGeometry. Een adres (locn:Address), of een resource die zelf een plaats is (bv. een Platform of een meetpost); typeer die dan ook als prov:Location. Lijst van Location items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Location"
+          },
+          {
+            "$ref": "#/components/schemas/Address"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Location": "#/components/schemas/Location",
+            "Address": "#/components/schemas/Address"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "admsIdentifier": {
+      "type": "array",
+      "description": "undefined Voor een identificator met uitgever of schema; een kale code kan ook met identifier (dct:identifier). Voorlopige keuze (I1). Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "title": "ObservationCollection",
+  "type": "object",
+  "description": "Verzameling van gerelateerde Observations, kan genest zijn",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse ObservationCollection)",
+      "pattern": "^ObservationCollection$",
+      "default": "ObservationCollection"
+    },
+    "observedProperty": {
+      "type": "array",
+      "description": "undefined Lijst van Property items.",
+      "items": {
+        "$ref": "#/components/schemas/Property"
+      },
+      "minItems": 1
+    },
+    "madeBySensor": {
+      "type": "array",
+      "description": "undefined Lijst van Sensor items.",
+      "items": {
+        "$ref": "#/components/schemas/Sensor"
+      },
+      "minItems": 1
+    },
+    "wasOriginatedBy": {
+      "type": "array",
+      "description": "undefined Lijst van Stimulus items.",
+      "items": {
+        "$ref": "#/components/schemas/Stimulus"
+      },
+      "minItems": 1
+    },
+    "observationRelatedTo": {
+      "type": "array",
+      "description": "undefined Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Lijst van Execution items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "$ref": "#/components/schemas/Actuation"
+          },
+          {
+            "$ref": "#/components/schemas/Sampling"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Observation": "#/components/schemas/Observation",
+            "Actuation": "#/components/schemas/Actuation",
+            "Sampling": "#/components/schemas/Sampling"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasSimpleResult": {
+      "type": "array",
+      "description": "Eenvoudig resultaat als literal Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Voor een kale waarde zonder eenheid (kit R16). Lijst van Literal items.",
+      "items": {
+        "$ref": "#/components/schemas/ObservationCollection.hasSimpleResult"
+      },
+      "minItems": 1
+    },
+    "resultTime": {
+      "type": "array",
+      "description": "undefined Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/ObservationCollection.resultTime"
+      },
+      "minItems": 1
+    },
+    "label": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/ObservationCollection.label"
+      },
+      "minItems": 1
+    },
+    "startTime": {
+      "type": "array",
+      "description": "undefined Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/ObservationCollection.startTime"
+      },
+      "minItems": 1
+    },
+    "endTime": {
+      "type": "array",
+      "description": "undefined Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Lijst van DateTime items.",
+      "items": {
+        "$ref": "#/components/schemas/ObservationCollection.endTime"
+      },
+      "minItems": 1
+    },
+    "hasResult": {
+      "type": "array",
+      "description": "undefined Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Een uitvoering heeft sosa:hasResult of sosa:hasSimpleResult (kit R2). Een numeriek resultaat met eenheid is een QuantityValue (kit R3); het resultaat van een Sampling is een Sample (Begrippen B068). Nooit een uitvoering of een literal als resultaat (kit R16). Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Platform"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Stimulus"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Property"
+          },
+          {
+            "$ref": "#/components/schemas/QuantityValue"
+          },
+          {
+            "$ref": "#/components/schemas/Collection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Entity": "#/components/schemas/Entity",
+            "Procedure": "#/components/schemas/Procedure",
+            "Platform": "#/components/schemas/Platform",
+            "Systeem": "#/components/schemas/Systeem",
+            "Stimulus": "#/components/schemas/Stimulus",
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Property": "#/components/schemas/Property",
+            "QuantityValue": "#/components/schemas/QuantityValue",
+            "Collection": "#/components/schemas/Collection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "phenomenonTime": {
+      "type": "array",
+      "description": "undefined Lijst van TemporalEntity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TemporalEntity"
+          },
+          {
+            "$ref": "#/components/schemas/Instant"
+          },
+          {
+            "$ref": "#/components/schemas/Interval"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "TemporalEntity": "#/components/schemas/TemporalEntity",
+            "Instant": "#/components/schemas/Instant",
+            "Interval": "#/components/schemas/Interval"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasFeatureOfInterest": {
+      "type": "array",
+      "description": "undefined Lijst van FeatureOfInterest items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Sample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Sample": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasMember": {
+      "type": "array",
+      "description": "undefined Lijst van UitvoeringOfVerzameling items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Execution"
+          },
+          {
+            "$ref": "#/components/schemas/ExecutionCollection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Execution": "#/components/schemas/Execution",
+            "ExecutionCollection": "#/components/schemas/ExecutionCollection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasUltimateFeatureOfInterest": {
+      "type": "array",
+      "description": "undefined Lijst van FeatureOfInterest items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Sample"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Sample": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isMemberOf": {
+      "type": "array",
+      "description": "undefined Lijst van ExecutionCollection items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ObservationCollection"
+          },
+          {
+            "$ref": "#/components/schemas/ActuationCollection"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingCollection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "ObservationCollection": "#/components/schemas/ObservationCollection",
+            "ActuationCollection": "#/components/schemas/ActuationCollection",
+            "SamplingCollection": "#/components/schemas/SamplingCollection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "usedProcedure": {
+      "type": "array",
+      "description": "undefined Lijst van Procedure items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Plan"
+          },
+          {
+            "$ref": "#/components/schemas/Stap"
+          },
+          {
+            "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Procedure": "#/components/schemas/Procedure",
+            "Plan": "#/components/schemas/Plan",
+            "Stap": "#/components/schemas/Stap",
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "atLocation": {
+      "type": "array",
+      "description": "undefined Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Voor een plaats die gegeven is door een adres, een beschrijving of een andere plaats; voor coördinaten: geo:hasGeometry. Een adres (locn:Address), of een resource die zelf een plaats is (bv. een Platform of een meetpost); typeer die dan ook als prov:Location. Lijst van Location items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Location"
+          },
+          {
+            "$ref": "#/components/schemas/Address"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Location": "#/components/schemas/Location",
+            "Address": "#/components/schemas/Address"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "wasAssociatedWith": {
+      "type": "array",
+      "description": "Associates an Activity with an Agent involved in its execution. Wie bij de uitvoeringen van de verzameling betrokken was; samenvatting van de leden (SSN/SOSA 2023, ExecutionCollection). sosa:madeBySystem is een subeigenschap ervan (sosa-prov). Lijst van Agent items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Agent"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Organization"
+          },
+          {
+            "$ref": "#/components/schemas/SoftwareAgent"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Agent": "#/components/schemas/Agent",
+            "Systeem": "#/components/schemas/Systeem",
+            "Organization": "#/components/schemas/Organization",
+            "SoftwareAgent": "#/components/schemas/SoftwareAgent"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "madeBySystem": {
+      "type": "array",
+      "description": "Inverse: sosa:madeExecution Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Lijst van Systeem items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Sensor"
+          },
+          {
+            "$ref": "#/components/schemas/Actuator"
+          },
+          {
+            "$ref": "#/components/schemas/Sampler"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Systeem": "#/components/schemas/Systeem",
+            "Sensor": "#/components/schemas/Sensor",
+            "Actuator": "#/components/schemas/Actuator",
+            "Sampler": "#/components/schemas/Sampler"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hasInputValue": {
+      "type": "array",
+      "description": "Concrete inputwaarde bij een Execution Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Naar de resultaten van de bronobservaties, nooit naar een observatie (kit R7, R13). Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Platform"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Stimulus"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Property"
+          },
+          {
+            "$ref": "#/components/schemas/QuantityValue"
+          },
+          {
+            "$ref": "#/components/schemas/Collection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Entity": "#/components/schemas/Entity",
+            "Procedure": "#/components/schemas/Procedure",
+            "Platform": "#/components/schemas/Platform",
+            "Systeem": "#/components/schemas/Systeem",
+            "Stimulus": "#/components/schemas/Stimulus",
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Property": "#/components/schemas/Property",
+            "QuantityValue": "#/components/schemas/QuantityValue",
+            "Collection": "#/components/schemas/Collection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "relatedObservation": {
+      "type": "array",
+      "description": "undefined Op een verzameling: samenvatting van de waarden bij de leden (SSN/SOSA 2023, ExecutionCollection: alle eigenschappen van een uitvoering mogen op een verzameling staan). Naar de bronobservaties van een afgeleide observatie (kit R7, R13). Lijst van ObservatieOfVerzameling items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "$ref": "#/components/schemas/ObservationCollection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Observation": "#/components/schemas/Observation",
+            "ObservationCollection": "#/components/schemas/ObservationCollection"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

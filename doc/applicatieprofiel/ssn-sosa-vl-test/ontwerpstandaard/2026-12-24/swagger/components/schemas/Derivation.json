@@ -1,0 +1,95 @@
+{
+  "title": "Derivation",
+  "type": "object",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Derivation)",
+      "pattern": "^Derivation$",
+      "default": "Derivation"
+    },
+    "entity": {
+      "type": "array",
+      "description": "undefined Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Platform"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Stimulus"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Property"
+          },
+          {
+            "$ref": "#/components/schemas/QuantityValue"
+          },
+          {
+            "$ref": "#/components/schemas/Collection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Entity": "#/components/schemas/Entity",
+            "Procedure": "#/components/schemas/Procedure",
+            "Platform": "#/components/schemas/Platform",
+            "Systeem": "#/components/schemas/Systeem",
+            "Stimulus": "#/components/schemas/Stimulus",
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Property": "#/components/schemas/Property",
+            "QuantityValue": "#/components/schemas/QuantityValue",
+            "Collection": "#/components/schemas/Collection"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "hadActivity": {
+      "type": "array",
+      "description": "undefined Lijst van Activity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Activity"
+          },
+          {
+            "$ref": "#/components/schemas/Deployment"
+          },
+          {
+            "$ref": "#/components/schemas/Execution"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Activity": "#/components/schemas/Activity",
+            "Deployment": "#/components/schemas/Deployment",
+            "Execution": "#/components/schemas/Execution"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

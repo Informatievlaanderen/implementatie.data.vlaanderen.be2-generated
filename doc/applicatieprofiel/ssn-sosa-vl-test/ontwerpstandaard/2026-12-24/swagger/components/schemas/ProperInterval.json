@@ -1,0 +1,33 @@
+{
+  "title": "ProperInterval",
+  "type": "object",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse ProperInterval)",
+      "pattern": "^ProperInterval$",
+      "default": "ProperInterval"
+    },
+    "label": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/ProperInterval.label"
+      },
+      "minItems": 1
+    },
+    "hasBeginning": {
+      "$ref": "#/components/schemas/Instant"
+    },
+    "hasEnd": {
+      "$ref": "#/components/schemas/Instant"
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

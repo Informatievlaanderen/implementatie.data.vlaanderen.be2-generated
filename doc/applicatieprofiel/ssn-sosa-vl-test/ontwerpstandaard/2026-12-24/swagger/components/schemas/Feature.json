@@ -1,0 +1,67 @@
+{
+  "title": "Feature",
+  "type": "object",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Feature)",
+      "pattern": "^Feature$",
+      "default": "Feature"
+    },
+    "identifier": {
+      "type": "array",
+      "description": "undefined Een kale code. Voor een identificator met uitgever of schema: admsIdentifier (adms:identifier). Voorlopige keuze (I1). Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/Feature.identifier"
+      },
+      "minItems": 1
+    },
+    "comment": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Feature.comment"
+      },
+      "minItems": 1
+    },
+    "label": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Feature.label"
+      },
+      "minItems": 1
+    },
+    "notation": {
+      "type": "array",
+      "description": "undefined Lijst van Literal items.",
+      "items": {
+        "$ref": "#/components/schemas/Feature.notation"
+      },
+      "minItems": 1
+    },
+    "hasGeometry": {
+      "type": "array",
+      "description": "undefined Lijst van Geometry items.",
+      "items": {
+        "$ref": "#/components/schemas/Geometry"
+      },
+      "minItems": 1
+    },
+    "admsIdentifier": {
+      "type": "array",
+      "description": "undefined Voor een identificator met uitgever of schema; een kale code kan ook met identifier (dct:identifier). Voorlopige keuze (I1). Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

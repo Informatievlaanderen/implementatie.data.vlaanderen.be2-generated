@@ -1,0 +1,210 @@
+{
+  "title": "Variabele",
+  "type": "object",
+  "description": "Input- of outputgrootheid van een Stap/Plan",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Variabele)",
+      "pattern": "^Variabele$",
+      "default": "Variabele"
+    },
+    "identifier": {
+      "type": "array",
+      "description": "undefined Een kale code. Voor een identificator met uitgever of schema: admsIdentifier (adms:identifier). Voorlopige keuze (I1). Lijst van String items.",
+      "items": {
+        "$ref": "#/components/schemas/Variabele.identifier"
+      },
+      "minItems": 1
+    },
+    "title": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Variabele.title"
+      },
+      "minItems": 1
+    },
+    "label": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Variabele.label"
+      },
+      "minItems": 1
+    },
+    "type": {
+      "type": "array",
+      "description": "undefined Een soort zonder eigen regels, als begrip uit een codelijst. Heeft een soort eigen eigenschappen, kardinaliteiten of beperkingen, dan wordt ze een subklasse in een domeinprofiel (kit R18). Lijst van Concept items.",
+      "items": {
+        "$ref": "#/components/schemas/Concept"
+      },
+      "minItems": 1
+    },
+    "isInputVarOf": {
+      "type": "array",
+      "description": "undefined Lijst van Stap items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Stap"
+          },
+          {
+            "$ref": "#/components/schemas/MultiStap"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Stap": "#/components/schemas/Stap",
+            "MultiStap": "#/components/schemas/MultiStap"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isOutputVarOf": {
+      "type": "array",
+      "description": "undefined Lijst van Stap items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Stap"
+          },
+          {
+            "$ref": "#/components/schemas/MultiStap"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Stap": "#/components/schemas/Stap",
+            "MultiStap": "#/components/schemas/MultiStap"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "isVariabeleVan": {
+      "type": "array",
+      "description": "Verbindt een p-plan:Variable met het p-plan:Plan waartoe ze behoort. Lijst van Plan items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Plan"
+          },
+          {
+            "$ref": "#/components/schemas/MultiStap"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Plan": "#/components/schemas/Plan",
+            "MultiStap": "#/components/schemas/MultiStap"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "quantityValue": {
+      "type": "array",
+      "description": "undefined Lijst van QuantityValue items.",
+      "items": {
+        "$ref": "#/components/schemas/QuantityValue"
+      },
+      "minItems": 1
+    },
+    "outputFor": {
+      "type": "array",
+      "description": "undefined Lijst van Procedure items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Plan"
+          },
+          {
+            "$ref": "#/components/schemas/Stap"
+          },
+          {
+            "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Procedure": "#/components/schemas/Procedure",
+            "Plan": "#/components/schemas/Plan",
+            "Stap": "#/components/schemas/Stap",
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "inputFor": {
+      "type": "array",
+      "description": "undefined Lijst van Procedure items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Plan"
+          },
+          {
+            "$ref": "#/components/schemas/Stap"
+          },
+          {
+            "$ref": "#/components/schemas/ObservingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/ActuatingProcedure"
+          },
+          {
+            "$ref": "#/components/schemas/SamplingProcedure"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Procedure": "#/components/schemas/Procedure",
+            "Plan": "#/components/schemas/Plan",
+            "Stap": "#/components/schemas/Stap",
+            "ObservingProcedure": "#/components/schemas/ObservingProcedure",
+            "ActuatingProcedure": "#/components/schemas/ActuatingProcedure",
+            "SamplingProcedure": "#/components/schemas/SamplingProcedure"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "admsIdentifier": {
+      "type": "array",
+      "description": "undefined Voor een identificator met uitgever of schema; een kale code kan ook met identifier (dct:identifier). Voorlopige keuze (I1). Lijst van Identifier items.",
+      "items": {
+        "$ref": "#/components/schemas/Identifier"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

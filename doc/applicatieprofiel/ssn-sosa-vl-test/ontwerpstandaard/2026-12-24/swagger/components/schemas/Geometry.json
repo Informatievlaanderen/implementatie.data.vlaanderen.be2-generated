@@ -1,0 +1,117 @@
+{
+  "title": "Geometry",
+  "type": "object",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Geometry)",
+      "pattern": "^Geometry$",
+      "default": "Geometry"
+    },
+    "issued": {
+      "type": "array",
+      "description": "undefined Een datum: xsd:date, xsd:gYearMonth of xsd:gYear. Lijst van Literal items.",
+      "items": {
+        "$ref": "#/components/schemas/Geometry.issued"
+      },
+      "minItems": 1
+    },
+    "asGML": {
+      "type": "array",
+      "description": "undefined Lijst van GmlLiteral items.",
+      "items": {
+        "$ref": "#/components/schemas/GmlLiteral"
+      },
+      "minItems": 1
+    },
+    "asWKT": {
+      "type": "array",
+      "description": "undefined Lijst van WktLiteral items.",
+      "items": {
+        "$ref": "#/components/schemas/WktLiteral"
+      },
+      "minItems": 1
+    },
+    "comment": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Geometry.comment"
+      },
+      "minItems": 1
+    },
+    "label": {
+      "type": "array",
+      "description": "undefined Lijst van LangString items.",
+      "items": {
+        "$ref": "#/components/schemas/Geometry.label"
+      },
+      "minItems": 1
+    },
+    "notation": {
+      "type": "array",
+      "description": "undefined Lijst van Literal items.",
+      "items": {
+        "$ref": "#/components/schemas/Geometry.notation"
+      },
+      "minItems": 1
+    },
+    "isPartOf": {
+      "type": "array",
+      "description": "undefined Lijst van Entity items.",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Entity"
+          },
+          {
+            "$ref": "#/components/schemas/Procedure"
+          },
+          {
+            "$ref": "#/components/schemas/Platform"
+          },
+          {
+            "$ref": "#/components/schemas/Systeem"
+          },
+          {
+            "$ref": "#/components/schemas/Stimulus"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureOfInterest"
+          },
+          {
+            "$ref": "#/components/schemas/Property"
+          },
+          {
+            "$ref": "#/components/schemas/QuantityValue"
+          },
+          {
+            "$ref": "#/components/schemas/Collection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "Entity": "#/components/schemas/Entity",
+            "Procedure": "#/components/schemas/Procedure",
+            "Platform": "#/components/schemas/Platform",
+            "Systeem": "#/components/schemas/Systeem",
+            "Stimulus": "#/components/schemas/Stimulus",
+            "FeatureOfInterest": "#/components/schemas/FeatureOfInterest",
+            "Property": "#/components/schemas/Property",
+            "QuantityValue": "#/components/schemas/QuantityValue",
+            "Collection": "#/components/schemas/Collection"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

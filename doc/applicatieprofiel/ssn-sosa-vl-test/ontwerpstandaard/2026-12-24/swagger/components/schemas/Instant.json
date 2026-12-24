@@ -1,0 +1,36 @@
+{
+  "title": "Instant",
+  "type": "object",
+  "properties": {
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "Object type (klasse Instant)",
+      "pattern": "^Instant$",
+      "default": "Instant"
+    },
+    "inXSDDate": {
+      "$ref": "#/components/schemas/Instant.inXSDDate"
+    },
+    "inXSDDateTimeStamp": {
+      "$ref": "#/components/schemas/DateTimeStamp"
+    },
+    "inXSDgYear": {
+      "$ref": "#/components/schemas/Instant.inXSDgYear"
+    },
+    "inTimePosition": {
+      "type": "array",
+      "description": "undefined Lijst van TimePosition items.",
+      "items": {
+        "$ref": "#/components/schemas/TimePosition"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}
