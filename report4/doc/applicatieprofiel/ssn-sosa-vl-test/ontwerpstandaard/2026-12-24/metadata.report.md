@@ -14,7 +14,7 @@
 
 #||# Finished  
 
-#||# Found 4 overview images in /tmp/workspace/src/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-24/site-skeleton/ssn-sosa-vl-test-ap  
+#||# Found 8 overview images in /tmp/workspace/src/doc/applicatieprofiel/ssn-sosa-vl-test/ontwerpstandaard/2026-12-24/site-skeleton/ssn-sosa-vl-test-ap  
 
 #||# start writing  
 
